@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-01T16:12:28.237Z",
-  "inventoryDate": "2026-12-01",
+  "generatedAt": "2026-12-02T13:56:04.889Z",
+  "inventoryDate": "2026-12-02",
   "beers": [
     {
       "name": "Dark Side of the Moon",
@@ -42,14 +42,24 @@
         572
       ],
       "offered": false
+    },
+    {
+      "name": "Strata",
+      "volume": 153,
+      "source": "brewfather",
+      "batches": [
+        575
+      ],
+      "offered": true
     }
   ],
   "offered": [
     "Hard Seltzer",
-    "NA Seltzer"
+    "NA Seltzer",
+    "Strata"
   ],
   "counts": {
-    "completedBatches": 5,
+    "completedBatches": 6,
     "requestRows": 2122,
     "events": 5
   }
