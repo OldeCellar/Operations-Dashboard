@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-02T13:56:04.889Z",
-  "inventoryDate": "2026-12-02",
+  "generatedAt": "2026-12-03T16:38:37.534Z",
+  "inventoryDate": "2026-12-03",
   "beers": [
     {
       "name": "Dark Side of the Moon",
@@ -20,14 +20,14 @@
     },
     {
       "name": "NA Seltzer",
-      "volume": 4.71,
+      "volume": 0,
       "source": "manual",
       "batches": [],
       "offered": true
     },
     {
       "name": "Pliny the Elder",
-      "volume": 58.02,
+      "volume": 45.6,
       "source": "brewfather",
       "batches": [
         571
@@ -60,7 +60,7 @@
   ],
   "counts": {
     "completedBatches": 6,
-    "requestRows": 2122,
+    "requestRows": 2125,
     "events": 5
   }
 }
