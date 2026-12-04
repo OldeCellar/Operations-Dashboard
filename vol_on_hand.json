@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T09:11:41.761Z",
+  "generatedAt": "2026-12-04T18:04:10.093Z",
   "inventoryDate": "2026-12-04",
   "beers": [
     {
@@ -26,15 +26,6 @@
       "offered": true
     },
     {
-      "name": "Pliny the Elder",
-      "volume": 24.9,
-      "source": "brewfather",
-      "batches": [
-        571
-      ],
-      "offered": false
-    },
-    {
       "name": "Rising Sun",
       "volume": 44.32,
       "source": "brewfather",
@@ -59,8 +50,8 @@
     "Strata"
   ],
   "counts": {
-    "completedBatches": 6,
-    "requestRows": 2164,
+    "completedBatches": 4,
+    "requestRows": 2160,
     "events": 5
   }
 }
