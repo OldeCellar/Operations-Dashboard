@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-03T16:38:37.534Z",
-  "inventoryDate": "2026-12-03",
+  "generatedAt": "2026-12-04T09:11:41.761Z",
+  "inventoryDate": "2026-12-04",
   "beers": [
     {
       "name": "Dark Side of the Moon",
-      "volume": 133,
+      "volume": 120.58,
       "source": "brewfather",
       "batches": [
         573
@@ -27,7 +27,7 @@
     },
     {
       "name": "Pliny the Elder",
-      "volume": 45.6,
+      "volume": 24.9,
       "source": "brewfather",
       "batches": [
         571
@@ -36,7 +36,7 @@
     },
     {
       "name": "Rising Sun",
-      "volume": 52.6,
+      "volume": 44.32,
       "source": "brewfather",
       "batches": [
         572
@@ -45,7 +45,7 @@
     },
     {
       "name": "Strata",
-      "volume": 153,
+      "volume": 142.65,
       "source": "brewfather",
       "batches": [
         575
@@ -60,7 +60,7 @@
   ],
   "counts": {
     "completedBatches": 6,
-    "requestRows": 2125,
+    "requestRows": 2164,
     "events": 5
   }
 }
