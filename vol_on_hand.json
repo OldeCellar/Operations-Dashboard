@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T00:10:43.639Z",
+  "generatedAt": "2026-12-06T23:25:01.537Z",
   "inventoryDate": "2026-12-06",
   "beers": [
     {
@@ -26,15 +26,6 @@
       "offered": true
     },
     {
-      "name": "Rising Sun",
-      "volume": 38.11,
-      "source": "brewfather",
-      "batches": [
-        572
-      ],
-      "offered": false
-    },
-    {
       "name": "Strata",
       "volume": 138.51,
       "source": "brewfather",
@@ -50,7 +41,7 @@
     "Strata"
   ],
   "counts": {
-    "completedBatches": 4,
+    "completedBatches": 3,
     "requestRows": 2160,
     "events": 5
   }
