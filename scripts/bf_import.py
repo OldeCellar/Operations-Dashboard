@@ -50,6 +50,24 @@ def measurement_value(batch, label):
     return hits[0]['value']
 
 
+def has_measurement(batch, label):
+    """True if the batch has a measurement whose text matches label, whatever its value (the Spirit marker has a null value)."""
+    ms = batch.get('measurements')
+    if not isinstance(ms, list):
+        return False
+    norm = label.strip().lower()
+    return any(isinstance(m, dict) and isinstance(m.get('text'), str) and m['text'].strip().lower() == norm for m in ms)
+
+
+def recipe_batch_size(batch):
+    """recipe.batchSize in liters, or None if missing / not a positive number."""
+    try:
+        v = float((batch.get('recipe') or {}).get('batchSize'))
+    except (TypeError, ValueError):
+        return None
+    return v if v > 0 else None
+
+
 def tank_number(batch):
     """extractBFTankNumber"""
     raw = measurement_value(batch, 'Tank Number')
@@ -128,6 +146,11 @@ def dedupe(batches):
         if cur is None or STATUS_PRIORITY.get(b.get('status'), 99) < STATUS_PRIORITY.get(cur.get('status'), 99):
             best[no] = b
     return [best[n] for n in sorted(best)]
+
+
+def batches_without_number(batches):
+    """Batches dedupe() cannot key because Brewfather gave them no batch number (listed in the log, never silent)."""
+    return [b for b in batches if not (b.get('batchNo') or 0)]
 
 
 def run(data, bf_batches, log=print):
@@ -220,6 +243,9 @@ def run(data, bf_batches, log=print):
         if tapped: c['dateTapped'] = tapped
         if kicked: c['dateKicked'] = kicked
         c['bfStatusRaw'] = b.get('status') or c.get('bfStatusRaw', '')
+        c['isSpirit'] = has_measurement(b, 'Spirit')          # Phase B: Spirit lane marker (measurement text, value is null)
+        bs = recipe_batch_size(b)                            # Phase B: planned batch size for the tank-fit check
+        if bs is not None: c['batchSize'] = bs
         if keg_vol is not None: c['kegeratorVol'] = keg_vol
         if keg_in: c['kegeratorIn'] = keg_in
         if keg_out: c['kegeratorOut'] = keg_out
@@ -266,6 +292,8 @@ def main():
         batches = fetch_all((os.environ['BF_USER_ID'], os.environ['BF_API_KEY']), requests.Session())
     except Exception as exc:                               # any failure -> change nothing
         print(f'WARNING: Brewfather fetch failed ({exc}). History import skipped, no changes made.'); return 0
+    for b in batches_without_number(batches):
+        print(f'WARNING: Brewfather batch without a batch number NOT imported: {b.get("name") or b.get("recipe", {}).get("name") or "?"} (id {b.get("_id", "?")}, status {b.get("status", "?")})')
     unique = dedupe(batches)
     if len(unique) < 10:
         print(f'WARNING: only {len(unique)} batches returned - skipping import to be safe.'); return 0
