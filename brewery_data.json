@@ -1,6 +1,6 @@
 {
   "appVersion": "v33.28-20261002",
-  "savedAt": "2026-12-06T20:34:21.016Z",
+  "savedAt": "2026-12-06T20:34:44.321Z",
   "beers": [
     {
       "id": 1,
@@ -313,7 +313,7 @@
       "style": "Spirit",
       "type": "Spirit",
       "cat": "core brand",
-      "lane": "flex",
+      "lane": "spirit",
       "pri": 3,
       "t": 14,
       "m": 7,
@@ -321,7 +321,7 @@
       "rotationOrder": null,
       "target": null,
       "seqStart": 3,
-      "note": "did not save condition day change",
+      "note": "",
       "enabled": true,
       "id": 17,
       "targets": null
