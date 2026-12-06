@@ -1,4 +1,4 @@
-(window.OCD_V=window.OCD_V||{})['data.js']='0.4.0';
+(window.OCD_V=window.OCD_V||{})['data.js']='0.5.0';
 /* Shared data loader. ONE setting decides where brewery_data.json lives.
    Stage 2 (now): this repo's own copy, kept fresh by the nightly bf_sync.yml Action and by the Scheduler/dashboard saves. */
 window.OCD=window.OCD||{};
@@ -110,6 +110,39 @@ OCD.requestUnits=(function(){
   const byId=id=>list().find(u=>u.id===id)||null;
   function volL(id){ const u=byId(id), d=DEFAULTS.find(x=>x.id===id), v=u?Number(u.volL):NaN; return ok(v)?v:(d?d.volL:null); }
   return{DEFAULTS,hasTable:()=>!!table(),list,byId,volL,growlerL:()=>volL('unit-growler'),sixpackL:()=>volL('unit-sixpack')};
+})();
+/* ---- Tank Catalog (Tank Catalog tab). brewery_data.json "tankCatalog" = [{id,name,lane,cat,capL,active,combined}].
+   No table yet -> built-in defaults below (Tank 01-03 lanes as before, Tank 05 = 100 L, Tank 06 = 60 L Spirit; unknown values blank).
+   lane: ipa | lager | flex | spirit (same values the Beer Catalog uses). cat: '' (any) | core brand | filler | seasonal.
+   combined (Tank 05 row only): when true the scheduler sees Tank 05 alone, with Tank 05 + Tank 06 capacity, and ignores Tank 06.
+   Everything that needs the tanks asks here: list() = every row as saved; effective() = what the scheduler may use. ---- */
+OCD.tanks=(function(){
+  const LANES=[['ipa','IPA'],['lager','Lager'],['flex','Flex'],['spirit','Spirit']];
+  const CATS=[['','Any'],['core brand','Core Brand'],['filler','Filler'],['seasonal','Seasonal']];
+  const COMBINE={host:'tank-05',partner:'tank-06'};
+  const DEFAULTS=[
+    {id:'tank-01',name:'Tank 01',lane:'ipa',cat:'',capL:null,active:true,combined:false},
+    {id:'tank-02',name:'Tank 02',lane:'lager',cat:'',capL:null,active:true,combined:false},
+    {id:'tank-03',name:'Tank 03',lane:'flex',cat:'',capL:null,active:true,combined:false},
+    {id:'tank-04',name:'Tank 04',lane:'',cat:'',capL:null,active:true,combined:false},
+    {id:'tank-05',name:'Tank 05',lane:'',cat:'',capL:100,active:true,combined:false},
+    {id:'tank-06',name:'Tank 06',lane:'spirit',cat:'',capL:60,active:true,combined:false}];
+  const num=v=>typeof v==='number'&&isFinite(v)&&v>0;
+  const table=()=>{const d=OCD._data;return d&&Array.isArray(d.tankCatalog)&&d.tankCatalog.length?d.tankCatalog:null;};
+  const copy=t=>Object.assign({},t,{capL:num(Number(t.capL))?Number(t.capL):null,active:t.active!==false,combined:!!t.combined,cat:t.cat||'',lane:t.lane||''});
+  const list=()=>(table()||DEFAULTS).map(copy);
+  const byName=n=>list().find(t=>t.name===n)||null;
+  const laneName=v=>{const l=LANES.find(x=>x[0]===v);return l?l[1]:(v||'');};
+  const catName=v=>{const c=CATS.find(x=>x[0]===(v||''));return c?c[1]:(v||'');};
+  function combinedActive(){const a=list().filter(t=>t.active),h=a.find(t=>t.id===COMBINE.host),p=a.find(t=>t.id===COMBINE.partner);return !!(h&&p&&h.combined);}
+  function effective(){
+    const a=list().filter(t=>t.active),h=a.find(t=>t.id===COMBINE.host),p=a.find(t=>t.id===COMBINE.partner),comb=!!(h&&p&&h.combined);
+    return a.filter(t=>!(comb&&t.id===COMBINE.partner)).map(t=>{
+      const o=Object.assign({},t,{parts:[t.name],combinedWith:null});
+      if(comb&&t.id===COMBINE.host){o.capL=(num(t.capL)&&num(p.capL))?t.capL+p.capL:null;o.parts=[t.name,p.name];o.combinedWith=p.name;}
+      return o;});
+  }
+  return{LANES,CATS,COMBINE,DEFAULTS,hasTable:()=>!!table(),list,byName,laneName,catName,combinedActive,effective};
 })();
 /* Beer-name -> {primary, categories} in the Request Log's vocabulary, built from the catalog (enabled beers only). */
 OCD.requestLogCatalog=function(){

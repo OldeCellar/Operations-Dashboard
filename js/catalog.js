@@ -1,11 +1,11 @@
-(window.OCD_V=window.OCD_V||{})['catalog.js']='0.2.1';
+(window.OCD_V=window.OCD_V||{})['catalog.js']='0.3.0';
 /* Beer Catalog tab: view + edit. Edits go through OCD.save (re-reads the latest brewery_data.json, applies the change, commits). */
 window.BeerCatalog=(()=>{
   let started=false,wired=false,modal=null;
   const $=id=>document.getElementById(id);
   const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const CAT={'core brand':'Core Brands','seasonal':'Seasonal','filler':'Fillers'}, CAT_ORDER=['core brand','seasonal','filler'];
-  const LANE={ipa:'Tank 01 · IPA',lager:'Tank 02 · Lager',flex:'Tank 03 · Flex'};
+  const laneName=v=>OCD.tanks.laneName(v)||v, laneOpts=()=>OCD.tanks.LANES.map(l=>`<option value="${l[0]}">${l[1]}</option>`).join('');   // lanes come from the shared list in js/data.js (OCD.tanks)
   const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const targets=b=>{const l=(b.targets&&b.targets.length)?b.targets:(b.target?[b.target]:[]);return l.map(t=>MON[t[0]-1]+' '+t[1]);};
   const targetsText=b=>((b.targets&&b.targets.length)?b.targets:(b.target?[b.target]:[])).map(t=>t[0]+'/'+t[1]).join(', ');
@@ -13,6 +13,7 @@ window.BeerCatalog=(()=>{
   function wire(){
     if(wired) return; wired=true;
     ['cat-category','cat-lane','cat-search','cat-disabled'].forEach(id=>$(id).addEventListener(id==='cat-search'?'input':'change',render));
+    $('cat-lane').innerHTML='<option value="">All lanes</option>'+laneOpts();
     $('cat-add').onclick=()=>openEditor(null);
     $('cat-body').addEventListener('click',e=>{const b=e.target.closest('[data-edit]');if(b)openEditor(Number(b.dataset.edit));});
   }
@@ -31,7 +32,7 @@ window.BeerCatalog=(()=>{
     body.innerHTML=rows.map(b=>`<tr class="${b.enabled===false?'off':''}">
       <td class="nm">${esc(b.name)}</td><td>${esc(b.style)}</td>
       <td><span class="pill ${esc(b.cat.replace(' ','-'))}">${esc(CAT[b.cat]||b.cat)}</span></td>
-      <td>${esc(LANE[b.lane]||b.lane)}</td>
+      <td>${esc(laneName(b.lane))}</td>
       <td class="n">${b.t??'—'}</td><td class="n">${b.m??'—'}</td><td class="n">${b.total??'—'}</td>
       <td class="n">${b.pri??'—'}</td><td class="n">${b.rotationOrder??'—'}</td>
       <td>${esc(targets(b).join(', ')||'—')}</td>
@@ -49,8 +50,8 @@ window.BeerCatalog=(()=>{
       <label>Beer name<input id="be-name" type="text"></label>
       <div class="row2"><label>Style<input id="be-style" type="text" list="be-styles"><datalist id="be-styles">${styles.map(s=>`<option value="${esc(s)}">`).join('')}</datalist></label>
         <label>Category<select id="be-cat"><option value="core brand">Core brand</option><option value="seasonal">Seasonal</option><option value="filler">Filler</option></select></label></div>
-      <label>Lane<select id="be-lane"><option value="ipa">Tank 01 · IPA</option><option value="lager">Tank 02 · Lager</option><option value="flex">Tank 03 · Flex</option></select></label>
-      <div class="hint">Controls which tank lane this beer belongs to.</div>
+      <label>Lane<select id="be-lane">${laneOpts()}</select></label>
+      <div class="hint">Controls which tank lane this beer belongs to. Tanks are assigned to lanes on the Tank Catalog tab.</div>
       <div class="row2"><div><label>Category tier (1=Core, 2=Lager, 3=Filler, 4=Kolsch, 5=Seasonal)<input id="be-pri" type="number" min="1"></label></div>
         <div><label>Rotation order (1, 2, 3… or blank)<input id="be-rot" type="number" min="1"></label>
         <div class="hint">Sets the brew sequence within this beer's category. Lower number = brewed first. E.g. set Mellow Yellow=1, Czech Mate=2, Equinox=3 and they cycle in that order. Applies to all categories. Leaving it blank keeps the current value.</div></div></div>
@@ -110,7 +111,7 @@ window.BeerCatalog=(()=>{
     finally{ const s=modal&&modal.querySelector('#be-save'); if(s) s.disabled=false; }
   }
   async function remove(b){
-    if(!b||!confirm('Delete "'+b.name+'" ('+(CAT[b.cat]||b.cat)+' / '+(LANE[b.lane]||b.lane)+') from the Beer Catalog? This cannot be undone from the dashboard (it can be reverted in GitHub history).')) return;
+    if(!b||!confirm('Delete "'+b.name+'" ('+(CAT[b.cat]||b.cat)+' / '+laneName(b.lane)+') from the Beer Catalog? This cannot be undone from the dashboard (it can be reverted in GitHub history).')) return;
     try{ msg('Deleting…'); await OCD.save(obj=>{obj.beers=(obj.beers||[]).filter(x=>x.id!==b.id);},'Delete beer: '+b.name+' (dashboard)');
       modal.hidden=true; render(); flash('Deleted "'+b.name+'".'); if(window.ProductionSchedule&&ProductionSchedule.refresh) ProductionSchedule.refresh();
     }catch(e){ msg(e.message,true); }

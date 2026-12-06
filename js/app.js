@@ -1,4 +1,4 @@
-window.OCD_V=window.OCD_V||{};OCD_V['app.js']='0.19.0';
+window.OCD_V=window.OCD_V||{};OCD_V['app.js']='0.20.0';
 /* Tab router. Each tab = a <section id="view-NAME"> plus an optional module exposing mount()/reload(). */
 const TABS=[
   {id:'ops',      label:'Operations & Cellar', module:()=>window.OnTap},
@@ -7,6 +7,7 @@ const TABS=[
   {id:'requests', label:'Demand & Request Log', module:()=>window.RequestLog},
   {id:'purchasing', label:'Purchasing', module:()=>window.Purchasing},
   {id:'catalog',  label:'Beer Catalog', module:()=>window.BeerCatalog},
+  {id:'tanks',    label:'Tank Catalog', module:()=>window.Tanks},
   {id:'units',    label:'Units', module:()=>window.Units}
 ];
 const nav=document.getElementById('tabs');
