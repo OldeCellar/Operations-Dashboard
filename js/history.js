@@ -1,7 +1,9 @@
-(window.OCD_V=window.OCD_V||{})['history.js']='0.1.1';
-/* Brew History tab: the Scheduler's history table (status from the Brewfather cache, days on tap, per-beer averages) with log / edit / delete / status edits saved via OCD.save. */
+(window.OCD_V=window.OCD_V||{})['history.js']='0.2.0';
+/* 0.2.0: Brewfather refresh on load. In each new browser session (token saved, data older than STALE_MIN) the page starts the bf_sync.yml Action, waits, then reloads the data; a "Refresh from Brewfather" button does the same on demand.
+   Brew History tab: the Scheduler's history table (status from the Brewfather cache, days on tap, per-beer averages) with log / edit / delete / status edits saved via OCD.save. */
 window.BrewHistory=(()=>{
-  let started=false,wired=false,modal=null,sort={col:'batch',dir:-1},rows=[];
+  const STALE_MIN=15, SYNC_FLAG='ocd_bfsync_session', WORKFLOW='bf_sync.yml';   // skip the auto-refresh when the published data is younger than STALE_MIN minutes
+  let started=false,wired=false,modal=null,sort={col:'batch',dir:-1},rows=[],syncing=false,syncMsg='';
   const $=id=>document.getElementById(id), E=()=>window.SchedulerEngine;
   const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const COLOR={'var(--blue2)':'#2c5aa0','var(--amber)':'#a05a0c','var(--gold2)':'#a05a0c','var(--hops)':'#2f7d4f','var(--muted)':'#8a7458','var(--green)':'#2f7d4f','var(green)':'#2f7d4f','#c47000':'#c47000'};
@@ -31,7 +33,7 @@ window.BrewHistory=(()=>{
       &&(sf==='all'||r.statusLabel===sf)
       &&(!q||(r.h.name+' '+r.h.batch+' '+(r.beer?r.beer.style:'')+' '+(r.h.tank||'')+' '+r.statusLabel).toLowerCase().includes(q)));
     list.sort((a,b)=>{let av=sortVal(a,sort.col),bv=sortVal(b,sort.col);return av<bv?-sort.dir:av>bv?sort.dir:0;});
-    if(!st.dataset.flash){ st.className='hist-status'; st.textContent=list.length+' of '+rows.length+' batches · data saved '+(d.savedAt?new Date(d.savedAt).toLocaleString():'unknown')+(OCD.gh.has()?'':' · add your GitHub token in Settings to edit'); }
+    if(!st.dataset.flash){ st.className='hist-status'; st.textContent=syncMsg||(list.length+' of '+rows.length+' batches · Brewfather synced '+(d.bfSyncTime?new Date(d.bfSyncTime).toLocaleString():'unknown')+' · data saved '+(d.savedAt?new Date(d.savedAt).toLocaleString():'unknown')+(OCD.gh.has()?'':' · add your GitHub token in Settings to edit and to refresh from Brewfather')); }
     const arrow=c=>sort.col!==c?'<span class="ar">⇅</span>':'<span class="ar on">'+(sort.dir===1?'↑':'↓')+'</span>';
     let h='<thead><tr>'+COLS.map(([c,l])=>c?`<th class="sortable" data-sort="${c}">${l}${arrow(c)}</th>`:`<th>${l}</th>`).join('')+'<th></th></tr></thead><tbody>';
     if(!list.length) h+='<tr><td colspan="14" class="empty">No results</td></tr>';
@@ -104,10 +106,49 @@ window.BrewHistory=(()=>{
     try{ await OCD.save(o=>{const h=(o.history||[]).find(x=>String(x.batch)===String(batch)); if(!h) throw new Error('Batch #'+batch+' not found.'); h.bfStatus=key; if(o.bfBatchCache&&o.bfBatchCache[batch]) delete o.bfBatchCache[batch];},'Set status of brew #'+batch+' to '+label+' (dashboard)'); afterSave(); flash('Batch #'+batch+' set to '+label+'.'); }
     catch(e){ flash(e.message,true); render(); }
   }
+  // ---------- Brewfather refresh: start the bf_sync.yml Action, wait for it, reload the data ----------
+  function syncAgeMin(){ const d=OCD.get(), t=d&&d.bfSyncTime?Date.parse(d.bfSyncTime):NaN; return isNaN(t)?Infinity:(Date.now()-t)/60000; }
+  function setSyncMsg(t){ syncMsg=t; const b=$('hist-sync'); if(b) b.disabled=syncing; if(started) render(); }
+  async function syncNow(auto){
+    if(syncing) return;
+    if(!OCD.gh.has()){ if(!auto&&window.OCDSettings) OCDSettings.open('To refresh from Brewfather, paste your GitHub token and click Save & test.'); return; }
+    const c=OCD.gh.cfg(), base='https://api.github.com/repos/'+c.repo+'/actions/workflows/'+WORKFLOW;
+    syncing=true; setSyncMsg('Refreshing from Brewfather… starting the sync');
+    try{
+      const started0=Date.now();
+      const r=await fetch(base+'/dispatches',{method:'POST',headers:OCD.gh.headers(),body:JSON.stringify({ref:c.branch})});
+      if(r.status===401||r.status===403||r.status===404) throw new Error('GitHub refused to start the sync (HTTP '+r.status+'). The token needs the "Actions: Read and write" permission for this repository. Showing the last published data.');
+      if(!r.ok) throw new Error('GitHub returned HTTP '+r.status+' when starting the sync. Showing the last published data.');
+      let done=false;
+      for(let i=0;i<48&&!done;i++){
+        setSyncMsg('Refreshing from Brewfather… waiting for the sync ('+Math.round((Date.now()-started0)/1000)+' s)');
+        await new Promise(s=>setTimeout(s,i===0?5000:5000));
+        const rr=await fetch(base+'/runs?event=workflow_dispatch&per_page=5&t='+Date.now(),{headers:OCD.gh.headers()});
+        if(!rr.ok) continue;
+        const run=((await rr.json()).workflow_runs||[]).find(x=>new Date(x.created_at).getTime()>=started0-20000);
+        if(!run||run.status!=='completed') continue;
+        if(run.conclusion!=='success') throw new Error('The Brewfather sync finished with "'+run.conclusion+'". Check the Actions tab of the repository. Showing the last published data.');
+        done=true;
+      }
+      if(!done) throw new Error('The Brewfather sync is still running after 4 minutes. Showing the last published data; try again shortly.');
+      await OCD.reload();
+      syncing=false; syncMsg=''; afterSave(); flash('Refreshed from Brewfather at '+new Date().toLocaleTimeString()+'.');
+    }catch(e){ syncing=false; syncMsg=''; const b=$('hist-sync'); if(b) b.disabled=false; if(started) flash(e.message,true); else console.warn(e.message); }
+  }
+  function autoSync(){          // once per browser session, when the published data is stale
+    let seen=null; try{ seen=sessionStorage.getItem(SYNC_FLAG); }catch(e){}
+    if(seen||!OCD.gh.has()) return;
+    try{ sessionStorage.setItem(SYNC_FLAG,'1'); }catch(e){}
+    if(syncAgeMin()<STALE_MIN) return;
+    syncNow(true);
+  }
+
   function wire(){
     if(wired) return; wired=true;
     ['hist-cat','hist-statusf'].forEach(id=>$(id).addEventListener('change',render)); $('hist-search').addEventListener('input',render);
     $('hist-add').onclick=()=>openEditor(null);
+    if(!$('hist-sync')){ const b=document.createElement('button'); b.className='ocd-btn ghost'; b.id='hist-sync'; b.textContent='↻ Refresh from Brewfather'; b.title='Starts the Brewfather sync (about a minute), then reloads the data'; $('hist-add').insertAdjacentElement('afterend',b); }
+    $('hist-sync').onclick=()=>syncNow(false);
     $('hist-table').addEventListener('click',e=>{
       const s=e.target.closest('[data-sort]'); if(s){const c=s.dataset.sort; if(sort.col===c) sort.dir*=-1; else{sort.col=c;sort.dir=1;} render(); return;}
       const ed=e.target.closest('[data-edit]'); if(ed) openEditor(ed.dataset.edit);
@@ -115,5 +156,6 @@ window.BrewHistory=(()=>{
     });
     $('hist-table').addEventListener('change',e=>{const s=e.target.closest('[data-status]'); if(s) setStatus(s.dataset.status,s.value,s);});
   }
-  return{ mount(){ if(started)return; started=true; wire(); OCD.ready.then(render); }, reload(){ if(started) OCD.reload().then(render); }, refresh(){ if(started) render(); } };
+  OCD.ready.then(autoSync);     // new browser session: refresh Brewfather data once, if it is stale
+  return{ mount(){ if(started)return; started=true; wire(); OCD.ready.then(render); }, reload(){ if(started) OCD.reload().then(render); }, refresh(){ if(started) render(); }, syncNow:()=>syncNow(false) };
 })();
