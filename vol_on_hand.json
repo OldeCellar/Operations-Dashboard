@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-05T09:09:55.246Z",
-  "inventoryDate": "2026-12-05",
+  "generatedAt": "2026-12-06T00:10:43.639Z",
+  "inventoryDate": "2026-12-06",
   "beers": [
     {
       "name": "Dark Side of the Moon",
@@ -51,7 +51,7 @@
   ],
   "counts": {
     "completedBatches": 4,
-    "requestRows": 2161,
+    "requestRows": 2160,
     "events": 5
   }
 }
