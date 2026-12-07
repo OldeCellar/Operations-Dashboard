@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T08:25:18.699Z",
+  "generatedAt": "2026-12-07T22:57:30.114Z",
   "inventoryDate": "2026-12-07",
   "beers": [
     {
@@ -41,7 +41,7 @@
     "Strata"
   ],
   "counts": {
-    "completedBatches": 3,
+    "completedBatches": 5,
     "requestRows": 2160,
     "events": 5
   }
