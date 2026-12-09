@@ -1,0 +1,16 @@
+Operations Dashboard RELEASE 0.23.0  (Session 12, December 9, 2026)
+Module 2b step 1: new scheduling engine, dry run only. Nothing on the existing tabs changes.
+
+NEW files
+  js/scheduler-engine-v2.js   0.1.0   new engine (reads the Tank Catalog)
+  js/engine-compare.js        0.1.0   "Engine Compare" tab (old and new schedule side by side)
+
+CHANGED files (copy over the existing ones)
+  index.html                  0.23.0  adds <section id="view-compare">; meta ocd-version 0.23.0
+  js/app.js                   0.21.0  adds the Engine Compare tab
+  js/versions.js              0.1.0   release 0.23.0; loads the two new scripts; expected versions
+
+UNCHANGED (still live): scheduler-engine.js 0.4.0, schedule.js 0.4.1, purchasing.js 0.7.0, everything else as in 0.22.0.
+
+ROLLBACK: put back index.html, js/app.js and js/versions.js from 0.22.0 and delete the two new js files. Nothing is saved to brewery_data.json by this release.
+After deploying: hard refresh, check the footer shows no red version.
