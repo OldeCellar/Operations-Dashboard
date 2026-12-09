@@ -1,6 +1,6 @@
 {
   "appVersion": "v33.28-20261002",
-  "savedAt": "2026-12-09T12:07:19.807Z",
+  "savedAt": "2026-12-09T12:11:57.866Z",
   "beers": [
     {
       "id": 1,
@@ -215,7 +215,13 @@
       ],
       "note": "Serve week of May 1",
       "seqStart": 22,
-      "enabled": true
+      "enabled": true,
+      "targets": [
+        [
+          5,
+          1
+        ]
+      ]
     },
     {
       "id": 12,
