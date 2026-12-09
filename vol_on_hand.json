@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-08T08:16:14.550Z",
-  "inventoryDate": "2026-12-08",
+  "generatedAt": "2026-12-09T05:52:46.997Z",
+  "inventoryDate": "2026-12-09",
   "beers": [
     {
       "name": "Dark Side of the Moon",
-      "volume": 108.16,
+      "volume": 106.09,
       "source": "brewfather",
       "batches": [
         573
