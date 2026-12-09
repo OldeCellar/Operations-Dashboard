@@ -1,6 +1,6 @@
 {
   "appVersion": "v33.28-20261002",
-  "savedAt": "2026-12-09T11:13:16.730Z",
+  "savedAt": "2026-12-09T11:13:36.426Z",
   "beers": [
     {
       "id": 1,
@@ -302,12 +302,13 @@
       "t": 28,
       "m": 56,
       "total": 84,
-      "rotationOrder": 2,
+      "rotationOrder": 4,
       "target": null,
       "seqStart": 22,
-      "note": "",
+      "note": "Lager Rotation 4",
       "enabled": true,
-      "id": 16
+      "id": 16,
+      "targets": null
     },
     {
       "name": "Wheat Vodka",
