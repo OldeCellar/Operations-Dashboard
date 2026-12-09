@@ -1,6 +1,6 @@
 {
   "appVersion": "v33.28-20261002",
-  "savedAt": "2026-12-09T10:53:07.946Z",
+  "savedAt": "2026-12-09T10:53:18.700Z",
   "beers": [
     {
       "id": 1,
@@ -448,7 +448,7 @@
       "targets": null,
       "note": "",
       "enabled": true,
-      "rotationOrder": null,
+      "rotationOrder": 3,
       "seqStart": null,
       "id": 24
     },
