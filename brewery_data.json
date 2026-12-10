@@ -1,6 +1,6 @@
 {
   "appVersion": "v33.28-20261002",
-  "savedAt": "2026-12-10T19:05:54.446Z",
+  "savedAt": "2026-12-10T19:15:34.305Z",
   "beers": [
     {
       "id": 1,
@@ -1040,6 +1040,19 @@
       "tank": "",
       "dateTapped": "2024-07-06",
       "dateKicked": "2024-08-03",
+      "notes": "",
+      "bfStatus": "Archived"
+    },
+    {
+      "batch": 2,
+      "name": "Wineos Plain Ol Sugar Wash",
+      "beerId": 24,
+      "seq": 1,
+      "date": "2024-06-09",
+      "kegDate": "2024-07-09",
+      "tank": "Tank 05",
+      "dateTapped": "",
+      "dateKicked": "",
       "notes": "",
       "bfStatus": "Archived"
     },
@@ -2182,19 +2195,6 @@
       "date": "2026-11-10",
       "kegDate": "2024-02-17",
       "tank": "Tank 01",
-      "dateTapped": "",
-      "dateKicked": "",
-      "notes": "",
-      "bfStatus": "Archived"
-    },
-    {
-      "batch": 2,
-      "name": "Wineos Plain Ol Sugar Wash",
-      "beerId": 24,
-      "seq": 1,
-      "date": "2026-11-10",
-      "kegDate": "2024-07-09",
-      "tank": "Tank 05",
       "dateTapped": "",
       "dateKicked": "",
       "notes": "",
