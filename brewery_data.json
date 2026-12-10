@@ -1,6 +1,6 @@
 {
   "appVersion": "v33.28-20261002",
-  "savedAt": "2026-12-10T18:52:42.169Z",
+  "savedAt": "2026-12-10T18:52:54.240Z",
   "beers": [
     {
       "id": 1,
@@ -256,7 +256,8 @@
       "note": "Serve first week of Nov",
       "seqStart": 1,
       "enabled": true,
-      "targets": null
+      "targets": null,
+      "plannedL": 155
     },
     {
       "id": 13,
