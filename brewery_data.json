@@ -1,6 +1,6 @@
 {
   "appVersion": "v33.28-20261002",
-  "savedAt": "2026-12-10T18:55:38.198Z",
+  "savedAt": "2026-12-10T18:55:54.346Z",
   "beers": [
     {
       "id": 1,
@@ -499,7 +499,8 @@
       "enabled": true,
       "rotationOrder": 3,
       "seqStart": null,
-      "id": 24
+      "id": 24,
+      "plannedL": 155
     },
     {
       "name": "Olde Cellar Reserve",
