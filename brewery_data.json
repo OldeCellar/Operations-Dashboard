@@ -1,6 +1,6 @@
 {
   "appVersion": "v33.28-20261002",
-  "savedAt": "2026-12-10T18:52:54.240Z",
+  "savedAt": "2026-12-10T18:53:41.452Z",
   "beers": [
     {
       "id": 1,
@@ -439,7 +439,8 @@
       "seqStart": null,
       "note": "Based on Kagua Saison",
       "enabled": true,
-      "id": 21
+      "id": 21,
+      "plannedL": 155
     },
     {
       "name": "White Lotus",
