@@ -1,4 +1,4 @@
-(window.OCD_V=window.OCD_V||{})['history.js']='0.2.0';
+(window.OCD_V=window.OCD_V||{})['history.js']='0.2.1';
 /* 0.2.0: Brewfather refresh on load. In each new browser session (token saved, data older than STALE_MIN) the page starts the bf_sync.yml Action, waits, then reloads the data; a "Refresh from Brewfather" button does the same on demand.
    Brew History tab: the Scheduler's history table (status from the Brewfather cache, days on tap, per-beer averages) with log / edit / delete / status edits saved via OCD.save. */
 window.BrewHistory=(()=>{
@@ -73,7 +73,7 @@ window.BrewHistory=(()=>{
     const g=id=>modal.querySelector('#'+id), msg=(t,e)=>{g('hb-msg').textContent=t;g('hb-msg').className='ocd-msg'+(e?' err':'');};
     if(ex&&!names.includes(ex.name)) g('hb-name').insertAdjacentHTML('afterbegin',`<option>${esc(ex.name)}</option>`);
     g('hb-name').value=ex?ex.name:names[0]; g('hb-batch').value=ex?ex.batch:nextBatch; g('hb-seq').value=ex?(ex.seq||''):suggestSeq(g('hb-name').value);
-    g('hb-date').value=ex?(ex.date||''):''; g('hb-keg').value=ex?(ex.kegDate||''):''; g('hb-tank').value=ex&&ex.tank?ex.tank:'Tank 01'; g('hb-notes').value=ex?(ex.notes||''):'';
+    g('hb-date').value=ex?(ex.date||''):''; g('hb-keg').value=ex?(ex.kegDate||''):''; (function(){const sel=g('hb-tank'),cur=ex&&ex.tank?ex.tank:'',names=(OCD.tanks?OCD.tanks.list().filter(t=>t.active).map(t=>t.name):['Tank 01','Tank 02','Tank 03']);if(cur&&names.indexOf(cur)<0)names.push(cur);sel.innerHTML=names.map(n=>'<option>'+n+'</option>').join('');sel.value=cur||names[0];})(); g('hb-notes').value=ex?(ex.notes||''):'';
     g('hb-name').onchange=()=>{ if(!ex) g('hb-seq').value=suggestSeq(g('hb-name').value); };
     modal.addEventListener('click',e=>{if(e.target===modal)modal.remove();}); g('hb-cancel').onclick=()=>modal.remove();
     g('hb-save').onclick=async()=>{

@@ -3,7 +3,7 @@
    What is new:
    - Tanks come from the Tank Catalog (OCD.tanks.effective()): lane, optional category, capacity, Tank 05 + 06 combined or not.
    - Each lane (ipa, lager, flex, spirit) has its OWN rotation (rotationOrder 1,2,3...). Tanks of one lane share it.
-   - Seasonals are placed first (Flex tanks first, then any tank except Spirit), then one brew per Saturday in the order IPA, Lager, Flex filler, Spirit.
+   - Seasonals are placed first (Flex tanks first, then any tank except Spirit), then one brew per Saturday in the order IPA, Lager, Flex filler (Spirit is only offered as an extra brew).
    - A tank is a list of busy periods (brew date to keg date + minDaysAfterKeg). A brew is only placed where its whole period is clear.
    - Capacity: the beer's planned size = Brewfather batchSize of its latest batch, else the beer's plannedL (Beer Catalog), else not checked.
      A beer that fits no matching tank goes in the largest matching tank and is flagged.
@@ -11,7 +11,8 @@
    Output shape follows the old engine: { today, schedule, tanksNow, tanks, warnings }. */
 window.SchedulerEngineV2=(()=>{
   const DAY=86400000, FAR_FUTURE=new Date(2099,0,1);
-  const LANE_ORDER=['ipa','lager','flex','spirit'];          // Saturday waterfall (confirmed Dec 9)
+  const LANE_ORDER=['ipa','lager','flex'];                    // Saturday waterfall (Dec 9). Spirit is NOT placed on Saturdays: it is offered as an extra brew on any ticked day (next step)
+  const ROT_LANES=['ipa','lager','flex','spirit'];            // lanes that keep a rotation (Spirit's is used by the extra-brew offers)
   const SEASONAL_LANE_ORDER=['flex','lager','ipa','','spirit']; // Flex first, then any tank; Spirit never (see below)
   const BF_IN_TANK=new Set(['Brewing','Fermenting']), BF_ACTIVE=new Set(['Planning','Brewing','Fermenting','Conditioning']);
   let BEERS=[],HIST=[],OVERRIDES={},CACHE={},EXTRA={accepted:[],declined:[]},TODAY=null,MINDAYS=1,WARN=[];
@@ -178,7 +179,7 @@ window.SchedulerEngineV2=(()=>{
 
     // ---- pass 4: one brew per Saturday, lane waterfall, each lane with its own rotation ----
     const lists={},idx={};
-    LANE_ORDER.forEach(L=>{
+    ROT_LANES.forEach(L=>{
       lists[L]=BEERS.filter(b=>b.enabled!==false&&b.lane===L&&(b.cat||'').toLowerCase()!=='seasonal'&&b.rotationOrder!=null&&b.rotationOrder!=='')
         .sort((a,b)=>(a.rotationOrder||99)-(b.rotationOrder||99));
       const last=[...HIST].filter(h=>h.date&&parseDate(h.date)<=TODAY).sort((a,b)=>parseDate(a.date)-parseDate(b.date)||a.batch-b.batch)
