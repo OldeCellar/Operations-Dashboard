@@ -1,6 +1,6 @@
 {
   "appVersion": "v33.28-20261002",
-  "savedAt": "2026-12-10T18:53:41.452Z",
+  "savedAt": "2026-12-10T18:54:26.348Z",
   "beers": [
     {
       "id": 1,
@@ -131,7 +131,8 @@
       "note": "Open week filler",
       "seqStart": 1,
       "enabled": true,
-      "targets": null
+      "targets": null,
+      "plannedL": 155
     },
     {
       "id": 8,
