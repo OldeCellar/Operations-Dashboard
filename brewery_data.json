@@ -1,6 +1,6 @@
 {
   "appVersion": "v33.28-20261002",
-  "savedAt": "2026-12-10T18:54:37.335Z",
+  "savedAt": "2026-12-10T18:54:51.421Z",
   "beers": [
     {
       "id": 1,
@@ -331,7 +331,8 @@
       "note": "",
       "enabled": true,
       "id": 15,
-      "targets": null
+      "targets": null,
+      "plannedL": 155
     },
     {
       "name": "MaiBock",
