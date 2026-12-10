@@ -1,6 +1,6 @@
 {
   "appVersion": "v33.28-20261002",
-  "savedAt": "2026-12-10T18:46:09.122Z",
+  "savedAt": "2026-12-10T18:46:17.248Z",
   "beers": [
     {
       "id": 1,
@@ -55,7 +55,8 @@
       "note": "Lager rotation #3",
       "seqStart": 34,
       "enabled": true,
-      "targets": null
+      "targets": null,
+      "plannedL": 155
     },
     {
       "id": 4,
