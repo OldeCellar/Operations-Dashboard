@@ -1,0 +1,12 @@
+Operations Dashboard RELEASE 0.23.1  (Session 12, December 9, 2026)
+Replaces 0.23.0 (never deployed together with it: deploy this package only). Module 2b step 1 dry run.
+
+NEW files
+  js/scheduler-engine-v2.js   0.1.0   new engine (reads the Tank Catalog; Spirit is not placed on Saturdays)
+  js/engine-compare.js        0.1.0   "Engine Compare" tab
+CHANGED files (copy over the existing ones)
+  index.html     0.23.1   adds <section id="view-compare">
+  js/app.js      0.21.0   adds the Engine Compare tab
+  js/history.js  0.2.1    Tank dropdown in Log/Edit brew now lists every active tank of the Tank Catalog (Tank 05 and 06 can be chosen)
+  js/versions.js 0.1.0    release 0.23.1; loads the two new scripts; expected versions
+ROLLBACK: put back index.html, js/app.js, js/history.js and js/versions.js from 0.22.0; delete the two new js files. This release saves nothing to brewery_data.json.
