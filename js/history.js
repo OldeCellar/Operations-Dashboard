@@ -1,4 +1,4 @@
-(window.OCD_V=window.OCD_V||{})['history.js']='0.2.1';
+(window.OCD_V=window.OCD_V||{})['history.js']='0.2.2';
 /* 0.2.0: Brewfather refresh on load. In each new browser session (token saved, data older than STALE_MIN) the page starts the bf_sync.yml Action, waits, then reloads the data; a "Refresh from Brewfather" button does the same on demand.
    Brew History tab: the Scheduler's history table (status from the Brewfather cache, days on tap, per-beer averages) with log / edit / delete / status edits saved via OCD.save. */
 window.BrewHistory=(()=>{
@@ -85,7 +85,8 @@ window.BrewHistory=(()=>{
         await OCD.save(o=>{
           o.history=o.history||[];
           if(ex){ const cur=o.history.find(h=>String(h.batch)===String(ex.batch)); if(!cur) throw new Error('Batch #'+ex.batch+' is no longer in the history.');
-                  if(batchNo!==ex.batch&&o.history.some(h=>h.batch===batchNo)) throw new Error('Batch #'+batchNo+' already exists.'); Object.assign(cur,fields); }
+                  if(batchNo!==ex.batch&&o.history.some(h=>h.batch===batchNo)) throw new Error('Batch #'+batchNo+' already exists.'); if(name!==cur.name){ const nb=(o.beers||[]).find(x=>x.name===name); if(nb) cur.beerId=nb.id; }   // a changed beer name moves the batch to that beer
+                  Object.assign(cur,fields); }
           else { if(o.history.some(h=>h.batch===batchNo)) throw new Error('Batch #'+batchNo+' is already in the history.');
                  const b=(o.beers||[]).find(x=>x.name===name); o.history.push(Object.assign({},fields,{beerId:b?b.id:undefined,dateTapped:'',dateKicked:''})); }
           o.history.sort((a,b)=>String(a.date).localeCompare(String(b.date)));

@@ -1,4 +1,4 @@
-(window.OCD_V=window.OCD_V||{})['catalog.js']='0.3.0';
+(window.OCD_V=window.OCD_V||{})['catalog.js']='0.4.0';
 /* Beer Catalog tab: view + edit. Edits go through OCD.save (re-reads the latest brewery_data.json, applies the change, commits). */
 window.BeerCatalog=(()=>{
   let started=false,wired=false,modal=null;
@@ -33,12 +33,13 @@ window.BeerCatalog=(()=>{
       <td class="nm">${esc(b.name)}</td><td>${esc(b.style)}</td>
       <td><span class="pill ${esc(b.cat.replace(' ','-'))}">${esc(CAT[b.cat]||b.cat)}</span></td>
       <td>${esc(laneName(b.lane))}</td>
+      <td class="n">${b.plannedL??'—'}</td>
       <td class="n">${b.t??'—'}</td><td class="n">${b.m??'—'}</td><td class="n">${b.total??'—'}</td>
       <td class="n">${b.pri??'—'}</td><td class="n">${b.rotationOrder??'—'}</td>
       <td>${esc(targets(b).join(', ')||'—')}</td>
       <td>${b.enabled===false?'Disabled':'Active'}</td>
       <td class="note">${esc(b.note||'')}</td>
-      <td><button class="editbtn" data-edit="${b.id}">Edit</button></td></tr>`).join('')||'<tr><td colspan="13" class="empty">No beers match.</td></tr>';
+      <td><button class="editbtn" data-edit="${b.id}">Edit</button></td></tr>`).join('')||'<tr><td colspan="14" class="empty">No beers match.</td></tr>';
   }
   function flash(text,err){const st=$('cat-status');st.dataset.flash='1';st.className='cat-status'+(err?' err':'');st.textContent=text;setTimeout(()=>{delete st.dataset.flash;render();},5000);}
 
@@ -56,6 +57,8 @@ window.BeerCatalog=(()=>{
         <div><label>Rotation order (1, 2, 3… or blank)<input id="be-rot" type="number" min="1"></label>
         <div class="hint">Sets the brew sequence within this beer's category. Lower number = brewed first. E.g. set Mellow Yellow=1, Czech Mate=2, Equinox=3 and they cycle in that order. Applies to all categories. Leaving it blank keeps the current value.</div></div></div>
       <div class="row2"><label>Tank days (fermentation)<input id="be-t" type="number" min="1"></label><label>Maturation days<input id="be-m" type="number" min="0"></label></div>
+      <label>Planned Batch Size (L)<input id="be-planned" type="number" min="0" step="any"></label>
+      <div class="hint">Optional. Used for the tank capacity check only when Brewfather has no batch size for this beer. Blank = none.</div>
       <label>Serve target dates (seasonal only — MM/DD, comma separated, e.g. 6/1, 7/1)<input id="be-targets" type="text"></label>
       <div class="hint">Leave blank for non-seasonal. Scheduler will back-calculate the brew date.</div>
       <label class="chk"><input id="be-enabled" type="checkbox"> Include in Scheduler</label>
@@ -82,7 +85,7 @@ window.BeerCatalog=(()=>{
     g('be-title').textContent=b?'Edit beer':'Add beer';
     g('be-name').value=b?b.name:''; g('be-style').value=b?(b.type||b.style||''):''; g('be-cat').value=b?b.cat:'core brand'; g('be-lane').value=b?b.lane:'flex';
     g('be-pri').value=b?b.pri??'':3; g('be-t').value=b?b.t??'':21; g('be-m').value=b?b.m??'':7; g('be-rot').value=b&&b.rotationOrder!=null?b.rotationOrder:''; g('be-seq').value=b&&b.seqStart!=null?b.seqStart:'';
-    g('be-targets').value=b?targetsText(b):''; g('be-note').value=b?(b.note||''):''; g('be-enabled').checked=b?b.enabled!==false:true;
+    g('be-planned').value=b&&b.plannedL!=null?b.plannedL:''; g('be-targets').value=b?targetsText(b):''; g('be-note').value=b?(b.note||''):''; g('be-enabled').checked=b?b.enabled!==false:true;
     g('be-delete').style.display=b?'':'none';
     g('be-save').onclick=()=>save(b);
     g('be-delete').onclick=()=>remove(b);
@@ -95,6 +98,9 @@ window.BeerCatalog=(()=>{
       const rot=g('be-rot').value.trim(), seq=g('be-seq').value.trim();
       const form={name,style:g('be-style').value.trim(),type:g('be-style').value.trim(),cat:g('be-cat').value,lane:g('be-lane').value,pri:parseInt(g('be-pri').value)||3,t,m,total:t+m,
         target:tg.length?tg[0]:null,targets:tg.length?tg:null,note:g('be-note').value,enabled:g('be-enabled').checked};
+      const pl=g('be-planned').value.trim();
+      if(g('be-planned').validity.badInput||(pl!==''&&!(Number(pl)>0))) throw new Error('Planned Batch Size must be a number above 0, or blank.');
+      form.plannedL=pl===''?null:Number(pl);
       msg('Saving to GitHub…'); g('be-save').disabled=true;
       await OCD.save(obj=>{
         obj.beers=obj.beers||[];
