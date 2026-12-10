@@ -1,6 +1,6 @@
 {
   "appVersion": "v33.28-20261002",
-  "savedAt": "2026-12-10T18:48:47.868Z",
+  "savedAt": "2026-12-10T18:49:03.055Z",
   "beers": [
     {
       "id": 1,
@@ -183,7 +183,8 @@
       ],
       "note": "Serve Jun–Aug (3 brews: Jun 1, Jul 1, Aug 1)",
       "seqStart": 1,
-      "enabled": true
+      "enabled": true,
+      "plannedL": 155
     },
     {
       "id": 10,
