@@ -1,6 +1,6 @@
 {
   "appVersion": "v33.28-20261002",
-  "savedAt": "2026-12-10T11:59:36.026Z",
+  "savedAt": "2026-12-10T11:59:57.337Z",
   "beers": [
     {
       "id": 1,
@@ -2156,19 +2156,6 @@
       "dateTapped": "",
       "dateKicked": "",
       "notes": "",
-      "bfStatus": "Archived"
-    },
-    {
-      "batch": 5,
-      "name": "Vodka",
-      "beerId": 24,
-      "seq": 1,
-      "date": "2026-11-10",
-      "kegDate": "2026-11-11",
-      "tank": "Tank 05",
-      "dateTapped": "",
-      "dateKicked": "",
-      "notes": "This is now in Tank 05",
       "bfStatus": "Archived"
     },
     {
