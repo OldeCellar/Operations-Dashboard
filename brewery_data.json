@@ -1,6 +1,6 @@
 {
   "appVersion": "v33.28-20261002",
-  "savedAt": "2026-12-10T18:46:30.347Z",
+  "savedAt": "2026-12-10T18:46:40.141Z",
   "beers": [
     {
       "id": 1,
@@ -287,7 +287,14 @@
       ],
       "note": "Serve first week of Dec",
       "seqStart": 1,
-      "enabled": true
+      "enabled": true,
+      "targets": [
+        [
+          12,
+          1
+        ]
+      ],
+      "plannedL": 155
     },
     {
       "name": "Fiddlers Flame",
