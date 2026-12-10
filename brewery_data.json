@@ -1,6 +1,6 @@
 {
   "appVersion": "v33.28-20261002",
-  "savedAt": "2026-12-10T18:46:40.141Z",
+  "savedAt": "2026-12-10T18:46:47.335Z",
   "beers": [
     {
       "id": 1,
@@ -203,7 +203,14 @@
       ],
       "note": "St Patrick's week",
       "seqStart": 1,
-      "enabled": true
+      "enabled": true,
+      "targets": [
+        [
+          3,
+          17
+        ]
+      ],
+      "plannedL": 155
     },
     {
       "id": 11,
