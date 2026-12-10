@@ -1,0 +1,11 @@
+Operations Dashboard RELEASE 0.23.2 (built December 10, 2026)
+
+Changed files
+  index.html        0.23.2  "Planned L" column header in Beer Catalog
+  js/versions.js    0.1.0   release 0.23.2
+  js/catalog.js     0.4.0   Planned Batch Size (L) column and edit field (beer.plannedL)
+  css/catalog.css   0.3.0   version only
+  js/history.js     0.2.2   Edit window: changing the beer also changes beerId
+
+Rollback: restore these five files from release 0.23.1.
+brewery_data.json is not in this package. Code.gs: no change.
