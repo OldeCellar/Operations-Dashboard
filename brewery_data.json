@@ -1,6 +1,6 @@
 {
   "appVersion": "v33.28-20261002",
-  "savedAt": "2026-12-10T11:59:57.337Z",
+  "savedAt": "2026-12-10T12:02:11.937Z",
   "beers": [
     {
       "id": 1,
@@ -2065,7 +2065,7 @@
       "dateTapped": "",
       "dateKicked": "",
       "notes": "",
-      "bfStatus": "Fermenting"
+      "bfStatus": "Archived"
     },
     {
       "batch": 571,
@@ -7200,25 +7200,6 @@
       "recipeName": "Wheat Vodka",
       "bfId": "KWF5ZjdoyXLDYGgdsc3CF5pnICAsB9",
       "bfStatusRaw": "Archived",
-      "isSpirit": true,
-      "batchSize": 155
-    },
-    "4": {
-      "status": "Fermenting",
-      "kegDate": "2026-10-03",
-      "bfBrewDate": "2026-10-03",
-      "abv": "",
-      "og": "",
-      "fg": "",
-      "keggedVol": null,
-      "tank": "Tank 05",
-      "dateTapped": null,
-      "dateKicked": null,
-      "recipeName": "Vodka",
-      "bfId": "0XAvaMInXbWcQM4DL5lrI4l4BuTUH6",
-      "bfStatusRaw": "Fermenting",
-      "kegeratorVol": 18,
-      "kegeratorIn": "2026-10-10",
       "isSpirit": true,
       "batchSize": 155
     },
