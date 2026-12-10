@@ -1,6 +1,6 @@
 {
   "appVersion": "v33.28-20261002",
-  "savedAt": "2026-12-10T18:49:03.055Z",
+  "savedAt": "2026-12-10T18:52:42.169Z",
   "beers": [
     {
       "id": 1,
@@ -276,7 +276,14 @@
       ],
       "note": "Serve Christmas week",
       "seqStart": 13,
-      "enabled": true
+      "enabled": true,
+      "targets": [
+        [
+          12,
+          20
+        ]
+      ],
+      "plannedL": 155
     },
     {
       "id": 14,
