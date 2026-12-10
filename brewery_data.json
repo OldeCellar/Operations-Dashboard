@@ -1,6 +1,6 @@
 {
   "appVersion": "v33.28-20261002",
-  "savedAt": "2026-12-10T18:45:38.807Z",
+  "savedAt": "2026-12-10T18:45:46.219Z",
   "beers": [
     {
       "id": 1,
@@ -17,7 +17,9 @@
       "target": null,
       "note": "Always on tap",
       "seqStart": 41,
-      "enabled": true
+      "enabled": true,
+      "targets": null,
+      "plannedL": 155
     },
     {
       "id": 2,
