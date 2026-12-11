@@ -1,0 +1,14 @@
+Operations Dashboard RELEASE 0.23.3 (built December 10, 2026)
+
+Changed files
+  js/versions.js            0.1.0  release 0.23.3
+  js/schedule-alerts.js     0.1.0  NEW: red alerts and brew-day settings
+  js/schedule.js            0.5.0  draws the alerts and settings
+  js/scheduler-engine-v2.js 0.1.1  overdue warning carries tank/beer/batch; overdue starts the day AFTER the keg date
+  js/data.js                0.6.0  OCD.scheduleRules
+  css/schedule.css          0.4.0
+  scripts/bf_import.py             publishes bfRawBrewDate, bfRawKegDate
+  .github/workflows/bf_sync.yml    no longer overwrites dates of Brewing/Fermenting batches; honors "Keep mine"
+
+Rollback: restore these files from 0.23.2 and delete js/schedule-alerts.js.
+brewery_data.json is not in either package. index.html and Code.gs: no change.
