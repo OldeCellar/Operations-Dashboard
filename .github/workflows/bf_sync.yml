@@ -157,12 +157,16 @@ jobs:
                       history['bfStatus'] = status
                       changed = True
 
-                  if keg_date and history.get('kegDate') != keg_date:
-                      history['kegDate'] = keg_date
-                      changed = True
+                  # Dates of batches still in a tank are not overwritten: the Dashboard asks which is correct.
+                  in_tank = status in ('Brewing', 'Fermenting')
+                  kept = history.get('keptDates') or {}
 
-                  if brew_date and history.get('date') != brew_date:
-                      history['date'] = brew_date
+                  for field, value in (('kegDate', keg_date), ('date', brew_date)):
+                      if not value or history.get(field) == value:
+                          continue
+                      if history.get(field) and (in_tank or (kept.get(field) or {}).get('bf') == value):
+                          continue
+                      history[field] = value
                       changed = True
 
                   if changed:
