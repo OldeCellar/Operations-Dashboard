@@ -1,4 +1,4 @@
-(window.OCD_V=window.OCD_V||{})['data.js']='0.5.0';
+(window.OCD_V=window.OCD_V||{})['data.js']='0.6.0';
 /* Shared data loader. ONE setting decides where brewery_data.json lives.
    Stage 2 (now): this repo's own copy, kept fresh by the nightly bf_sync.yml Action and by the Scheduler/dashboard saves. */
 window.OCD=window.OCD||{};
@@ -144,6 +144,9 @@ OCD.tanks=(function(){
   }
   return{LANES,CATS,COMBINE,DEFAULTS,hasTable:()=>!!table(),list,byName,laneName,catName,combinedActive,effective};
 })();
+/* Brew-day settings. brewery_data.json "scheduleRules" = {brewDays:[0=Sun..6=Sat], minDaysAfterKeg}. */
+OCD.scheduleRules={get(){const r=(OCD._data&&OCD._data.scheduleRules)||{};
+  return{brewDays:Array.isArray(r.brewDays)?r.brewDays:[6],minDaysAfterKeg:Number.isInteger(r.minDaysAfterKeg)&&r.minDaysAfterKeg>=0?r.minDaysAfterKeg:1};}};
 /* Beer-name -> {primary, categories} in the Request Log's vocabulary, built from the catalog (enabled beers only). */
 OCD.requestLogCatalog=function(){
   const d=OCD._data; if(!d||!Array.isArray(d.beers)) return null;

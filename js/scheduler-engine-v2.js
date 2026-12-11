@@ -1,4 +1,4 @@
-(window.OCD_V=window.OCD_V||{})['scheduler-engine-v2.js']='0.1.0';
+(window.OCD_V=window.OCD_V||{})['scheduler-engine-v2.js']='0.1.1';
 /* Scheduling engine v2 (Module 2b). Runs BESIDE the old engine (js/scheduler-engine.js); nothing uses it except the "Engine Compare" tab.
    What is new:
    - Tanks come from the Tank Catalog (OCD.tanks.effective()): lane, optional category, capacity, Tank 05 + 06 combined or not.
@@ -23,7 +23,7 @@ window.SchedulerEngineV2=(()=>{
   const fmtISO=d=>d?d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'):'';
   const saturdayOf=d=>{if(!d)return null;const r=new Date(d);if(isNaN(r.getTime()))return null;r.setDate(r.getDate()+(r.getDay()===6?0:6-r.getDay()));r.setHours(0,0,0,0);return r;};
   const satOnOrBefore=d=>{const x=new Date(d);x.setHours(12,0,0,0);x.setDate(x.getDate()-(x.getDay()===6?0:x.getDay()+1));x.setHours(12,0,0,0);return x;};
-  const warn=(kind,msg)=>WARN.push({kind,msg});
+  const warn=(kind,msg,info)=>WARN.push(Object.assign({kind,msg},info));
 
   function beerByName(name){
     if(!name)return null;const k=name.toLowerCase().trim();
@@ -110,8 +110,8 @@ window.SchedulerEngineV2=(()=>{
       if(h.tank&&!t)return;                                  // Tank 00 / unknown tank: not a fermenter
       if(!t)t=tanks.find(x=>x.lane===beer.lane)||null;       // no tank recorded: the beer's lane tank
       if(!t)return;
-      const stuck=kd<=TODAY&&isInTank(h);
-      if(stuck)warn('stale',`Batch #${h.batch} ${h.name} is in ${t.name} but its keg date (${fmtISO(kd)}) has passed and Brewfather still says it is in the tank. ${t.name} is treated as busy until the keg date is corrected.`);
+      const stuck=kd<TODAY&&isInTank(h);
+      if(stuck)warn('stale',`Batch #${h.batch} ${h.name} is in ${t.name} but its keg date (${fmtISO(kd)}) has passed and Brewfather still says it is in the tank. ${t.name} is treated as busy until the keg date is corrected.`,{batch:h.batch,beer:h.name,tank:t.name,keg:fmtISO(kd)});
       occupy(t,bd,stuck?FAR_FUTURE:kd,'#'+h.batch);
     });
     const histSats=new Set(HIST.filter(h=>h.date).map(h=>parseDate(h.date)).filter(Boolean).map(dt=>fmtISO(saturdayOf(dt))));

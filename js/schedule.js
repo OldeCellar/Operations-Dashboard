@@ -1,4 +1,4 @@
-(window.OCD_V=window.OCD_V||{})['schedule.js']='0.4.1';
+(window.OCD_V=window.OCD_V||{})['schedule.js']='0.5.0';
 /* Production Schedule tab (read-only). All scheduling decisions come from SchedulerEngine (the Scheduler v33.28 code). */
 window.ProductionSchedule=(()=>{
   let started=false,wired=false,R=null,tlOffset=0;
@@ -174,6 +174,7 @@ window.ProductionSchedule=(()=>{
     X=eng.extraSlots(R);
     $('sch-tanks').innerHTML=tanksHtml(); $('sch-timeline').innerHTML=timelineHtml();
     $('sch-accepted').innerHTML=acceptedHtml(); $('sch-slots').innerHTML=slotsHtml(); fillViewFrom(); $('sch-table').innerHTML=scheduleTable(); $('sch-times').innerHTML='BF sync: <b>'+(d.bfSyncTime?new Date(d.bfSyncTime).toLocaleString():'not synced')+'</b> · Schedule built: <b>'+new Date().toLocaleString()+'</b>'; $('sch-gaps').innerHTML=gapsHtml();
+    if(window.ScheduleAlerts) ScheduleAlerts.render();
   }
   function wire(){
     if(wired)return; wired=true;
