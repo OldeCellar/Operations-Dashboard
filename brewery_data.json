@@ -1,6 +1,6 @@
 {
   "appVersion": "v33.28-20261002",
-  "savedAt": "2026-12-10T19:19:43.330Z",
+  "savedAt": "2026-12-11T19:18:28.518Z",
   "beers": [
     {
       "id": 1,
@@ -184,7 +184,7 @@
           1
         ]
       ],
-      "note": "Serve Jun\u2013Aug (3 brews: Jun 1, Jul 1, Aug 1)",
+      "note": "Serve Jun–Aug (3 brews: Jun 1, Jul 1, Aug 1)",
       "seqStart": 1,
       "enabled": true,
       "plannedL": 155
@@ -3161,7 +3161,7 @@
         "onHand": 0,
         "unit": "g",
         "bf_cost": 0.032,
-        "bf_lotNo": "Passion fruit, Grapefruit, Strawberry, Dank. Strata, formerly known as X-331, is Indie Hop\u2019s first hop variety to be released out of the Oregon State Aroma Hop Breeding Program in Corvallis, Oregon. Born in 2009, Strata is the progeny of an open pollinated Perle located in an Oregon State experimental field at Corvallis, Oregon. From the get-go, this hop was out to impress. Between its strong disease resistance, vigorous growing habit, and complex layers of aroma, x331 rose to the top of an impressive group of competitors.",
+        "bf_lotNo": "Passion fruit, Grapefruit, Strawberry, Dank. Strata, formerly known as X-331, is Indie Hop’s first hop variety to be released out of the Oregon State Aroma Hop Breeding Program in Corvallis, Oregon. Born in 2009, Strata is the progeny of an open pollinated Perle located in an Oregon State experimental field at Corvallis, Oregon. From the get-go, this hop was out to impress. Between its strong disease resistance, vigorous growing habit, and complex layers of aroma, x331 rose to the top of an impressive group of competitors.",
         "bf_supplier": "",
         "lastBFSync": "2026-12-11T13:26:42.397691-05:00"
       },
@@ -3249,7 +3249,7 @@
         "onHand": 280,
         "unit": "g",
         "bf_cost": 0.0275,
-        "bf_lotNo": "Passion fruit, Grapefruit, Strawberry, Dank. Strata, formerly known as X-331, is Indie Hop\u2019s first hop variety to be released out of the Oregon State Aroma Hop Breeding Program in Corvallis, Oregon. Born in 2009, Strata is the progeny of an open pollinated Perle located in an Oregon State experimental field at Corvallis, Oregon. From the get-go, this hop was out to impress. Between its strong disease resistance, vigorous growing habit, and complex layers of aroma, x331 rose to the top of an impressive group of competitors.",
+        "bf_lotNo": "Passion fruit, Grapefruit, Strawberry, Dank. Strata, formerly known as X-331, is Indie Hop’s first hop variety to be released out of the Oregon State Aroma Hop Breeding Program in Corvallis, Oregon. Born in 2009, Strata is the progeny of an open pollinated Perle located in an Oregon State experimental field at Corvallis, Oregon. From the get-go, this hop was out to impress. Between its strong disease resistance, vigorous growing habit, and complex layers of aroma, x331 rose to the top of an impressive group of competitors.",
         "bf_supplier": "",
         "lastBFSync": "2026-12-11T13:26:42.397691-05:00"
       },
@@ -3447,7 +3447,7 @@
         "onHand": -38,
         "unit": "g",
         "bf_cost": 0.032,
-        "bf_lotNo": "Passion fruit, Grapefruit, Strawberry, Dank. Strata, formerly known as X-331, is Indie Hop\u2019s first hop variety to be released out of the Oregon State Aroma Hop Breeding Program in Corvallis, Oregon. Born in 2009, Strata is the progeny of an open pollinated Perle located in an Oregon State experimental field at Corvallis, Oregon. From the get-go, this hop was out to impress. Between its strong disease resistance, vigorous growing habit, and complex layers of aroma, x331 rose to the top of an impressive group of competitors.",
+        "bf_lotNo": "Passion fruit, Grapefruit, Strawberry, Dank. Strata, formerly known as X-331, is Indie Hop’s first hop variety to be released out of the Oregon State Aroma Hop Breeding Program in Corvallis, Oregon. Born in 2009, Strata is the progeny of an open pollinated Perle located in an Oregon State experimental field at Corvallis, Oregon. From the get-go, this hop was out to impress. Between its strong disease resistance, vigorous growing habit, and complex layers of aroma, x331 rose to the top of an impressive group of competitors.",
         "bf_supplier": "",
         "lastBFSync": "2026-12-11T13:26:42.397691-05:00"
       },
@@ -3579,7 +3579,7 @@
         "onHand": 26.1,
         "unit": "g",
         "bf_cost": 0.01991,
-        "bf_lotNo": "Saaz hops are the famous landrace variety from the Czechia region, but this is specifically US Saaz, grown by our friends at Virgil Gamache Farms in Toppenish, WA. US Saaz caries some of the same floral and spicy elements as Czech Saaz, but this American-grown lot presents with brighter citrus and a hint of cherry. US Saaz hops work well in classic European styles and lagers, but also fits perfectly in new twists on those styles. Aroma: Classic noble aromas. Floral, citrus, and spice. Typical Analytical Range Alpha: 3.0-5.0% Beta: 4.0-6.0% Total Oil: 0.3-1.0 ml/100g US SAAZ HOP SUBSTITUTIONS US Saaz is the obvious choice to replace the scarce Czech grown Saaz. US Saaz hops carry similar characteristics and flavor profiles as East Kent Golding, US Golding, and Hallertau Mittlefr\u00fch making these hops an excellent substitution in your next light lager.",
+        "bf_lotNo": "Saaz hops are the famous landrace variety from the Czechia region, but this is specifically US Saaz, grown by our friends at Virgil Gamache Farms in Toppenish, WA. US Saaz caries some of the same floral and spicy elements as Czech Saaz, but this American-grown lot presents with brighter citrus and a hint of cherry. US Saaz hops work well in classic European styles and lagers, but also fits perfectly in new twists on those styles. Aroma: Classic noble aromas. Floral, citrus, and spice. Typical Analytical Range Alpha: 3.0-5.0% Beta: 4.0-6.0% Total Oil: 0.3-1.0 ml/100g US SAAZ HOP SUBSTITUTIONS US Saaz is the obvious choice to replace the scarce Czech grown Saaz. US Saaz hops carry similar characteristics and flavor profiles as East Kent Golding, US Golding, and Hallertau Mittlefrüh making these hops an excellent substitution in your next light lager.",
         "bf_supplier": "",
         "lastBFSync": "2026-12-11T13:26:42.397691-05:00"
       },
@@ -3689,7 +3689,7 @@
         "onHand": 2446,
         "unit": "g",
         "bf_cost": 0.023,
-        "bf_lotNo": "Discovered by Virgil Gamache Farms, Amarillo\u00ae Brand VGXP01 is one of the top ten aroma varieties utilized by craft brewers. It features relatively high alpha acids along with extremely high levels of myrcene for citrus and grapefruit flavors. Aroma Profile: Citrus, Herbal, Spicy, Stone Fruit, Woody",
+        "bf_lotNo": "Discovered by Virgil Gamache Farms, Amarillo® Brand VGXP01 is one of the top ten aroma varieties utilized by craft brewers. It features relatively high alpha acids along with extremely high levels of myrcene for citrus and grapefruit flavors. Aroma Profile: Citrus, Herbal, Spicy, Stone Fruit, Woody",
         "bf_supplier": "",
         "lastBFSync": "2026-12-11T13:26:42.397691-05:00"
       },
@@ -3733,7 +3733,7 @@
         "onHand": 2480,
         "unit": "g",
         "bf_cost": 0.023,
-        "bf_lotNo": "Discovered by Virgil Gamache Farms, Amarillo\u00ae Brand VGXP01 is one of the top ten aroma varieties utilized by craft brewers. It features relatively high alpha acids along with extremely high levels of myrcene for citrus and grapefruit flavors. Aroma Profile: Citrus, Herbal, Spicy, Stone Fruit, Woody",
+        "bf_lotNo": "Discovered by Virgil Gamache Farms, Amarillo® Brand VGXP01 is one of the top ten aroma varieties utilized by craft brewers. It features relatively high alpha acids along with extremely high levels of myrcene for citrus and grapefruit flavors. Aroma Profile: Citrus, Herbal, Spicy, Stone Fruit, Woody",
         "bf_supplier": "",
         "lastBFSync": "2026-12-11T13:26:42.397691-05:00"
       },
@@ -3821,7 +3821,7 @@
         "onHand": 1460,
         "unit": "g",
         "bf_cost": 0.01409,
-        "bf_lotNo": "Passion fruit, Grapefruit, Strawberry, Dank. Strata, formerly known as X-331, is Indie Hop\u2019s first hop variety to be released out of the Oregon State Aroma Hop Breeding Program in Corvallis, Oregon. Born in 2009, Strata is the progeny of an open pollinated Perle located in an Oregon State experimental field at Corvallis, Oregon. From the get-go, this hop was out to impress. Between its strong disease resistance, vigorous growing habit, and complex layers of aroma, x331 rose to the top of an impressive group of competitors.",
+        "bf_lotNo": "Passion fruit, Grapefruit, Strawberry, Dank. Strata, formerly known as X-331, is Indie Hop’s first hop variety to be released out of the Oregon State Aroma Hop Breeding Program in Corvallis, Oregon. Born in 2009, Strata is the progeny of an open pollinated Perle located in an Oregon State experimental field at Corvallis, Oregon. From the get-go, this hop was out to impress. Between its strong disease resistance, vigorous growing habit, and complex layers of aroma, x331 rose to the top of an impressive group of competitors.",
         "bf_supplier": "",
         "lastBFSync": "2026-12-11T13:26:42.397691-05:00"
       },
@@ -3865,7 +3865,7 @@
         "onHand": 4033.6,
         "unit": "g",
         "bf_cost": 0.0209,
-        "bf_lotNo": "Saaz hops are the famous landrace variety from the Czechia region, but this is specifically US Saaz, grown by our friends at Virgil Gamache Farms in Toppenish, WA. US Saaz caries some of the same floral and spicy elements as Czech Saaz, but this American-grown lot presents with brighter citrus and a hint of cherry. US Saaz hops work well in classic European styles and lagers, but also fits perfectly in new twists on those styles. Aroma: Classic noble aromas. Floral, citrus, and spice. Typical Analytical Range Alpha: 3.0-5.0% Beta: 4.0-6.0% Total Oil: 0.3-1.0 ml/100g US SAAZ HOP SUBSTITUTIONS US Saaz is the obvious choice to replace the scarce Czech grown Saaz. US Saaz hops carry similar characteristics and flavor profiles as East Kent Golding, US Golding, and Hallertau Mittlefr\u00fch making these hops an excellent substitution in your next light lager.",
+        "bf_lotNo": "Saaz hops are the famous landrace variety from the Czechia region, but this is specifically US Saaz, grown by our friends at Virgil Gamache Farms in Toppenish, WA. US Saaz caries some of the same floral and spicy elements as Czech Saaz, but this American-grown lot presents with brighter citrus and a hint of cherry. US Saaz hops work well in classic European styles and lagers, but also fits perfectly in new twists on those styles. Aroma: Classic noble aromas. Floral, citrus, and spice. Typical Analytical Range Alpha: 3.0-5.0% Beta: 4.0-6.0% Total Oil: 0.3-1.0 ml/100g US SAAZ HOP SUBSTITUTIONS US Saaz is the obvious choice to replace the scarce Czech grown Saaz. US Saaz hops carry similar characteristics and flavor profiles as East Kent Golding, US Golding, and Hallertau Mittlefrüh making these hops an excellent substitution in your next light lager.",
         "bf_supplier": "",
         "lastBFSync": "2026-12-11T13:26:42.397691-05:00"
       },
@@ -3975,7 +3975,7 @@
         "onHand": 4018.2,
         "unit": "g",
         "bf_cost": 0.022,
-        "bf_lotNo": "Saaz hops are the famous landrace variety from the Czechia region, but this is specifically US Saaz, grown by our friends at Virgil Gamache Farms in Toppenish, WA. US Saaz caries some of the same floral and spicy elements as Czech Saaz, but this American-grown lot presents with brighter citrus and a hint of cherry. US Saaz hops work well in classic European styles and lagers, but also fits perfectly in new twists on those styles. Aroma: Classic noble aromas. Floral, citrus, and spice. Typical Analytical Range Alpha: 3.0-5.0% Beta: 4.0-6.0% Total Oil: 0.3-1.0 ml/100g US SAAZ HOP SUBSTITUTIONS US Saaz is the obvious choice to replace the scarce Czech grown Saaz. US Saaz hops carry similar characteristics and flavor profiles as East Kent Golding, US Golding, and Hallertau Mittlefr\u00fch making these hops an excellent substitution in your next light lager.",
+        "bf_lotNo": "Saaz hops are the famous landrace variety from the Czechia region, but this is specifically US Saaz, grown by our friends at Virgil Gamache Farms in Toppenish, WA. US Saaz caries some of the same floral and spicy elements as Czech Saaz, but this American-grown lot presents with brighter citrus and a hint of cherry. US Saaz hops work well in classic European styles and lagers, but also fits perfectly in new twists on those styles. Aroma: Classic noble aromas. Floral, citrus, and spice. Typical Analytical Range Alpha: 3.0-5.0% Beta: 4.0-6.0% Total Oil: 0.3-1.0 ml/100g US SAAZ HOP SUBSTITUTIONS US Saaz is the obvious choice to replace the scarce Czech grown Saaz. US Saaz hops carry similar characteristics and flavor profiles as East Kent Golding, US Golding, and Hallertau Mittlefrüh making these hops an excellent substitution in your next light lager.",
         "bf_supplier": "",
         "lastBFSync": "2026-12-11T13:26:42.397691-05:00"
       },
@@ -4523,7 +4523,7 @@
         "onHand": 42.257,
         "unit": "g",
         "bf_cost": null,
-        "bf_lotNo": "1\u20133 mL per hectoliter (hL)\nWhich works out to:\n0.01\u20130.03 mL per liter = 0.01\u20130.03 g/L",
+        "bf_lotNo": "1–3 mL per hectoliter (hL)\nWhich works out to:\n0.01–0.03 mL per liter = 0.01–0.03 g/L",
         "bf_supplier": "",
         "lastBFSync": "2026-12-11T13:26:42.397691-05:00"
       },
@@ -4543,7 +4543,7 @@
         "onHand": 22.45,
         "unit": "g",
         "bf_cost": 0,
-        "bf_lotNo": "Servomyces stands out as the best yeast nutrient containing zinc for beer yeasts.\nWhy Servomyces?\n\nIt's a zinc-enriched inactive yeast (Lallemand product) providing bioavailable zinc (0.15-0.5 ppm target in wort) bound in yeast hulls, protecting it from wort chelation\u2014unlike plain zinc salts. This speeds fermentation, prevents stuck ferments, boosts yeast health/growth, and improves beer quality in high-gravity or stressful conditions.\nKey Benefits for Beer\n\n    Dramatically faster starts and healthier yeast metabolism vs. inorganic zinc.\n\n    Supports all beer styles, especially lagers/high-ABV/adjunct-heavy.\n\n    Adds trace minerals (magnesium too) beyond just zinc.\n\nDosage: 1g per 100L wort (10 ppm), added to boil or cold side. Pairs well with other nutrients.",
+        "bf_lotNo": "Servomyces stands out as the best yeast nutrient containing zinc for beer yeasts.\nWhy Servomyces?\n\nIt's a zinc-enriched inactive yeast (Lallemand product) providing bioavailable zinc (0.15-0.5 ppm target in wort) bound in yeast hulls, protecting it from wort chelation—unlike plain zinc salts. This speeds fermentation, prevents stuck ferments, boosts yeast health/growth, and improves beer quality in high-gravity or stressful conditions.\nKey Benefits for Beer\n\n    Dramatically faster starts and healthier yeast metabolism vs. inorganic zinc.\n\n    Supports all beer styles, especially lagers/high-ABV/adjunct-heavy.\n\n    Adds trace minerals (magnesium too) beyond just zinc.\n\nDosage: 1g per 100L wort (10 ppm), added to boil or cold side. Pairs well with other nutrients.",
         "bf_supplier": "",
         "lastBFSync": "2026-12-11T13:26:42.397691-05:00"
       },
@@ -4703,7 +4703,7 @@
         "onHand": 0,
         "unit": "g",
         "bf_cost": 0.049,
-        "bf_lotNo": "Dose at 0.2003g/kg\nUltraflo\u00ae Max is a high-performing blend of \u03b2-glucanase and an arabinoxylanase that makes it possible to degrade both major cell wall components to ensure minimum viscosity and get the best wort separation and beer filtration. This enzyme blend will break down \u03b2-glucans and arabinoxylans into non-viscous polysaccharides and thus increasing extract run off of a more concentrated wort.\n\nhttps://biosolutions.novozymes.com/en/products/craft-brewing/ultraflo-max-faster-filtration",
+        "bf_lotNo": "Dose at 0.2003g/kg\nUltraflo® Max is a high-performing blend of β-glucanase and an arabinoxylanase that makes it possible to degrade both major cell wall components to ensure minimum viscosity and get the best wort separation and beer filtration. This enzyme blend will break down β-glucans and arabinoxylans into non-viscous polysaccharides and thus increasing extract run off of a more concentrated wort.\n\nhttps://biosolutions.novozymes.com/en/products/craft-brewing/ultraflo-max-faster-filtration",
         "bf_supplier": "",
         "lastBFSync": "2026-12-11T13:26:42.397691-05:00"
       },
@@ -4763,7 +4763,7 @@
         "onHand": 424,
         "unit": "g",
         "bf_cost": 0.101,
-        "bf_lotNo": "dose rate 20-40g/hL \n\nAdd Phantasm during the whirlpool at rates of 1 \u2013 2 lbs per bbl (1 \u2013 2.5 oz per 5-gallon batch) and ferment with a thiolized yeast strain. Can also use at high krausen.\n\nPhantasm will bring a touch of fermentables to your beer, around 0.3\u00b0P (1.0012 SG) alongside a slight pH drop.\n\nIngredients: Marlborough Sauvignon Blanc Grapes\nCountry of Origin: New Zealand",
+        "bf_lotNo": "dose rate 20-40g/hL \n\nAdd Phantasm during the whirlpool at rates of 1 – 2 lbs per bbl (1 – 2.5 oz per 5-gallon batch) and ferment with a thiolized yeast strain. Can also use at high krausen.\n\nPhantasm will bring a touch of fermentables to your beer, around 0.3°P (1.0012 SG) alongside a slight pH drop.\n\nIngredients: Marlborough Sauvignon Blanc Grapes\nCountry of Origin: New Zealand",
         "bf_supplier": "",
         "lastBFSync": "2026-12-11T13:26:42.397691-05:00"
       },
@@ -4783,7 +4783,7 @@
         "onHand": 433.85,
         "unit": "g",
         "bf_cost": null,
-        "bf_lotNo": "DAP is sometimes used with beer yeast but isn't typically the first choice for standard all-malt beer fermentations.\nWhen Recommended\n\nMost all-malt worts naturally provide sufficient Yeast Assimilable Nitrogen (YAN, usually >250-300 ppm), so DAP supplementation is rarely needed for healthy beer yeast strains. It's more commonly recommended for challenging beer scenarios like high-gravity worts (>8% ABV), high-adjunct/sugar washes (e.g., seltzers), or nutrient-poor extracts to prevent stuck ferments and off-flavors like H2S.\nBetter Alternatives\n\nBeer brewers often prefer complete yeast nutrients like Fermaid K/O, Wyeast Nutrient, or Servomyces over pure DAP, as these provide a broader nutrient profile (amino acids, vitamins, sterols) beyond just nitrogen. Pure DAP works as a nitrogen boost but lacks these extras, making it more wine/mead/cider-oriented.\nDosage for Beer\n\nIf using DAP, stick to \u00bd tsp (about 1.5g) per 5-gallon batch, added late in the boil\u2014equivalent to roughly 0.13-0.2 g/L. Split additions (50% early, 50% mid-ferment) for high-gravity beers to avoid excess yeast growth",
+        "bf_lotNo": "DAP is sometimes used with beer yeast but isn't typically the first choice for standard all-malt beer fermentations.\nWhen Recommended\n\nMost all-malt worts naturally provide sufficient Yeast Assimilable Nitrogen (YAN, usually >250-300 ppm), so DAP supplementation is rarely needed for healthy beer yeast strains. It's more commonly recommended for challenging beer scenarios like high-gravity worts (>8% ABV), high-adjunct/sugar washes (e.g., seltzers), or nutrient-poor extracts to prevent stuck ferments and off-flavors like H2S.\nBetter Alternatives\n\nBeer brewers often prefer complete yeast nutrients like Fermaid K/O, Wyeast Nutrient, or Servomyces over pure DAP, as these provide a broader nutrient profile (amino acids, vitamins, sterols) beyond just nitrogen. Pure DAP works as a nitrogen boost but lacks these extras, making it more wine/mead/cider-oriented.\nDosage for Beer\n\nIf using DAP, stick to ½ tsp (about 1.5g) per 5-gallon batch, added late in the boil—equivalent to roughly 0.13-0.2 g/L. Split additions (50% early, 50% mid-ferment) for high-gravity beers to avoid excess yeast growth",
         "bf_supplier": "",
         "lastBFSync": "2026-12-11T13:26:42.397691-05:00"
       },
@@ -7257,7 +7257,7 @@
       "bfId": "yO4NOGwDiidyp9TrvvKkBB8QPmvvT6",
       "bfStatusRaw": "Archived",
       "isSpirit": true,
-      "batchSize": 50.0
+      "batchSize": 50
     },
     "2": {
       "status": "Archived",
@@ -7266,13 +7266,13 @@
       "kegDate": "2024-07-09",
       "bfStatusRaw": "Archived",
       "isSpirit": true,
-      "batchSize": 200.0
+      "batchSize": 200
     },
     "3": {
       "status": "Archived",
       "kegDate": "2024-07-10",
       "bfBrewDate": "2024-06-30",
-      "keggedVol": 164.0,
+      "keggedVol": 164,
       "abv": "",
       "og": 1.05,
       "fg": 0.996,
@@ -7283,7 +7283,7 @@
       "bfId": "KWF5ZjdoyXLDYGgdsc3CF5pnICAsB9",
       "bfStatusRaw": "Archived",
       "isSpirit": true,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "4": {
       "status": "Archived",
@@ -7296,8 +7296,8 @@
       "bfId": "GtIFu9puNNgANMZ6qOWHCwQ5KkCghJ",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 18.0,
-      "kegeratorVol": 18.0,
+      "batchSize": 18,
+      "kegeratorVol": 18,
       "kegeratorIn": "2026-10-10"
     },
     "5": {
@@ -7312,13 +7312,13 @@
       "tank": "Tank 05",
       "bfStatusRaw": "Fermenting",
       "isSpirit": true,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "451": {
       "status": "Archived",
       "kegDate": "2023-03-11",
       "bfBrewDate": "2023-03-04",
-      "keggedVol": 149.0,
+      "keggedVol": 149,
       "abv": "",
       "og": 1.05,
       "fg": 1.008,
@@ -7329,13 +7329,13 @@
       "bfId": "IHUsgGWVdIn2jGNLiybZuAvRtfGMmd",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 150.0
+      "batchSize": 150
     },
     "452": {
       "status": "Archived",
       "kegDate": "2023-03-25",
       "bfBrewDate": "2023-03-11",
-      "keggedVol": 146.0,
+      "keggedVol": 146,
       "abv": 5.9,
       "og": 1.05,
       "fg": 1.005,
@@ -7346,13 +7346,13 @@
       "bfId": "gz1EAm4qQcpWeXDLVjlwc5puxqYZ62",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 150.0
+      "batchSize": 150
     },
     "453": {
       "status": "Archived",
       "kegDate": "2023-04-22",
       "bfBrewDate": "2023-03-25",
-      "keggedVol": 148.0,
+      "keggedVol": 148,
       "abv": 7.9,
       "og": 1.07,
       "fg": 1.01,
@@ -7363,13 +7363,13 @@
       "bfId": "mTZa9oZxh1Hi5qsPQYOYowAtsbcnHR",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 150.0
+      "batchSize": 150
     },
     "454": {
       "status": "Archived",
       "kegDate": "2023-05-03",
       "bfBrewDate": "2023-04-22",
-      "keggedVol": 146.0,
+      "keggedVol": 146,
       "abv": 5.8,
       "og": 1.051,
       "fg": 1.007,
@@ -7380,13 +7380,13 @@
       "bfId": "XUmdAtGFxjkNIsiZRSfFg5X8KsSwOC",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 158.0
+      "batchSize": 158
     },
     "455": {
       "status": "Archived",
       "kegDate": "2023-05-17",
       "bfBrewDate": "2023-05-06",
-      "keggedVol": 146.0,
+      "keggedVol": 146,
       "abv": 5.4,
       "og": 1.051,
       "fg": 1.01,
@@ -7397,13 +7397,13 @@
       "bfId": "l15d2VPQ0xrnXWTTn0Bv3vXeApVs8E",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 150.0
+      "batchSize": 150
     },
     "456": {
       "status": "Archived",
       "kegDate": "2023-05-27",
       "bfBrewDate": "2023-05-20",
-      "keggedVol": 146.0,
+      "keggedVol": 146,
       "abv": 7,
       "og": 1.061,
       "fg": 1.008,
@@ -7414,13 +7414,13 @@
       "bfId": "eC3xkru3MWWcqqCfEei6PwAfk1gU61",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 150.0
+      "batchSize": 150
     },
     "457": {
       "status": "Archived",
       "kegDate": "2023-06-01",
       "bfBrewDate": "2023-05-27",
-      "keggedVol": 159.0,
+      "keggedVol": 159,
       "abv": 4.3,
       "og": 1.044,
       "fg": 1.011,
@@ -7431,13 +7431,13 @@
       "bfId": "qTdb7HtZtCkHcyyuxQH1N9oM9TdWEw",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 150.0
+      "batchSize": 150
     },
     "458": {
       "status": "Archived",
       "kegDate": "2023-06-14",
       "bfBrewDate": "2023-06-03",
-      "keggedVol": 164.0,
+      "keggedVol": 164,
       "abv": "",
       "og": 1.046,
       "fg": 1.011,
@@ -7448,13 +7448,13 @@
       "bfId": "FcmORFmzhYfQ9ZFg6Z3uY7M38VRlWK",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 150.0
+      "batchSize": 150
     },
     "459": {
       "status": "Archived",
       "kegDate": "2023-06-29",
       "bfBrewDate": "2023-06-17",
-      "keggedVol": 157.0,
+      "keggedVol": 157,
       "abv": 5.9,
       "og": 1.05,
       "fg": 1.005,
@@ -7465,13 +7465,13 @@
       "bfId": "TlGl4RnnSQ6IE9RLRLQokSSw54JydH",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 150.0
+      "batchSize": 150
     },
     "460": {
       "status": "Archived",
       "kegDate": "2023-07-06",
       "bfBrewDate": "2023-07-01",
-      "keggedVol": 160.0,
+      "keggedVol": 160,
       "abv": 6.2,
       "og": 1.05,
       "fg": 1.003,
@@ -7482,13 +7482,13 @@
       "bfId": "fmOkgazwlTIJ222aijksIYpw9TcWvt",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 165.0
+      "batchSize": 165
     },
     "461": {
       "status": "Archived",
       "kegDate": "2023-07-20",
       "bfBrewDate": "2023-07-08",
-      "keggedVol": 160.0,
+      "keggedVol": 160,
       "abv": "",
       "og": 1.055,
       "fg": 1.01,
@@ -7499,13 +7499,13 @@
       "bfId": "Bv9wuT1plqdryEczpttaNjkyfABajj",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 165.0
+      "batchSize": 165
     },
     "462": {
       "status": "Archived",
       "kegDate": "2023-08-02",
       "bfBrewDate": "2023-07-22",
-      "keggedVol": 155.0,
+      "keggedVol": 155,
       "abv": 4.7,
       "og": 1.046,
       "fg": 1.01,
@@ -7516,13 +7516,13 @@
       "bfId": "fPLF91fzonWWtXKXPwhoLUq3eB2Ths",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 165.0
+      "batchSize": 165
     },
     "463": {
       "status": "Archived",
       "kegDate": "2023-08-17",
       "bfBrewDate": "2023-08-05",
-      "keggedVol": 157.0,
+      "keggedVol": 157,
       "abv": 7,
       "og": 1.063,
       "fg": 1.01,
@@ -7533,13 +7533,13 @@
       "bfId": "VrxKGbouE8V2wegT37GXQz97hT0FGi",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 165.0
+      "batchSize": 165
     },
     "464": {
       "status": "Archived",
       "kegDate": "2023-08-30",
       "bfBrewDate": "2023-08-19",
-      "keggedVol": 165.0,
+      "keggedVol": 165,
       "abv": "",
       "og": 1.054,
       "fg": 1.01,
@@ -7550,13 +7550,13 @@
       "bfId": "MKctn81YuGqyAmI52BIREg1BN1wXIo",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 165.0
+      "batchSize": 165
     },
     "465": {
       "status": "Archived",
       "kegDate": "2023-09-14",
       "bfBrewDate": "2023-09-02",
-      "keggedVol": 154.0,
+      "keggedVol": 154,
       "abv": "",
       "og": 1.056,
       "fg": 1.014,
@@ -7567,13 +7567,13 @@
       "bfId": "RJnvICmuaBuNXSUieIULEZLDvrLH4s",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 165.0
+      "batchSize": 165
     },
     "466": {
       "status": "Archived",
       "kegDate": "2023-09-28",
       "bfBrewDate": "2023-09-16",
-      "keggedVol": 147.0,
+      "keggedVol": 147,
       "abv": "",
       "og": 1.059,
       "fg": 1.004,
@@ -7584,13 +7584,13 @@
       "bfId": "PkzQPUexzRYLEBosk3pCatXSLJaI2p",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 165.0
+      "batchSize": 165
     },
     "467": {
       "status": "Archived",
       "kegDate": "2023-10-13",
       "bfBrewDate": "2023-09-29",
-      "keggedVol": 148.0,
+      "keggedVol": 148,
       "abv": "",
       "og": 1.061,
       "fg": 1.01,
@@ -7601,13 +7601,13 @@
       "bfId": "KNKX1chTSkrS0cKsw8lUdMuRr192yy",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 165.0
+      "batchSize": 165
     },
     "468": {
       "status": "Archived",
       "kegDate": "2023-10-26",
       "bfBrewDate": "2023-10-14",
-      "keggedVol": 152.0,
+      "keggedVol": 152,
       "abv": "",
       "og": 1.052,
       "fg": 1.01,
@@ -7618,13 +7618,13 @@
       "bfId": "MhF9NihrO8eIBpCc2CfPbh3g1cl9rF",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 165.0
+      "batchSize": 165
     },
     "469": {
       "status": "Archived",
       "kegDate": "2023-11-09",
       "bfBrewDate": "2023-10-28",
-      "keggedVol": 142.0,
+      "keggedVol": 142,
       "abv": "",
       "og": 1.061,
       "fg": 1.01,
@@ -7635,13 +7635,13 @@
       "bfId": "52W7VtiFsf4oi1vHZ5XqEttWhO6JBT",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 165.0
+      "batchSize": 165
     },
     "470": {
       "status": "Archived",
       "kegDate": "2023-11-30",
       "bfBrewDate": "2023-11-11",
-      "keggedVol": 159.0,
+      "keggedVol": 159,
       "abv": 5.4,
       "og": 1.05,
       "fg": 1.009,
@@ -7652,13 +7652,13 @@
       "bfId": "hNbN5sNIyk4I9IxVeoQ20sEEPRmxF5",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 165.0
+      "batchSize": 165
     },
     "471": {
       "status": "Archived",
       "kegDate": "2023-12-14",
       "bfBrewDate": "2023-11-25",
-      "keggedVol": 149.0,
+      "keggedVol": 149,
       "abv": "",
       "og": 1.07,
       "fg": 1.01,
@@ -7669,13 +7669,13 @@
       "bfId": "RNa1Zq3cz9uGjxT4Yvw8nuLpt2a2sW",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "472": {
       "status": "Archived",
       "kegDate": "2023-12-08",
       "bfBrewDate": "2023-12-02",
-      "keggedVol": 143.0,
+      "keggedVol": 143,
       "abv": 4.9,
       "og": 1.044,
       "fg": 1.007,
@@ -7686,13 +7686,13 @@
       "bfId": "hljScJTdJLXscH6os0RWoncMlbzo5R",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 165.0
+      "batchSize": 165
     },
     "473": {
       "status": "Archived",
       "kegDate": "2023-12-28",
       "bfBrewDate": "2023-12-09",
-      "keggedVol": 150.0,
+      "keggedVol": 150,
       "abv": 6.6,
       "og": 1.06,
       "fg": 1.01,
@@ -7703,13 +7703,13 @@
       "bfId": "eEaaqqXOf8eBgqbCRX5K6r51lddgze",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 165.0
+      "batchSize": 165
     },
     "474": {
       "status": "Archived",
       "kegDate": "2024-01-03",
       "bfBrewDate": "2023-12-16",
-      "keggedVol": 160.0,
+      "keggedVol": 160,
       "abv": 5.9,
       "og": 1.05,
       "fg": 1.005,
@@ -7720,13 +7720,13 @@
       "bfId": "tPyfb41Vmm5W9jRKaok7bxIgI0eToI",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 165.0
+      "batchSize": 165
     },
     "475": {
       "status": "Archived",
       "kegDate": "2024-01-10",
       "bfBrewDate": "2023-12-30",
-      "keggedVol": 165.0,
+      "keggedVol": 165,
       "abv": "",
       "og": 1.05,
       "fg": 1.01,
@@ -7737,13 +7737,13 @@
       "bfId": "07jlmCQtSutHJbJc9R8saC06TUUseZ",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 165.0
+      "batchSize": 165
     },
     "476": {
       "status": "Archived",
       "kegDate": "2024-01-24",
       "bfBrewDate": "2024-01-06",
-      "keggedVol": 161.0,
+      "keggedVol": 161,
       "abv": 6.4,
       "og": 1.055,
       "fg": 1.006,
@@ -7754,13 +7754,13 @@
       "bfId": "cEONTPjtB3uBZK02fET8Xu87oENhYA",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 165.0
+      "batchSize": 165
     },
     "477": {
       "status": "Archived",
       "kegDate": "2024-01-31",
       "bfBrewDate": "2024-01-13",
-      "keggedVol": 161.0,
+      "keggedVol": 161,
       "abv": 6.3,
       "og": 1.06,
       "fg": 1.012,
@@ -7771,13 +7771,13 @@
       "bfId": "jLzLvIySJmrFXkGPFmvpN4HRr0eW0N",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 165.0
+      "batchSize": 165
     },
     "478": {
       "status": "Archived",
       "kegDate": "2024-02-21",
       "bfBrewDate": "2024-01-27",
-      "keggedVol": 0.0,
+      "keggedVol": 0,
       "abv": 7.1,
       "og": 1.065,
       "fg": 1.011,
@@ -7788,13 +7788,13 @@
       "bfId": "uXGezYylqbMRvVccYF6lRtY8X6zFY4",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "479": {
       "status": "Archived",
       "kegDate": "2024-02-14",
       "bfBrewDate": "2024-02-03",
-      "keggedVol": 154.0,
+      "keggedVol": 154,
       "abv": "",
       "og": 1.052,
       "fg": 1.002,
@@ -7805,13 +7805,13 @@
       "bfId": "3trqXGKIBgPHkX3dLWfNxOtGXkO2E1",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 165.0
+      "batchSize": 165
     },
     "480": {
       "status": "Archived",
       "kegDate": "2024-03-06",
       "bfBrewDate": "2024-02-17",
-      "keggedVol": 156.0,
+      "keggedVol": 156,
       "abv": 7.5,
       "og": 1.062,
       "fg": 1.005,
@@ -7822,13 +7822,13 @@
       "bfId": "VIZwNVVJQpHy4RqHe8vSJOmHarEnmT",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 165.0
+      "batchSize": 165
     },
     "481": {
       "status": "Archived",
       "kegDate": "2024-03-02",
       "bfBrewDate": "2024-02-24",
-      "keggedVol": 145.0,
+      "keggedVol": 145,
       "abv": 7,
       "og": 1.063,
       "fg": null,
@@ -7839,13 +7839,13 @@
       "bfId": "mOdQ4GyKTAGGRqPq1A3L8vA4bF103M",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 185.0
+      "batchSize": 185
     },
     "482": {
       "status": "Archived",
       "kegDate": "2024-03-16",
       "bfBrewDate": "2024-03-09",
-      "keggedVol": 164.0,
+      "keggedVol": 164,
       "abv": "",
       "og": 1.05,
       "fg": 1.005,
@@ -7856,13 +7856,13 @@
       "bfId": "MN1pyh77UkdFD9d6NyuRAdtIh2FUg4",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 171.0
+      "batchSize": 171
     },
     "483": {
       "status": "Archived",
       "kegDate": "2024-03-27",
       "bfBrewDate": "2024-03-16",
-      "keggedVol": 159.0,
+      "keggedVol": 159,
       "abv": 5.6,
       "og": 1.053,
       "fg": 1.01,
@@ -7873,13 +7873,13 @@
       "bfId": "joArNTBvGeN2JD5gqmoc1nZu9BQHIP",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 165.0
+      "batchSize": 165
     },
     "484": {
       "status": "Archived",
       "kegDate": "2024-05-03",
       "bfBrewDate": "2024-03-23",
-      "keggedVol": 160.0,
+      "keggedVol": 160,
       "abv": "",
       "og": 1.062,
       "fg": 1.015,
@@ -7890,13 +7890,13 @@
       "bfId": "MljE2DqA0SLouZjiPf1l9plXSwe08j",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "485": {
       "status": "Archived",
       "kegDate": "2024-05-08",
       "bfBrewDate": "2024-04-06",
-      "keggedVol": 155.0,
+      "keggedVol": 155,
       "abv": 6.6,
       "og": 1.06,
       "fg": 1.01,
@@ -7907,13 +7907,13 @@
       "bfId": "aufwBxR4yiGMxcn8lHey2BbizZggOa",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "486": {
       "status": "Archived",
       "kegDate": "2024-05-15",
       "bfBrewDate": "2024-05-04",
-      "keggedVol": 153.0,
+      "keggedVol": 153,
       "abv": 7,
       "og": 1.06,
       "fg": 1.007,
@@ -7924,13 +7924,13 @@
       "bfId": "oJj2K0JsCgfZFHYJy2hAQ1ZDOhHTLx",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 165.0
+      "batchSize": 165
     },
     "487": {
       "status": "Archived",
       "kegDate": "2024-05-23",
       "bfBrewDate": "2024-05-11",
-      "keggedVol": 153.0,
+      "keggedVol": 153,
       "abv": "",
       "og": 1.06,
       "fg": 1.007,
@@ -7941,13 +7941,13 @@
       "bfId": "R8uXFl0lc1GCBA5zwH6XJ00eeY5VnN",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 165.0
+      "batchSize": 165
     },
     "488": {
       "status": "Archived",
       "kegDate": "2024-05-29",
       "bfBrewDate": "2024-05-18",
-      "keggedVol": 151.0,
+      "keggedVol": 151,
       "abv": 5.8,
       "og": 1.05,
       "fg": 1.006,
@@ -7958,13 +7958,13 @@
       "bfId": "sRU9EzqrmIRIKLOe6SWTk19u9higQT",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 154.0
+      "batchSize": 154
     },
     "489": {
       "status": "Archived",
       "kegDate": "2024-06-06",
       "bfBrewDate": "2024-05-25",
-      "keggedVol": 156.0,
+      "keggedVol": 156,
       "abv": "",
       "og": 1.042,
       "fg": 1.006,
@@ -7975,13 +7975,13 @@
       "bfId": "JNwArqHf3Tbox1Ap86JIIMVSDTYqwH",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 154.0
+      "batchSize": 154
     },
     "490": {
       "status": "Archived",
       "kegDate": "2024-06-22",
       "bfBrewDate": "2024-06-08",
-      "keggedVol": 154.0,
+      "keggedVol": 154,
       "abv": 5.6,
       "og": 1.052,
       "fg": 1.009,
@@ -7992,13 +7992,13 @@
       "bfId": "X9YoYFwooEOoCau4ObFQUVSlST6w8i",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 165.0
+      "batchSize": 165
     },
     "491": {
       "status": "Archived",
       "kegDate": "2024-06-26",
       "bfBrewDate": "2024-06-15",
-      "keggedVol": 157.0,
+      "keggedVol": 157,
       "abv": "",
       "og": 1.05,
       "fg": 1.005,
@@ -8009,13 +8009,13 @@
       "bfId": "2AOeCzp7C8c1l8r03TUJt77nkmjXXJ",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 165.0
+      "batchSize": 165
     },
     "492": {
       "status": "Archived",
       "kegDate": "2024-07-17",
       "bfBrewDate": "2024-06-29",
-      "keggedVol": 151.0,
+      "keggedVol": 151,
       "abv": "",
       "og": 1.05,
       "fg": 1.01,
@@ -8026,13 +8026,13 @@
       "bfId": "2G9KvtynIp5KQn4Hj1R7RUavLKkyg4",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 165.0
+      "batchSize": 165
     },
     "493": {
       "status": "Archived",
       "kegDate": "2024-07-24",
       "bfBrewDate": "2024-07-13",
-      "keggedVol": 149.0,
+      "keggedVol": 149,
       "abv": 5.8,
       "og": 1.047,
       "fg": 1.003,
@@ -8043,13 +8043,13 @@
       "bfId": "zueAagd5hQl2daYlJJUAHz94lif7I5",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 165.0
+      "batchSize": 165
     },
     "494": {
       "status": "Archived",
       "kegDate": "2024-08-07",
       "bfBrewDate": "2024-07-20",
-      "keggedVol": 158.0,
+      "keggedVol": 158,
       "abv": 5.5,
       "og": 1.05,
       "fg": 1.008,
@@ -8060,13 +8060,13 @@
       "bfId": "ZA62o03FGzy2G0kJcYf2Z7zmbTkHZ3",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 165.0
+      "batchSize": 165
     },
     "495": {
       "status": "Archived",
       "kegDate": "2024-08-14",
       "bfBrewDate": "2024-07-27",
-      "keggedVol": 153.0,
+      "keggedVol": 153,
       "abv": "",
       "og": 1.051,
       "fg": 1.003,
@@ -8077,13 +8077,13 @@
       "bfId": "EyVQyJw8itSmNJt55sXKvMT3Bxli2J",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 165.0
+      "batchSize": 165
     },
     "496": {
       "status": "Archived",
       "kegDate": "2024-08-28",
       "bfBrewDate": "2024-08-10",
-      "keggedVol": 158.0,
+      "keggedVol": 158,
       "abv": 6.6,
       "og": 1.05,
       "fg": 1,
@@ -8094,13 +8094,13 @@
       "bfId": "w3SdLzFBT6cvZ67bsMBVyz0F36YVYS",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "497": {
       "status": "Archived",
       "kegDate": "2024-09-04",
       "bfBrewDate": "2024-08-15",
-      "keggedVol": 165.0,
+      "keggedVol": 165,
       "abv": "",
       "og": 1.037,
       "fg": 1.007,
@@ -8111,13 +8111,13 @@
       "bfId": "At9M543fUXSRUFJsdCYZovRQUEwwQk",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "498": {
       "status": "Archived",
       "kegDate": "2024-10-23",
       "bfBrewDate": "2024-10-12",
-      "keggedVol": 165.0,
+      "keggedVol": 165,
       "abv": "",
       "og": 1.053,
       "fg": 1.005,
@@ -8128,13 +8128,13 @@
       "bfId": "HfOYn82kaV4lbKGSN7tCExxvG5o5fB",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 165.0
+      "batchSize": 165
     },
     "499": {
       "status": "Archived",
       "kegDate": "2024-10-30",
       "bfBrewDate": "2024-10-19",
-      "keggedVol": 151.0,
+      "keggedVol": 151,
       "abv": 5.6,
       "og": 1.053,
       "fg": 1.01,
@@ -8145,13 +8145,13 @@
       "bfId": "cN1IhZmFjzLnRQE77mXxDSPlpxKWft",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 165.0
+      "batchSize": 165
     },
     "500": {
       "status": "Archived",
       "kegDate": "2024-11-20",
       "bfBrewDate": "2024-11-02",
-      "keggedVol": 159.0,
+      "keggedVol": 159,
       "abv": 6.7,
       "og": 1.06,
       "fg": 1.009,
@@ -8162,13 +8162,13 @@
       "bfId": "YaGETYinLZx82Wjs01z0soLLPhKhQm",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "501": {
       "status": "Archived",
       "kegDate": "2024-12-11",
       "bfBrewDate": "2024-11-23",
-      "keggedVol": 146.0,
+      "keggedVol": 146,
       "abv": "",
       "og": 1.058,
       "fg": 1.006,
@@ -8179,13 +8179,13 @@
       "bfId": "0RdVb2OMnzBS4ASQjss2v6uUE7nhNT",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "502": {
       "status": "Archived",
       "kegDate": "2024-12-18",
       "bfBrewDate": "2024-11-30",
-      "keggedVol": 154.0,
+      "keggedVol": 154,
       "abv": 4.9,
       "og": 1.047,
       "fg": 1.01,
@@ -8196,13 +8196,13 @@
       "bfId": "yDc6FTRW4bTNg5wJDJzCnIVRRfbiCw",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 165.0
+      "batchSize": 165
     },
     "503": {
       "status": "Archived",
       "kegDate": "2024-12-31",
       "bfBrewDate": "2024-12-14",
-      "keggedVol": 163.0,
+      "keggedVol": 163,
       "abv": "",
       "og": 1.051,
       "fg": 1.01,
@@ -8213,13 +8213,13 @@
       "bfId": "ASAEOnjkKyGQTXM0SkD5VCmwOpF9Ak",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 165.0
+      "batchSize": 165
     },
     "504": {
       "status": "Archived",
       "kegDate": "2025-01-08",
       "bfBrewDate": "2024-12-21",
-      "keggedVol": 158.0,
+      "keggedVol": 158,
       "abv": 6.6,
       "og": 1.053,
       "fg": 1.003,
@@ -8230,13 +8230,13 @@
       "bfId": "aryrY6UVCW0UEBxzaz263w7WMWBE7C",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 165.0
+      "batchSize": 165
     },
     "505": {
       "status": "Archived",
       "kegDate": "2025-01-15",
       "bfBrewDate": "2025-01-04",
-      "keggedVol": 157.0,
+      "keggedVol": 157,
       "abv": 6.8,
       "og": 1.06,
       "fg": 1.008,
@@ -8247,13 +8247,13 @@
       "bfId": "sByQS523ur7gUH6rV3AxmdP8CRC16I",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 165.0
+      "batchSize": 165
     },
     "506": {
       "status": "Archived",
       "kegDate": "2025-02-05",
       "bfBrewDate": "2025-01-11",
-      "keggedVol": 162.0,
+      "keggedVol": 162,
       "abv": "",
       "og": 1.06,
       "fg": 1.008,
@@ -8264,13 +8264,13 @@
       "bfId": "BVDGDvAy9tJSgfenaKuuvoRp9V91kD",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "507": {
       "status": "Archived",
       "kegDate": "2025-02-12",
       "bfBrewDate": "2025-01-18",
-      "keggedVol": 151.0,
+      "keggedVol": 151,
       "abv": 7.5,
       "og": 1.061,
       "fg": 1.004,
@@ -8281,13 +8281,13 @@
       "bfId": "au2g3Re4PDQ1MUPs31vgiSLcAbSmPW",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "508": {
       "status": "Archived",
       "kegDate": "2025-02-18",
       "bfBrewDate": "2025-02-08",
-      "keggedVol": 153.0,
+      "keggedVol": 153,
       "abv": 6,
       "og": 1.051,
       "fg": 1.005,
@@ -8298,13 +8298,13 @@
       "bfId": "iuQrVGNzpMssAEg1pcNePwCehFwqck",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 165.0
+      "batchSize": 165
     },
     "509": {
       "status": "Archived",
       "kegDate": "2025-03-05",
       "bfBrewDate": "2025-02-15",
-      "keggedVol": 151.0,
+      "keggedVol": 151,
       "abv": "",
       "og": 1.069,
       "fg": 1.011,
@@ -8315,13 +8315,13 @@
       "bfId": "J3me95hR0w3Rwg1F9TtL3uAG56NOI6",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "510": {
       "status": "Archived",
       "kegDate": "2025-03-12",
       "bfBrewDate": "2025-02-22",
-      "keggedVol": 154.0,
+      "keggedVol": 154,
       "abv": "",
       "og": 1.062,
       "fg": 1.004,
@@ -8332,13 +8332,13 @@
       "bfId": "PFAGd0LaSwIUB0P5aOSv4XCRT1hVqU",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "511": {
       "status": "Archived",
       "kegDate": "2025-03-19",
       "bfBrewDate": "2025-03-08",
-      "keggedVol": 148.0,
+      "keggedVol": 148,
       "abv": 7.6,
       "og": 1.062,
       "fg": 1.004,
@@ -8349,13 +8349,13 @@
       "bfId": "hdQg9zawnNXJ5AiAukHoVwNqsfdYOf",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "512": {
       "status": "Archived",
       "kegDate": "2025-03-29",
       "bfBrewDate": "2025-03-15",
-      "keggedVol": 165.0,
+      "keggedVol": 165,
       "abv": "",
       "og": 1.047,
       "fg": 1.007,
@@ -8366,13 +8366,13 @@
       "bfId": "DALQcTIDGRysAJJwDHgO2x5GxbUsVk",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 165.0
+      "batchSize": 165
     },
     "513": {
       "status": "Archived",
       "kegDate": "2025-04-16",
       "bfBrewDate": "2025-03-22",
-      "keggedVol": 149.0,
+      "keggedVol": 149,
       "abv": 6.3,
       "og": 1.048,
       "fg": 1,
@@ -8383,13 +8383,13 @@
       "bfId": "kieZ6T0Lpi4UQcqwj70kirIURTt4CG",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 165.0
+      "batchSize": 165
     },
     "514": {
       "status": "Archived",
       "kegDate": "2025-05-07",
       "bfBrewDate": "2025-04-19",
-      "keggedVol": 162.0,
+      "keggedVol": 162,
       "abv": "",
       "og": 1.053,
       "fg": 1.005,
@@ -8400,13 +8400,13 @@
       "bfId": "FI8Q42YM4EI6LHoAYIRtccIn8Qqhf1",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 165.0
+      "batchSize": 165
     },
     "515": {
       "status": "Archived",
       "kegDate": "2025-05-13",
       "bfBrewDate": "2025-04-26",
-      "keggedVol": 156.0,
+      "keggedVol": 156,
       "abv": "",
       "og": 1.05,
       "fg": 1.005,
@@ -8417,13 +8417,13 @@
       "bfId": "2m1x6N0cC1cMWNwgjwzUuTlHCxAHvR",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 165.0
+      "batchSize": 165
     },
     "516": {
       "status": "Archived",
       "kegDate": "2025-06-04",
       "bfBrewDate": "2025-05-17",
-      "keggedVol": 165.0,
+      "keggedVol": 165,
       "abv": "",
       "og": 1.057,
       "fg": 1.005,
@@ -8434,13 +8434,13 @@
       "bfId": "2nWGJOujOPLihlSarCcd69Os2PFak2",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "517": {
       "status": "Archived",
       "kegDate": "2025-06-17",
       "bfBrewDate": "2025-05-31",
-      "keggedVol": 161.0,
+      "keggedVol": 161,
       "abv": 7.4,
       "og": 1.06,
       "fg": 1.004,
@@ -8451,13 +8451,13 @@
       "bfId": "bVrZ5KErLxCtYPUc3abFOh0IHbyD5Z",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "518": {
       "status": "Archived",
       "kegDate": "2025-06-18",
       "bfBrewDate": "2025-06-07",
-      "keggedVol": 159.0,
+      "keggedVol": 159,
       "abv": 4.7,
       "og": 1.044,
       "fg": 1.008,
@@ -8468,13 +8468,13 @@
       "bfId": "Wq2YGKRJJ5rVsA80mQ7FGpDjnYVdqh",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "519": {
       "status": "Archived",
       "kegDate": "2025-07-02",
       "bfBrewDate": "2025-06-21",
-      "keggedVol": 158.0,
+      "keggedVol": 158,
       "abv": "",
       "og": 1.048,
       "fg": 1.005,
@@ -8485,13 +8485,13 @@
       "bfId": "Ce5XcyVYe5Ls75A2pj3xCRmvikOjMy",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "520": {
       "status": "Archived",
       "kegDate": "2025-07-15",
       "bfBrewDate": "2025-06-28",
-      "keggedVol": 160.0,
+      "keggedVol": 160,
       "abv": 6.6,
       "og": 1.05,
       "fg": 1,
@@ -8502,13 +8502,13 @@
       "bfId": "UvriUPeeeYW5OJpqOjdyKIw0sRRut1",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 165.0
+      "batchSize": 165
     },
     "521": {
       "status": "Archived",
       "kegDate": "2025-07-23",
       "bfBrewDate": "2025-07-05",
-      "keggedVol": 155.0,
+      "keggedVol": 155,
       "abv": 6.2,
       "og": 1.05,
       "fg": 1.003,
@@ -8519,13 +8519,13 @@
       "bfId": "jYAlbIxBKezT8yC4sAVE9pkLusyipB",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 165.0
+      "batchSize": 165
     },
     "522": {
       "status": "Archived",
       "kegDate": "2025-08-06",
       "bfBrewDate": "2025-07-16",
-      "keggedVol": 159.0,
+      "keggedVol": 159,
       "abv": 7,
       "og": 1.06,
       "fg": 1.007,
@@ -8536,13 +8536,13 @@
       "bfId": "hiUOxWk1mE9BB96fNvIaXxFvP9XO6Z",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "523": {
       "status": "Archived",
       "kegDate": "2025-08-12",
       "bfBrewDate": "2025-07-26",
-      "keggedVol": 157.0,
+      "keggedVol": 157,
       "abv": 7.1,
       "og": 1.06,
       "fg": 1.006,
@@ -8553,13 +8553,13 @@
       "bfId": "tRFVHESONE4szWdVV2f1doRH23EPrE",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "524": {
       "status": "Archived",
       "kegDate": "2025-08-20",
       "bfBrewDate": "2025-08-09",
-      "keggedVol": 153.0,
+      "keggedVol": 153,
       "abv": "",
       "og": 1.044,
       "fg": 1.008,
@@ -8570,13 +8570,13 @@
       "bfId": "SIGXdPH1q33Gn5ocjtIo1NYVPvXtt3",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "525": {
       "status": "Archived",
       "kegDate": "2025-09-03",
       "bfBrewDate": "2025-08-16",
-      "keggedVol": 144.0,
+      "keggedVol": 144,
       "abv": "",
       "og": 1.045,
       "fg": 1.007,
@@ -8587,13 +8587,13 @@
       "bfId": "4f5nypx8dS7gw9odxY3q44v19BfzMV",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "526": {
       "status": "Archived",
       "kegDate": "2025-09-10",
       "bfBrewDate": "2025-08-23",
-      "keggedVol": 165.0,
+      "keggedVol": 165,
       "abv": 6.4,
       "og": 1.053,
       "fg": 1.004,
@@ -8604,13 +8604,13 @@
       "bfId": "zv6MIYeQEZHlfMAtROO9bi4FIfR6hN",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "527": {
       "status": "Archived",
       "kegDate": "2025-09-26",
       "bfBrewDate": "2025-09-13",
-      "keggedVol": 165.0,
+      "keggedVol": 165,
       "abv": "",
       "og": 1.05,
       "fg": 1.004,
@@ -8621,13 +8621,13 @@
       "bfId": "4v5WUO41VV2nY833jutRNyACpXAr87",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "528": {
       "status": "Archived",
       "kegDate": "2025-10-01",
       "bfBrewDate": "2025-09-20",
-      "keggedVol": 160.0,
+      "keggedVol": 160,
       "abv": "",
       "og": 1.058,
       "fg": 1.008,
@@ -8638,13 +8638,13 @@
       "bfId": "CZl626nsXIWI1YnSo5RLHCLrZbgaTI",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "529": {
       "status": "Archived",
       "kegDate": "2025-10-15",
       "bfBrewDate": "2025-09-27",
-      "keggedVol": 159.0,
+      "keggedVol": 159,
       "abv": 7.2,
       "og": 1.06,
       "fg": 1.005,
@@ -8655,13 +8655,13 @@
       "bfId": "bLiSocFs8qrDZIWTwt7MexjuDmH6Zp",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "530": {
       "status": "Archived",
       "kegDate": "2025-10-29",
       "bfBrewDate": "2025-10-08",
-      "keggedVol": 160.0,
+      "keggedVol": 160,
       "abv": 7.1,
       "og": 1.06,
       "fg": 1.006,
@@ -8672,13 +8672,13 @@
       "bfId": "lT3cLTgxu97eELBlDq6xMeTN4fsDB9",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "531": {
       "status": "Archived",
       "kegDate": "2025-11-05",
       "bfBrewDate": "2025-10-18",
-      "keggedVol": 148.0,
+      "keggedVol": 148,
       "abv": 6.4,
       "og": 1.061,
       "fg": 1.012,
@@ -8689,13 +8689,13 @@
       "bfId": "UIFUO2a7OQZ92wzy3zuYIgcxUWp9Vp",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "532": {
       "status": "Archived",
       "kegDate": "2025-11-12",
       "bfBrewDate": "2025-11-01",
-      "keggedVol": 157.0,
+      "keggedVol": 157,
       "abv": 6.8,
       "og": 1.062,
       "fg": 1.01,
@@ -8706,13 +8706,13 @@
       "bfId": "tJQmV6KnqdIlq9f2mBqSIuddrmxCLO",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "533": {
       "status": "Archived",
       "kegDate": "2025-11-19",
       "bfBrewDate": "2025-11-08",
-      "keggedVol": 159.0,
+      "keggedVol": 159,
       "abv": 5.1,
       "og": 1.049,
       "fg": 1.01,
@@ -8723,13 +8723,13 @@
       "bfId": "uEHrMDcBlt0SOFYTtSB4DTJC1XGh9Q",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 165.0
+      "batchSize": 165
     },
     "534": {
       "status": "Archived",
       "kegDate": "2025-12-03",
       "bfBrewDate": "2025-11-15",
-      "keggedVol": 154.0,
+      "keggedVol": 154,
       "abv": "",
       "og": 1.029,
       "fg": 1.019,
@@ -8740,13 +8740,13 @@
       "bfId": "EqOphjSAwsaWxJVGskbedH2y80lQl6",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 165.0
+      "batchSize": 165
     },
     "535": {
       "status": "Archived",
       "kegDate": "2025-12-10",
       "bfBrewDate": "2025-11-22",
-      "keggedVol": 161.0,
+      "keggedVol": 161,
       "abv": 6.6,
       "og": 1.052,
       "fg": 1.002,
@@ -8757,13 +8757,13 @@
       "bfId": "VwXmN3k2ujJuSZRwPJwxSqQckHAwrE",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 165.0
+      "batchSize": 165
     },
     "536": {
       "status": "Archived",
       "kegDate": "2025-12-23",
       "bfBrewDate": "2025-12-06",
-      "keggedVol": 156.0,
+      "keggedVol": 156,
       "abv": 5.8,
       "og": 1.052,
       "fg": 1.008,
@@ -8774,13 +8774,13 @@
       "bfId": "gaxOvZ3Z31rxYhq0xbrBb3GhNFWezF",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 165.0
+      "batchSize": 165
     },
     "537": {
       "status": "Archived",
       "kegDate": "2025-12-31",
       "bfBrewDate": "2025-12-13",
-      "keggedVol": 151.0,
+      "keggedVol": 151,
       "abv": 5,
       "og": 1.045,
       "fg": 1.007,
@@ -8791,13 +8791,13 @@
       "bfId": "rf7dd8fOFzM9PIMOdtcxx2d4duU2oi",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 165.0
+      "batchSize": 165
     },
     "538": {
       "status": "Archived",
       "kegDate": "2026-01-14",
       "bfBrewDate": "2025-12-20",
-      "keggedVol": 152.0,
+      "keggedVol": 152,
       "abv": 5.6,
       "og": 1.049,
       "fg": 1.006,
@@ -8808,13 +8808,13 @@
       "bfId": "Zg7nzsxz5PGhQQavyVFLJcwFLsJN7r",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "539": {
       "status": "Archived",
       "kegDate": "2026-01-21",
       "bfBrewDate": "2025-12-27",
-      "keggedVol": 162.0,
+      "keggedVol": 162,
       "abv": 7,
       "og": 1.059,
       "fg": 1.006,
@@ -8825,13 +8825,13 @@
       "bfId": "zFk8pLbO63i74eMo5iW1b1rINnmXMx",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "540": {
       "status": "Archived",
       "kegDate": "2026-02-01",
       "bfBrewDate": "2026-01-10",
-      "keggedVol": 144.0,
+      "keggedVol": 144,
       "abv": "",
       "og": 1.058,
       "fg": 1.009,
@@ -8842,13 +8842,13 @@
       "bfId": "Hi4uKPsj5lOLlyj4Hc7xqH6Ntmfk86",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "541": {
       "status": "Archived",
       "kegDate": "2026-02-04",
       "bfBrewDate": "2026-01-17",
-      "keggedVol": 165.0,
+      "keggedVol": 165,
       "abv": "",
       "og": 1.055,
       "fg": 1.006,
@@ -8859,13 +8859,13 @@
       "bfId": "P0bb4n4xfozzwaiyB6ENFs0znB2JjU",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "542": {
       "status": "Archived",
       "kegDate": "2026-02-18",
       "bfBrewDate": "2026-01-31",
-      "keggedVol": 154.0,
+      "keggedVol": 154,
       "abv": "",
       "og": 1.06,
       "fg": 1.005,
@@ -8876,13 +8876,13 @@
       "bfId": "88yqqb2I5jf1qCrlj8nl0qQFG4ZVIu",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "543": {
       "status": "Archived",
       "kegDate": "2026-02-24",
       "bfBrewDate": "2026-02-03",
-      "keggedVol": 158.0,
+      "keggedVol": 158,
       "abv": "",
       "og": 1.052,
       "fg": 1.012,
@@ -8893,13 +8893,13 @@
       "bfId": "QCMvR4Maucg75YrXCPUJ1uhchOtLLJ",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "544": {
       "status": "Archived",
       "kegDate": "2026-03-03",
       "bfBrewDate": "2026-02-07",
-      "keggedVol": 153.0,
+      "keggedVol": 153,
       "abv": 5.9,
       "og": 1.05,
       "fg": 1.005,
@@ -8910,13 +8910,13 @@
       "bfId": "nDPieeqQ5URcYXRb99qWS8iUnUmZ2H",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "545": {
       "status": "Archived",
       "kegDate": "2026-03-04",
       "bfBrewDate": "2026-02-21",
-      "keggedVol": 153.0,
+      "keggedVol": 153,
       "abv": 4.3,
       "og": 1.043,
       "fg": 1.01,
@@ -8927,13 +8927,13 @@
       "bfId": "VmlQPfgMnvdso4PTVil4kRJOinWkbQ",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "546": {
       "status": "Archived",
       "kegDate": "2026-03-18",
       "bfBrewDate": "2026-02-28",
-      "keggedVol": 158.0,
+      "keggedVol": 158,
       "abv": 7.7,
       "og": 1.064,
       "fg": 1.005,
@@ -8944,13 +8944,13 @@
       "bfId": "Sh8e8zVm1bAMTZ1dF7Cd4FWhPigNs7",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "547": {
       "status": "Archived",
       "kegDate": "2026-04-01",
       "bfBrewDate": "2026-03-07",
-      "keggedVol": 154.0,
+      "keggedVol": 154,
       "abv": "",
       "og": 1.044,
       "fg": 1.01,
@@ -8961,13 +8961,13 @@
       "bfId": "DQp07HCoaKLlvge3UBloAdZ9houcXv",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "548": {
       "status": "Archived",
       "kegDate": "2026-03-31",
       "bfBrewDate": "2026-03-14",
-      "keggedVol": 150.0,
+      "keggedVol": 150,
       "abv": "",
       "og": 1.046,
       "fg": 1.01,
@@ -8978,13 +8978,13 @@
       "bfId": "LkUkCwcLyXymjC7zoOFsNbIXwOFUk7",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "549": {
       "status": "Archived",
       "kegDate": "2026-04-14",
       "bfBrewDate": "2026-03-28",
-      "keggedVol": 155.0,
+      "keggedVol": 155,
       "abv": 5.9,
       "og": 1.05,
       "fg": 1.005,
@@ -8995,13 +8995,13 @@
       "bfId": "zj7czpMmEbucHJFpFb4WLBXJEvZM9i",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "550": {
       "status": "Archived",
       "kegDate": "2026-04-22",
       "bfBrewDate": "2026-04-04",
-      "keggedVol": 149.0,
+      "keggedVol": 149,
       "abv": 5.8,
       "og": 1.054,
       "fg": 1.01,
@@ -9012,13 +9012,13 @@
       "bfId": "TMvCUOPHSRItcHyjPTDu7u9vmeeub8",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "551": {
       "status": "Archived",
       "kegDate": "2026-04-28",
       "bfBrewDate": "2026-04-11",
-      "keggedVol": 143.0,
+      "keggedVol": 143,
       "abv": 6.4,
       "og": 1.055,
       "fg": 1.006,
@@ -9029,13 +9029,13 @@
       "bfId": "p488DOq932i4ahPGeIgbmHlOTHIwXH",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "552": {
       "status": "Archived",
       "kegDate": "2026-05-13",
       "bfBrewDate": "2026-04-18",
-      "keggedVol": 146.0,
+      "keggedVol": 146,
       "abv": 6.7,
       "og": 1.06,
       "fg": 1.009,
@@ -9046,13 +9046,13 @@
       "bfId": "hh6iOMaM1HOVtkt4HmIyRwd2SWbQNH",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "553": {
       "status": "Archived",
       "kegDate": "2026-05-20",
       "bfBrewDate": "2026-04-25",
-      "keggedVol": 146.0,
+      "keggedVol": 146,
       "abv": "",
       "og": 1.05,
       "fg": 1.008,
@@ -9063,13 +9063,13 @@
       "bfId": "2UwYVCzWf1AHnRmq1vpbRljPSgPnZF",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "554": {
       "status": "Archived",
       "kegDate": "2026-05-27",
       "bfBrewDate": "2026-05-02",
-      "keggedVol": 141.0,
+      "keggedVol": 141,
       "abv": "",
       "og": 1.045,
       "fg": 1.009,
@@ -9080,13 +9080,13 @@
       "bfId": "9EIYLpFbOj0l6O4dM9NF8T5cjGuMog",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "555": {
       "status": "Archived",
       "kegDate": "2026-06-10",
       "bfBrewDate": "2026-05-16",
-      "keggedVol": 146.0,
+      "keggedVol": 146,
       "abv": "",
       "og": 1.06,
       "fg": 1.007,
@@ -9097,13 +9097,13 @@
       "bfId": "ICRZFFnScphTHnYCvyZw9O6Im4JPGR",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "556": {
       "status": "Archived",
       "kegDate": "2026-06-16",
       "bfBrewDate": "2026-05-23",
-      "keggedVol": 146.0,
+      "keggedVol": 146,
       "abv": "",
       "og": 1.064,
       "fg": 1.012,
@@ -9114,13 +9114,13 @@
       "bfId": "9cAGFjUQfDOcbjSDSk7VlyERaYGgtS",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "557": {
       "status": "Archived",
       "kegDate": "2026-06-17",
       "bfBrewDate": "2026-05-30",
-      "keggedVol": 144.0,
+      "keggedVol": 144,
       "abv": "",
       "og": 1.05,
       "fg": 1.007,
@@ -9131,13 +9131,13 @@
       "bfId": "S7XqakqOpfopQNUjWWgcnSfvyfM8Kd",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "558": {
       "status": "Archived",
       "kegDate": "2026-07-08",
       "bfBrewDate": "2026-06-13",
-      "keggedVol": 142.0,
+      "keggedVol": 142,
       "abv": 6.3,
       "og": 1.056,
       "fg": 1.008,
@@ -9148,13 +9148,13 @@
       "bfId": "ZjNKkw41jGuYL3h1GeaFVgyiNtYu5I",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "559": {
       "status": "Archived",
       "kegDate": "2026-07-15",
       "bfBrewDate": "2026-06-20",
-      "keggedVol": 152.0,
+      "keggedVol": 152,
       "abv": 5,
       "og": 1.044,
       "fg": 1.006,
@@ -9165,13 +9165,13 @@
       "bfId": "dTns0PQK3NjjA6n9ymej4itWcISwtv",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "560": {
       "status": "Archived",
       "kegDate": "2026-07-22",
       "bfBrewDate": "2026-06-27",
-      "keggedVol": 103.0,
+      "keggedVol": 103,
       "abv": "",
       "og": 1.05,
       "fg": 1.012,
@@ -9182,13 +9182,13 @@
       "bfId": "O2z8ozk36uI7sSDvsaZwbTI3tQ7vQx",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "561": {
       "status": "Archived",
       "kegDate": "2026-07-29",
       "bfBrewDate": "2026-07-11",
-      "keggedVol": 116.0,
+      "keggedVol": 116,
       "abv": 5.5,
       "og": 1.052,
       "fg": null,
@@ -9199,13 +9199,13 @@
       "bfId": "qcW9X2BArKo5FMkqKdw4J3oU5PcR53",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "562": {
       "status": "Archived",
       "kegDate": "2026-08-19",
       "bfBrewDate": "2026-07-18",
-      "keggedVol": 145.0,
+      "keggedVol": 145,
       "abv": "",
       "og": 1.05,
       "fg": 1.009,
@@ -9215,17 +9215,17 @@
       "recipeName": "Mellow Yellow",
       "bfId": "PKHTPgAFcqZQ1OipvN7l0gnPRORWBu",
       "bfStatusRaw": "Archived",
-      "kegeratorVol": 18.0,
+      "kegeratorVol": 18,
       "kegeratorIn": "2026-10-10",
       "kegeratorOut": "2026-11-14",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "563": {
       "status": "Archived",
       "kegDate": "2026-08-12",
       "bfBrewDate": "2026-07-25",
-      "keggedVol": 132.0,
+      "keggedVol": 132,
       "abv": "",
       "og": 1.05,
       "fg": 1.006,
@@ -9236,13 +9236,13 @@
       "bfId": "2kpEDtCnxuBvLAv5geF4kDI2qVmUAr",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "564": {
       "status": "Archived",
       "kegDate": "2026-08-26",
       "bfBrewDate": "2026-08-01",
-      "keggedVol": 141.0,
+      "keggedVol": 141,
       "abv": 6.2,
       "og": 1.056,
       "fg": 1.009,
@@ -9252,11 +9252,11 @@
       "recipeName": "Pliny the Elder",
       "bfId": "r0IWEBp52QBfyKR1spsaKIYcrF88ad",
       "bfStatusRaw": "Archived",
-      "kegeratorVol": 30.0,
+      "kegeratorVol": 30,
       "kegeratorIn": "2026-09-11",
       "kegeratorOut": "2026-10-27",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "565": {
       "status": "Completed",
@@ -9265,7 +9265,7 @@
       "abv": "",
       "og": 1.075,
       "fg": 1.009,
-      "keggedVol": 9.0,
+      "keggedVol": 9,
       "tank": "Tank 00",
       "dateTapped": null,
       "dateKicked": null,
@@ -9273,7 +9273,7 @@
       "bfId": "g3jnr7Q8CV18NutCecrksOOxBgt2c7",
       "bfStatusRaw": "Completed",
       "isSpirit": true,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "566": {
       "status": "Archived",
@@ -9282,7 +9282,7 @@
       "abv": "",
       "og": 1.044,
       "fg": 1.006,
-      "keggedVol": 145.0,
+      "keggedVol": 145,
       "tank": "Tank 03",
       "dateTapped": "2026-10-20",
       "dateKicked": "2026-11-19",
@@ -9290,13 +9290,13 @@
       "bfId": "tYSKxfwA0CBaNONS1bAfcOaFgZ3Q0W",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "567": {
       "status": "Archived",
       "kegDate": "2026-09-17",
       "bfBrewDate": "2026-08-22",
-      "keggedVol": 131.0,
+      "keggedVol": 131,
       "abv": 6.3,
       "og": 1.055,
       "fg": 1.007,
@@ -9306,11 +9306,11 @@
       "recipeName": "Zephyr",
       "bfId": "dOLqB3pKvZkgsytaxVmAtfad8oJd7a",
       "bfStatusRaw": "Archived",
-      "kegeratorVol": 15.0,
+      "kegeratorVol": 15,
       "kegeratorIn": "2026-09-25",
       "kegeratorOut": "2026-10-30",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "568": {
       "status": "Archived",
@@ -9319,7 +9319,7 @@
       "abv": "",
       "og": 1.061,
       "fg": 1.012,
-      "keggedVol": 132.0,
+      "keggedVol": 132,
       "tank": "Tank 01",
       "dateTapped": "2026-10-06",
       "dateKicked": "2026-11-19",
@@ -9327,7 +9327,7 @@
       "bfId": "hp9gqxgkCXo7JXxtqqExtElXdxKBeW",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "569": {
       "status": "Archived",
@@ -9336,7 +9336,7 @@
       "abv": "",
       "og": 1.05,
       "fg": 1.007,
-      "keggedVol": 142.0,
+      "keggedVol": 142,
       "tank": "Tank 01",
       "dateTapped": "2026-10-15",
       "dateKicked": "2026-11-05",
@@ -9344,7 +9344,7 @@
       "bfId": "lz9knzqZPrSTDca0CLdrF1vW9j7NRH",
       "bfStatusRaw": "Archived",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "570": {
       "status": "Archived",
@@ -9353,18 +9353,18 @@
       "abv": "",
       "og": 1.052,
       "fg": 1.007,
-      "keggedVol": 153.0,
+      "keggedVol": 153,
       "tank": "Tank 03",
       "dateTapped": "2026-11-06",
       "dateKicked": "2026-11-25",
       "recipeName": "Strata",
       "bfId": "gneKqrfCcT5BV9eiKxejFWjpQm1D2x",
       "bfStatusRaw": "Archived",
-      "kegeratorVol": 41.0,
+      "kegeratorVol": 41,
       "kegeratorIn": "2026-10-27",
       "kegeratorOut": "2026-11-20",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "571": {
       "status": "Archived",
@@ -9373,17 +9373,17 @@
       "abv": "",
       "og": 1.052,
       "fg": 1.007,
-      "keggedVol": 138.0,
+      "keggedVol": 138,
       "tank": "Tank 01",
       "dateTapped": "2026-11-20",
       "dateKicked": "2026-12-03",
       "recipeName": "Pliny the Elder",
       "bfId": "4WzC0A1OiUvsvWtuEWsjXbshPYQhLg",
       "bfStatusRaw": "Archived",
-      "kegeratorVol": 33.0,
+      "kegeratorVol": 33,
       "kegeratorIn": "2026-11-20",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "572": {
       "status": "Archived",
@@ -9392,17 +9392,17 @@
       "abv": "",
       "og": 1.053,
       "fg": 1.006,
-      "keggedVol": 153.0,
+      "keggedVol": 153,
       "tank": "Tank 02",
       "dateTapped": "2026-11-19",
       "dateKicked": "2026-12-06",
       "recipeName": "Rising Sun",
       "bfId": "YGvKivot4RMTviVp0ERUDeZqgh7PmC",
       "bfStatusRaw": "Archived",
-      "kegeratorVol": 17.0,
+      "kegeratorVol": 17,
       "kegeratorIn": "2026-10-30",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "573": {
       "status": "Completed",
@@ -9411,17 +9411,17 @@
       "abv": "",
       "og": 1.049,
       "fg": "",
-      "keggedVol": 152.0,
+      "keggedVol": 152,
       "tank": "Tank 03",
       "dateTapped": "2026-11-26",
       "dateKicked": null,
       "recipeName": "Dark Side of the Moon",
       "bfId": "akp8x5GXMex1qQ9GI4NFmjKpI3BQaV",
       "bfStatusRaw": "Completed",
-      "kegeratorVol": 19.0,
+      "kegeratorVol": 19,
       "kegeratorIn": "2026-11-14",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "574": {
       "status": "Conditioning",
@@ -9430,7 +9430,7 @@
       "abv": "",
       "og": 1.061,
       "fg": 1.013,
-      "keggedVol": 144.0,
+      "keggedVol": 144,
       "tank": "Tank 01",
       "dateTapped": null,
       "dateKicked": null,
@@ -9438,7 +9438,7 @@
       "bfId": "uPbQ8V4NNcNNQQ2Gk1PMPLkYzes1yI",
       "bfStatusRaw": "Conditioning",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "575": {
       "status": "Completed",
@@ -9447,7 +9447,7 @@
       "abv": "",
       "og": 1.051,
       "fg": 1.007,
-      "keggedVol": 153.0,
+      "keggedVol": 153,
       "tank": "Tank 01",
       "dateTapped": "2026-12-01",
       "dateKicked": null,
@@ -9455,7 +9455,7 @@
       "bfId": "3GLPhZXrWpVMQA9c5DNTub1lnhpZII",
       "bfStatusRaw": "Completed",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "576": {
       "status": "Conditioning",
@@ -9464,7 +9464,7 @@
       "abv": "",
       "og": 1.052,
       "fg": 1.009,
-      "keggedVol": 134.0,
+      "keggedVol": 134,
       "tank": "Tank 02",
       "dateTapped": null,
       "dateKicked": null,
@@ -9472,7 +9472,7 @@
       "bfId": "FY8In2ENemH124K94QIzFap1WjSqmR",
       "bfStatusRaw": "Conditioning",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "577": {
       "status": "Fermenting",
@@ -9489,7 +9489,7 @@
       "bfId": "1aLsuj95AnGDDz2Eaa20r4bU1oMi7H",
       "bfStatusRaw": "Fermenting",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "578": {
       "status": "Conditioning",
@@ -9503,8 +9503,8 @@
       "bfStatusRaw": "Conditioning",
       "tank": "Tank 04",
       "isSpirit": false,
-      "batchSize": 155.0,
-      "keggedVol": 154.0
+      "batchSize": 155,
+      "keggedVol": 154
     },
     "579": {
       "status": "Completed",
@@ -9518,8 +9518,8 @@
       "tank": "Tank 05",
       "bfStatusRaw": "Completed",
       "isSpirit": true,
-      "batchSize": 155.0,
-      "keggedVol": 145.0
+      "batchSize": 155,
+      "keggedVol": 145
     },
     "580": {
       "status": "Fermenting",
@@ -9533,7 +9533,7 @@
       "bfStatusRaw": "Fermenting",
       "tank": "Tank 02",
       "isSpirit": false,
-      "batchSize": 155.0
+      "batchSize": 155
     },
     "581": {
       "status": "Fermenting",
@@ -9546,7 +9546,7 @@
       "bfId": "dCuiCbKOfEO8jlSGI2d4JwSpll5KrP",
       "bfStatusRaw": "Fermenting",
       "isSpirit": false,
-      "batchSize": 155.0,
+      "batchSize": 155,
       "tank": "Tank 03"
     },
     "582": {
@@ -9560,7 +9560,7 @@
       "bfId": "Q7tRwg9J77FHrpDAMlgTrFbymtjYYw",
       "bfStatusRaw": "Planning",
       "isSpirit": false,
-      "batchSize": 155.0,
+      "batchSize": 155,
       "tank": "Tank 04"
     }
   },
@@ -9697,5 +9697,14 @@
       "active": true,
       "combined": false
     }
-  ]
+  ],
+  "scheduleRules": {
+    "brewDays": [
+      1,
+      2,
+      3,
+      6
+    ],
+    "minDaysAfterKeg": 1
+  }
 }
