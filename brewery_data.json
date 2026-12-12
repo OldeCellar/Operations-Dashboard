@@ -1,6 +1,6 @@
 {
   "appVersion": "v33.28-20261002",
-  "savedAt": "2026-12-12T17:43:54.189Z",
+  "savedAt": "2026-12-12T17:56:36.784Z",
   "beers": [
     {
       "id": 1,
@@ -9883,6 +9883,13 @@
       "date": "2026-12-12",
       "beer": "Dark Side of the Moon",
       "volumeL": 36,
+      "note": "Upper School event"
+    },
+    {
+      "id": "emxkpv7741b4",
+      "date": "2026-12-12",
+      "beer": "Hard Seltzer",
+      "volumeL": 18,
       "note": "Upper School event"
     }
   ],
