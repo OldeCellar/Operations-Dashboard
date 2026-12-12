@@ -1,4 +1,4 @@
-#sch{--v-schedule-css:"0.4.0"}
+#sch{--v-schedule-css:"0.5.0"}
 #sch h3{font:700 17px var(--serif);margin:26px 0 10px}
 #sch .sch-status{font:12px var(--mono);color:var(--ink-3);margin:0 0 6px}
 #sch .sch-status.err{color:var(--red);font-weight:700}
@@ -70,3 +70,19 @@
 #sch .al .acts{display:inline-block;margin-left:8px}
 #sch .rules{display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:10px 14px;margin-bottom:12px;font-size:13px}
 #sch .rules .mind{width:60px}
+/* Tank Timeline (0.5.0) */
+#sch .tt{min-width:1070px}
+#sch .tt-row{display:grid;grid-template-columns:140px 1fr;gap:6px;margin-bottom:4px;align-items:center}
+#sch .tt-label{font:11px var(--mono);color:var(--ink-2)} #sch .tt-label small{display:block;color:var(--ink-3)}
+#sch .tt-track{position:relative;height:34px}
+#sch .tt-head .tt-track{height:16px}
+#sch .tt-tick{position:absolute;font:11px var(--mono);color:var(--ink-3);white-space:nowrap} #sch .tt-tick.skip{color:var(--red)}
+#sch .tt-track.empty,#sch .tt-k.stripes{background:repeating-linear-gradient(45deg,var(--panel-alt),var(--panel-alt) 5px,var(--border) 5px,var(--border) 7px)}
+#sch .tt-bar,#sch .tt-offer{position:absolute;top:2px;bottom:2px;box-sizing:border-box;border-radius:3px;overflow:hidden;white-space:nowrap;font-size:11px;line-height:26px;padding:0 4px}
+#sch .tt-bar{background:var(--c);color:#fff;border:2px solid var(--c);z-index:2}
+#sch .tt-bar.plan{background:var(--panel);color:var(--ink)}
+#sch .tt-bar.over{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+#sch .tt-offer{border:2px dashed var(--amber);background:var(--panel);color:var(--ink);text-align:left;cursor:pointer;z-index:1}
+#sch .tt-today{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--amber);z-index:3;pointer-events:none}
+#sch .legend i.tt-k{width:18px;height:11px;vertical-align:middle}
+#sch .tt-k.solid{background:#6a6050} #sch .tt-k.plan{border:2px solid #6a6050} #sch .tt-k.over{border:2px solid var(--red)} #sch .tt-k.offer{border:2px dashed var(--amber)}
