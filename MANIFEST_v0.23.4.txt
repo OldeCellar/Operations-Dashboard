@@ -1,0 +1,19 @@
+Operations Dashboard RELEASE 0.23.4 (built December 11, 2026)
+Module 2b step 4: extra-brew offers and idle-tank summary in the NEW engine. Display only.
+
+Changed files
+  js/versions.js            0.1.0  release 0.23.4, expected versions updated
+  js/scheduler-engine-v2.js 0.2.0  extra-brew offers (one per tank, next only), idle-gap summary (12 weeks)
+  js/engine-compare.js      0.2.0  new sections "Extra-brew offers" and "Idle tank time"
+
+Behavior
+  - Offer day = first ticked weekday on or after (keg date + days after kegging); never a day that already holds a brew.
+  - Tank idle longest gets a shared day; another tank moves to its next ticked day.
+  - Card lists beers that fit: same lane first (rotation pick marked), then off-lane. Spirit beers only in Spirit tanks, Spirit tanks only Spirit beers.
+  - Undecided offers roll forward and show "offered since ... now ..."; they disappear when no beer fits the idle time left.
+  - Spirit is offered only in the combined Tank 05 (160 L); with Combine unticked a warning is shown instead.
+  - Declined offers (extraBrews.declined = [{id,tank,date}]) are skipped; the engine reads them but nothing writes them yet.
+  - Production Schedule, Purchasing and everything else still use the OLD engine. Nothing is saved to brewery_data.json.
+
+Rollback: restore js/versions.js, js/scheduler-engine-v2.js and js/engine-compare.js from 0.23.3.
+index.html, Code.gs, scripts/bf_import.py, bf_sync.yml: no change.
