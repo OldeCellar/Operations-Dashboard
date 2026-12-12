@@ -1,4 +1,4 @@
-(window.OCD_V=window.OCD_V||{})['schedule.js']='0.7.0';
+(window.OCD_V=window.OCD_V||{})['schedule.js']='0.7.1';
 /* Production Schedule tab. 0.6.0: the schedule, tanks, extra-brew offers and idle summary come from SchedulerEngineV2 (reads the Tank Catalog).
    The old SchedulerEngine is still run once per draw because its scheduleRows()/timelineWeeks()/clr() read its state; it is handed the new schedule through useSchedule(). Rollback = schedule.js 0.5.0. */
 window.ProductionSchedule=(()=>{
@@ -41,6 +41,15 @@ window.ProductionSchedule=(()=>{
     return '<div class="acc"><b>Accepted extra brews</b>'+list.map(({a,date})=>`<div class="accrow" data-id="${esc(a.id)}"><span class="nm">${esc(a.beer)}</span> <span class="dim">${esc(a.tank)}</span>
         <input type="date" class="a-date" value="${esc(a.date)}"> <span class="dim">${dayName(date)}</span> <button class="ocd-btn ghost a-remove">Remove</button></div>`).join('')+'</div>';
   }
+  // Spare days before the tank's next brew, beyond the days-after-kegging turnaround. Shown for the planned keg day and for the beer's full tank days.
+  function spare(o,c){
+    if(!o.windowEnd) return '';
+    const n=d=>Math.round((o.windowEnd-d)/86400000)-R.minDaysAfterKeg;
+    const txt=x=>x<0?`${-x} day${x===-1?'':'s'} SHORT`:`${x} spare day${x===1?'':'s'}`;
+    const used=Math.round((c.kegDate-o.date)/86400000), a=n(c.kegDate), b=n(V().addDays(o.date,c.beer.t));
+    const s=used===c.beer.t?txt(a):`${txt(a)} if kegged ${DW(c.kegDate)} (${used} days) · ${txt(b)} with the full ${c.beer.t} days`;
+    return `<span class="spare${Math.min(a,b)<1?' tight':''}">${s}</span>`;
+  }
   function slotsHtml(){
     const offers=R.offers, notes=R.warnings.filter(w=>['spirit','data','seasonal','error'].includes(w.kind));
     let h=`<div class="slotshead"><h3>Extra-brew offers <small>${offers.length} tank${offers.length===1?'':'s'} could take an extra brew</small></h3></div>`;
@@ -50,7 +59,7 @@ window.ProductionSchedule=(()=>{
         <div class="sm">${o.note?esc(o.note)+' ':''}${o.windowEnd?'Room until the next brew on '+DW(o.windowEnd)+'.':'No brew is scheduled after this one.'}</div>
         <div class="lbl">Brew day <b>${dash(o.date)}</b></div>
         <div class="fits">${o.candidates.map(c=>`<label class="fitrow"><input type="radio" name="fit-${i}" value="${esc(c.beer.name)}" ${c.beer.name===o.pick?'checked':''}> <b>${esc(c.beer.name)}</b>
-          <span class="dim">${c.beer.t} d in tank · kegs ${dash(c.kegDate)}${c.size?' · '+c.size+' L':''}${c.offLane?' · off-lane':''}${c.beer.name===o.pick?' · rotation pick':''}</span></label>`).join('')}</div>
+          <span class="dim">${c.beer.t} d in tank · kegs ${dash(c.kegDate)}${c.size?' · '+c.size+' L':''}${c.offLane?' · off-lane':''}${c.beer.name===o.pick?' · rotation pick':''}</span> ${spare(o,c)}</label>`).join('')}</div>
         <div class="sa"><button class="ocd-btn s-accept">Yes, add to Schedule</button> <button class="ocd-btn ghost s-decline">No, don't schedule</button></div></div>`).join('')+'</div>';
     h+='<div class="slotfoot">';
     const dec=((OCD.get()||{}).extraBrews||{}).declined||[], decN=dec.filter(x=>x&&typeof x==='object').length;
@@ -150,7 +159,7 @@ window.ProductionSchedule=(()=>{
     const redraw=()=>{ if(R) $('sch-table').innerHTML=scheduleTable(); };
     $('sch-from').onchange=redraw; $('sch-show').onchange=redraw; $('sch-search').oninput=e=>{filter=e.target.value;redraw();};
     $('sch-table').addEventListener('click',e=>{const h=e.target.closest('[data-sort]');if(!h)return;const c=h.dataset.sort;if(sort.col===c)sort.dir*=-1;else{sort.col=c;sort.dir=1;}redraw();});
-    $('sch-timeline').addEventListener('click',e=>{const c=e.target.closest('[data-slot]'); if(c){const el=$('sch-slot-'+c.dataset.slot); if(el){if(el.scrollIntoView) el.scrollIntoView({behavior:'smooth',block:'center'}); el.classList.add('hl'); setTimeout(()=>el.classList.remove('hl'),1800);}}});
+    $('sch-timeline').addEventListener('click',e=>{const c=e.target.closest('[data-slot]'); if(c){const el=$('sch-slot-'+c.dataset.slot); if(el){if(el.scrollIntoView) el.scrollIntoView({behavior:'smooth',block:'center'}); document.querySelectorAll('#sch .slot.hl').forEach(x=>x.classList.remove('hl')); el.classList.add('hl');}}});
     $('sch-today').onclick=()=>{tlOffset=0;if(R)$('sch-timeline').innerHTML=timelineHtml();};
   }
   return{
