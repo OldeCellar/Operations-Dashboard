@@ -1,4 +1,4 @@
-(window.OCD_V=window.OCD_V||{})['scheduler-engine-v2.js']='0.1.1';
+(window.OCD_V=window.OCD_V||{})['scheduler-engine-v2.js']='0.2.0';
 /* Scheduling engine v2 (Module 2b). Runs BESIDE the old engine (js/scheduler-engine.js); nothing uses it except the "Engine Compare" tab.
    What is new:
    - Tanks come from the Tank Catalog (OCD.tanks.effective()): lane, optional category, capacity, Tank 05 + 06 combined or not.
@@ -7,7 +7,11 @@
    - A tank is a list of busy periods (brew date to keg date + minDaysAfterKeg). A brew is only placed where its whole period is clear.
    - Capacity: the beer's planned size = Brewfather batchSize of its latest batch, else the beer's plannedL (Beer Catalog), else not checked.
      A beer that fits no matching tank goes in the largest matching tank and is flagged.
-   Not in 0.1.0 (next steps): idle-gap and extra-brew suggestions, brew weekday checkboxes, Tank Timeline.
+   0.2.0 adds: extra-brew OFFERS (one per tank, the next one only; first ticked weekday on or after keg date + days after kegging; one brew per day,
+   the tank idle longest gets a shared day; a card lists the beers that fit, same lane first then off-lane; Spirit beers only in Spirit tanks and
+   Spirit tanks only offer Spirit beers; an undecided offer rolls forward and disappears when no beer fits the idle time left) and the IDLE-GAP summary
+   (idle days per tank over the next 12 weeks). Nothing is placed automatically and nothing is saved by the engine.
+   Not yet (next steps): Tank Timeline.
    Output shape follows the old engine: { today, schedule, tanksNow, tanks, warnings }. */
 window.SchedulerEngineV2=(()=>{
   const DAY=86400000, FAR_FUTURE=new Date(2099,0,1);
@@ -15,7 +19,7 @@ window.SchedulerEngineV2=(()=>{
   const ROT_LANES=['ipa','lager','flex','spirit'];            // lanes that keep a rotation (Spirit's is used by the extra-brew offers)
   const SEASONAL_LANE_ORDER=['flex','lager','ipa','','spirit']; // Flex first, then any tank; Spirit never (see below)
   const BF_IN_TANK=new Set(['Brewing','Fermenting']), BF_ACTIVE=new Set(['Planning','Brewing','Fermenting','Conditioning']);
-  let BEERS=[],HIST=[],OVERRIDES={},CACHE={},EXTRA={accepted:[],declined:[]},TODAY=null,MINDAYS=1,WARN=[];
+  let BEERS=[],HIST=[],OVERRIDES={},CACHE={},EXTRA={accepted:[],declined:[]},TODAY=null,MINDAYS=1,BREWDAYS=[6],WARN=[];
 
   const clone=x=>JSON.parse(JSON.stringify(x));
   const addDays=(d,n)=>{if(!d)return null;const r=new Date(d);r.setDate(r.getDate()+n);return r;};
@@ -89,6 +93,7 @@ window.SchedulerEngineV2=(()=>{
     HIST=clone(d.history||[]);OVERRIDES=clone(d.overrides||{});CACHE=clone(d.bfBatchCache||{});
     const x=d.extraBrews||{};EXTRA={accepted:Array.isArray(x.accepted)?clone(x.accepted):[],declined:Array.isArray(x.declined)?clone(x.declined):[]};
     const rules=d.scheduleRules||{};MINDAYS=Number.isInteger(rules.minDaysAfterKeg)&&rules.minDaysAfterKeg>=0?rules.minDaysAfterKeg:1;
+    BREWDAYS=Array.isArray(rules.brewDays)?rules.brewDays.filter(n=>Number.isInteger(n)&&n>=0&&n<=6):[6];
     const tanks=makeTanks(effectiveTanks||[]);
     if(!tanks.length)warn('error','No active tanks (Tank Catalog is empty or all tanks are switched off).');
 
@@ -209,9 +214,70 @@ window.SchedulerEngineV2=(()=>{
       const dt=parseDate(xa.date);if(!dt||dt<TODAY)return;
       if(HIST.some(h=>h.date===xa.date&&(h.name||'').toLowerCase()===(xa.beer||'').toLowerCase()))return;
       const beer=beerByName(xa.beer),slot=slotMap[fmtISO(saturdayOf(dt))];if(!beer||!slot)return;
-      const t=tankByName(tanks,xa.tank);seq[beer.name]=(seq[beer.name]||0)+1;
+      const t=tankByName(tanks,xa.tank);if(t)occupy(t,dt,calcKegDate(dt,beer.t),'extra');seq[beer.name]=(seq[beer.name]||0)+1;
       slot.brews.push({beer,tank:xa.tank,brewDate:dt,kegDate:calcKegDate(dt,beer.t),readyDate:addDays(dt,beer.total),batch:0,seq:seq[beer.name],
         notes:'Extra brew (accepted suggestion)',manual:false,extra:true,extraId:xa.id,lane:t?t.lane:beer.lane,flags:[],parts:t?t.parts:[xa.tank]});
+    });
+
+    // ---- extra-brew offers and idle-gap summary (0.2.0). Nothing here is placed or saved. ----
+    if(!BREWDAYS.length)warn('data','No brew weekdays are ticked, so no extra brews can be offered.');
+    const usedDays=new Set();
+    slots.forEach(s=>s.brews.forEach(b=>usedDays.add(fmtISO(b.brewDate))));
+    HIST.forEach(h=>{if(h.date)usedDays.add(h.date);});
+    const declinedKeys=new Set(EXTRA.declined.filter(x=>x&&typeof x==='object'&&x.tank&&x.date).map(x=>x.tank+'|'+x.date));
+    const firstTicked=from=>{for(let i=0;i<14;i++){const dd=addDays(from,i);if(BREWDAYS.includes(dd.getDay()))return dd;}return null;};
+    const freeInfo=t=>{
+      let F=new Date(TODAY),ch=true;
+      while(ch){ch=false;t.busy.forEach(p=>{if(p.from<=F&&F<p.to){F=new Date(p.to);ch=true;}});}
+      let since=null,next=null;
+      t.busy.forEach(p=>{if(p.to<=F&&(!since||p.to>since))since=p.to;if(p.from>F&&(!next||p.from<next))next=p.from;});
+      return{F,since:since||new Date(TODAY),next};
+    };
+    // Spirit needs a tank big enough (Tank 05 + 06 combined)
+    const spiritBeers=BEERS.filter(b=>b.enabled!==false&&b.lane==='spirit'&&(b.cat||'').toLowerCase()!=='seasonal');
+    const spiritTanks=tanks.filter(t=>t.lane==='spirit');
+    if(spiritBeers.length&&!spiritBeers.some(b=>{const z=plannedSize(b).L;return spiritTanks.some(t=>z==null||t.capL==null||t.capL>=z);}))
+      warn('spirit','No Spirit extra brews can be offered: no Spirit tank is big enough for a Spirit batch. Tick "Combine with Tank 06" on the Tank 05 row of the Tank Catalog.');
+    const rotPos=beer=>{const L=beer.lane,list=lists[L];if(!list||!list.length)return 999;const i=list.findIndex(b=>b.name===beer.name);
+      return i<0?998:(i-(idx[L]%list.length)+list.length)%list.length;};
+    const candidatesFor=(t,D)=>{
+      const out=[];
+      BEERS.forEach(beer=>{
+        if(beer.enabled===false||(beer.cat||'').toLowerCase()==='seasonal'||!tankOk(t,beer))return;
+        if((beer.lane==='spirit')!==(t.lane==='spirit'))return;                 // Spirit beers only in Spirit tanks, and Spirit tanks only take Spirit beers
+        const size=plannedSize(beer).L;if(size!=null&&t.capL!=null&&t.capL<size)return;
+        const kd=calcKegDate(D,beer.t);if(!kd)return;
+        if(!clear(t,D,addDays(kd,MINDAYS)))return;                                // the whole brew must fit before the tank's next batch
+        out.push({beer,offLane:beer.lane!==t.lane,size,brewDate:D,kegDate:kd,readyDate:addDays(D,beer.total)});
+      });
+      out.sort((a,b)=>(a.offLane-b.offLane)||(a.offLane?(a.beer.lane||'').localeCompare(b.beer.lane||'')||a.beer.name.localeCompare(b.beer.name):rotPos(a.beer)-rotPos(b.beer)||a.beer.name.localeCompare(b.beer.name)));
+      return out;
+    };
+    const offers=[];
+    tanks.map(t=>Object.assign({t},freeInfo(t))).filter(x=>x.F<addDays(TODAY,730))
+      .sort((a,b)=>a.since-b.since||a.t.name.localeCompare(b.t.name))              // idle longest first: it gets a shared day
+      .forEach(info=>{
+        const t=info.t,D0=firstTicked(info.since);let D=firstTicked(info.F);
+        for(let k=0;k<12&&D;k++){
+          const iso=fmtISO(D);
+          if(!usedDays.has(iso)&&!declinedKeys.has(t.name+'|'+iso)){
+            const c=candidatesFor(t,D);
+            if(!c.length)return;                                                   // nothing fits the idle time left: no offer
+            usedDays.add(iso);
+            offers.push({id:'offer|'+t.name+'|'+iso,tank:t.name,parts:t.parts,lane:t.lane,capL:t.capL,date:D,firstDate:D0,rolled:!!D0&&fmtISO(D0)!==iso,
+              idleSince:info.since,idleDays:Math.round((D-info.since)/DAY),windowEnd:info.next,candidates:c,pick:c[0].beer.name});
+            return;
+          }
+          D=firstTicked(addDays(D,1));
+        }
+      });
+    offers.sort((a,b)=>a.date-b.date||a.tank.localeCompare(b.tank));
+    const HOR=84,gaps=tanks.map(t=>{
+      const idleFlags=[];for(let i=0;i<HOR;i++){const dd=addDays(TODAY,i);idleFlags.push(!t.busy.some(p=>p.from<=dd&&dd<p.to));}
+      const runs=[];let st=null;
+      idleFlags.forEach((idle,i)=>{if(idle&&st==null)st=i;if(st!=null&&(!idle||i===HOR-1)){const e=idle?i+1:i;runs.push({from:addDays(TODAY,st),to:addDays(TODAY,e),days:e-st});st=null;}});
+      const idleDays=idleFlags.filter(Boolean).length;
+      return{name:t.name,parts:t.parts,lane:t.lane,capL:t.capL,idleDays,busyDays:HOR-idleDays,gaps:runs};
     });
 
     // ---- renumber future brews chronologically ----
@@ -230,7 +296,7 @@ window.SchedulerEngineV2=(()=>{
     });
     const schedule=slots.map(s=>{const e={sat:s.sat,key:s.key,brews:s.brews};if(s.flags.skipped){e.skipped=true;e.skipReason=s.flags.skipReason;}if(s.flags.overridden)e.overridden=true;return e;});
     const sizes={};BEERS.forEach(b=>{sizes[b.name]=plannedSize(b);});
-    return{today:TODAY,schedule,tanksNow:now,tanks,warnings:WARN,rotation:lists,sizes,minDaysAfterKeg:MINDAYS};
+    return{today:TODAY,schedule,tanksNow:now,tanks,warnings:WARN,rotation:lists,sizes,minDaysAfterKeg:MINDAYS,brewDays:BREWDAYS.slice(),offers,gaps,gapDays:HOR};
   }
   return{build,fmtISO,saturdayOf,addDays,parseDate};
 })();
