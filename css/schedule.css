@@ -1,4 +1,4 @@
-#sch{--v-schedule-css:"0.5.0"}
+#sch{--v-schedule-css:"0.5.1"}
 #sch h3{font:700 17px var(--serif);margin:26px 0 10px}
 #sch .sch-status{font:12px var(--mono);color:var(--ink-3);margin:0 0 6px}
 #sch .sch-status.err{color:var(--red);font-weight:700}
@@ -53,7 +53,8 @@
 #sch-flash{position:fixed;right:18px;bottom:18px;z-index:90;max-width:min(92vw,420px);font:13px var(--mono);background:var(--panel);color:var(--green);border:1px solid var(--green);border-radius:6px;padding:10px 14px;box-shadow:0 4px 14px rgba(58,42,26,.25)} #sch-flash:empty{display:none} #sch-flash.err{color:var(--red);border-color:var(--red);font-weight:700}
 #sch .slotnone{font:13px var(--mono);color:var(--ink-3);background:var(--panel);border:1px dashed var(--border);border-radius:6px;padding:14px}
 #sch .slotgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:12px}
-#sch .slot{background:var(--panel);border:1px solid var(--border);border-left:6px solid var(--amber);border-radius:6px;padding:12px 14px} #sch .slot.hl{box-shadow:0 0 0 3px rgba(160,90,12,.35)}
+#sch .slot{background:var(--panel);border:1px solid var(--border);border-left:6px solid var(--amber);border-radius:6px;padding:12px 14px} #sch .slot.hl{background:#ffe29a;border-color:var(--red);outline:4px solid var(--red);outline-offset:1px}
+#sch .slot .spare{display:block;font:11px var(--mono);color:var(--green);margin-left:22px} #sch .slot .spare.tight{color:var(--red);font-weight:700}
 #sch .slot .sh{font-size:15px} #sch .slot .idl{font:11px var(--mono);background:#f3e0c0;border:1px solid #d9b87a;border-radius:10px;padding:1px 8px;margin-left:6px}
 #sch .slot .sm{font-size:12px;color:var(--ink-2);margin:3px 0 8px} #sch .slot .lbl{display:block;font:11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
 #sch .slot select{display:block;margin-top:3px;font:13px var(--mono);padding:6px 8px;border:1px solid var(--border);border-radius:3px;background:#fff;color:var(--ink)}
