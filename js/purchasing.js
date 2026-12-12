@@ -1,4 +1,4 @@
-(window.OCD_V=window.OCD_V||{})['purchasing.js']='0.7.0';
+(window.OCD_V=window.OCD_V||{})['purchasing.js']='0.7.1';
 /* Purchasing tab (private bookkeeping repo): Catalog = items (tied to Brewfather inventory) with their vendor offers (vendor, SKU, link, pack size),
    plus a match review that links the offers imported from your workbook to Brewfather items. Later: Purchases, Order List, Costs. */
 window.Purchasing=(()=>{
@@ -217,7 +217,7 @@ window.Purchasing=(()=>{
     }catch(e){ msg(e.message,true); }
   }
   function plannedBrews(weeks){
-    const d=OCD.get(), E=window.SchedulerEngine, R=E.build(d), today=R.today, cutoff=E.addDays(today,weeks*7), sched=[];
+    const d=OCD.get(), E=window.SchedulerEngineV2, R=E.build(d,OCD.tanks.effective()), today=R.today, cutoff=E.addDays(today,weeks*7), sched=[];
     R.schedule.forEach(w=>{ if(w.sat<today||w.sat>cutoff) return; (w.brews||[]).forEach(b=>{ if(b.beer) sched.push({batch:b.batch,name:b.beer.name,date:E.fmtISO(w.sat)}); }); });
     const have=new Set(sched.map(b=>b.batch)), cache=d.bfBatchCache||{};
     const hist=(d.history||[]).filter(h=>{ if(have.has(h.batch)) return false; const st=(cache[h.batch]||{}).status||h.bfStatus||''; if(st!=='Planning') return false; if(!h.date) return true; const bd=E.parseDate(h.date); return !bd||bd<=cutoff; })
@@ -225,7 +225,7 @@ window.Purchasing=(()=>{
     return hist.concat(sched);
   }
   function computeAll(){
-    const d=OCD.get(); if(!d||!window.SchedulerEngine||!window.DemandCalc) return null;
+    const d=OCD.get(); if(!d||!window.SchedulerEngineV2||!window.DemandCalc) return null;
     const brews=plannedBrews(dem.weeks), invL=inv();
     const dm=DemandCalc.computeDemand(brews,b=>RC&&RC.byName[(b.name||'').toLowerCase()],invL);
     const rows=DemandCalc.shortfalls(dm.rows,invL,C?C.items:[],grp().groupOf);

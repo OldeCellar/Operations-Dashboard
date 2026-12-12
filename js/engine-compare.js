@@ -1,4 +1,4 @@
-(window.OCD_V=window.OCD_V||{})['engine-compare.js']='0.2.0';
+(window.OCD_V=window.OCD_V||{})['engine-compare.js']='0.3.0';
 /* Engine Compare tab (Module 2b dry run). Builds the schedule with the OLD engine (what Production Schedule shows today) and the NEW engine
    (SchedulerEngineV2, reads the Tank Catalog) and shows them side by side. Read-only: it saves nothing and changes nothing on the other tabs.
    Remove this tab once the Production Schedule has been switched to the new engine. */
@@ -36,6 +36,15 @@ window.EngineCompare=(()=>{
     const tot=n.gaps.reduce((s,g)=>s+g.idleDays,0);
     return '<div class="tablewrap" style="max-width:760px"><table><thead><tr><th>Tank</th><th>Idle days</th><th>Busy days</th><th>Idle stretches (first four)</th></tr></thead><tbody>'+n.gaps.map(g=>'<tr><td>'+esc(g.name)+(g.parts.length>1?' + '+esc(g.parts[1].replace('Tank ','')):'')+'</td><td class="d">'+g.idleDays+'</td><td class="d">'+g.busyDays+'</td><td class="d">'+(g.gaps.slice(0,4).map(x=>esc(dl(x.from))+' ('+x.days+'d)').join(' · ')||'none')+'</td></tr>').join('')+'<tr><td><b>All tanks</b></td><td class="d"><b>'+tot+'</b></td><td></td><td></td></tr></tbody></table></div>';
   }
+  // Planned brews per beer inside a look-ahead window: what Purchasing counted with the old engine vs what it now counts (0.24.0)
+  function brewCounts(r,weeks){const m={},cut=O_addDays(r.today,weeks*7);r.schedule.forEach(w=>{if(w.sat<r.today||w.sat>cut)return;(w.brews||[]).forEach(b=>{if(b.beer)m[b.beer.name]=(m[b.beer.name]||0)+1;});});return m;}
+  const O_addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x;};
+  function demandHtml(o,n){
+    const W=[12,26],c={};W.forEach(w=>{c[w]={o:brewCounts(o,w),n:brewCounts(n,w)};});
+    const names=[...new Set(W.flatMap(w=>[...Object.keys(c[w].o),...Object.keys(c[w].n)]))].sort();
+    const rows=names.map(nm=>{const d=W.some(w=>(c[w].o[nm]||0)!==(c[w].n[nm]||0));return '<tr'+(d?' class="diff"':'')+'><td>'+esc(nm)+'</td>'+W.map(w=>'<td class="d">'+(c[w].o[nm]||0)+'</td><td class="d nw">'+(c[w].n[nm]||0)+'</td>').join('')+'</tr>';}).join('');
+    return '<div class="tablewrap" style="max-width:640px"><table><thead><tr><th>Beer</th><th>12 wk old</th><th>12 wk new</th><th>26 wk old</th><th>26 wk new</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+  }
   const plain=b=>b.map(x=>(x.tank||'')+'|'+(x.beer?x.beer.name:'')).join(';');
   function draw(){
     const d=OCD.get(),O=window.SchedulerEngine,N=window.SchedulerEngineV2,root=$('ec');
@@ -55,6 +64,7 @@ window.EngineCompare=(()=>{
 <h3>Needs your attention (new engine)</h3>${n.warnings.length?'<ul>'+n.warnings.map(w=>`<li class="${esc(w.kind)}">${esc(w.msg)}</li>`).join('')+'</ul>':'<p class="ec-note">Nothing to report.</p>'}
 <h3>Extra-brew offers (new engine, display only)</h3><p class="ec-note">One offer per tank, the next one only. Brew weekdays ticked: ${esc(n.brewDays.map(x=>['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][x]).join(', ')||'none')}. An offer stays until the tank is filled, rolls forward to the next ticked day, and disappears when no beer fits the idle time left. Accepting and declining go live with the switch (0.24.0); nothing is saved from this tab.</p>${offersHtml(n)}
 <h3>Idle tank time, next ${n.gapDays/7} weeks (new engine)</h3>${gapsHtml(n)}
+<h3>Planned brews per beer: what Purchasing counts (old engine vs new engine)</h3><p class="ec-note">Since 0.24.0 Purchasing and Production Schedule use the NEW engine. This table shows what that changed. Highlighted rows differ.</p>${demandHtml(o,n)}
 <h3>Brews per tank, 60 weeks</h3><div class="tablewrap" style="max-width:520px"><table><thead><tr><th>Tank</th><th>Old</th><th>New</th></tr></thead><tbody>${names.map(t=>`<tr><td>${esc(t)}</td><td>${co[t]||0}</td><td>${cn[t]||0}</td></tr>`).join('')}</tbody></table></div>
 <h3>Tanks right now (new engine)</h3><div class="tablewrap"><table><thead><tr><th>Tank</th><th>Lane</th><th>Capacity</th><th>Holds</th><th>Expected keg date</th></tr></thead><tbody>${n.tanksNow.map(t=>`<tr><td>${esc(t.name)}${t.combinedWith?' + '+esc(t.combinedWith.replace('Tank ','')):''}</td><td>${esc(OCD.tanks.laneName(t.lane))}</td><td>${t.capL==null?'':t.capL+' L'}</td><td>${t.beer?esc(t.beer.name)+' #'+t.batch+' ('+esc(t.bfStatus)+')':'<span class="ok">empty</span>'}</td><td class="d">${t.endDate?esc(O.fmtISO(t.endDate)):''}</td></tr>`).join('')}</tbody></table></div>
 <h3>Saturday by Saturday</h3><div class="tablewrap"><table><thead><tr><th>Saturday</th><th>Old engine</th><th>New engine</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;

@@ -1,4 +1,4 @@
-(window.OCD_V=window.OCD_V||{})['scheduler-engine.js']='0.4.0';
+(window.OCD_V=window.OCD_V||{})['scheduler-engine.js']='0.4.1';
 /* Scheduling engine: the Scheduler v33.28 code, extracted VERBATIM (only change: `const TODAY` -> `let TODAY` so it refreshes each build),
    plus a small wrapper at the bottom. State comes from brewery_data.json instead of localStorage. */
 window.SchedulerEngine=(()=>{
@@ -1154,5 +1154,7 @@ function getBatchStatus(h, brewDateOverride){
     list.forEach(r => { const a = by[r.h.name]; r.avgDaysOnTap = a ? Math.round(a.reduce((s,v) => s+v, 0) / a.length) : null; });
     return list;
   }
-  return { build, extraSlots, scheduleRows, historyRows, fmtMDY, fmtFull, timelineWeeks, clr, addDays, saturdayOf, wkKey, parseDate, fmtISO, GAP_DETAIL_MIN, STYLE_CLR };
+  // 0.4.1: lets the Production Schedule hand the NEW engine's schedule to scheduleRows()/timelineWeeks() (they read SCHEDULE). Added; nothing else changed.
+  function useSchedule(res){ if(res && Array.isArray(res.schedule)) SCHEDULE = res.schedule; }
+  return { build, useSchedule, extraSlots, scheduleRows, historyRows, fmtMDY, fmtFull, timelineWeeks, clr, addDays, saturdayOf, wkKey, parseDate, fmtISO, GAP_DETAIL_MIN, STYLE_CLR };
 })();
