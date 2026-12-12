@@ -1,0 +1,20 @@
+Operations Dashboard RELEASE 0.24.0 (built December 11, 2026)
+Module 2b step 5: Production Schedule and Purchasing switch to the NEW scheduling engine. Includes everything from 0.23.4 (cumulative over 0.23.3).
+
+Changed files
+  js/versions.js            0.1.0  release 0.24.0, expected versions
+  js/scheduler-engine-v2.js 0.2.0  extra-brew offers, idle-gap summary (from 0.23.4)
+  js/schedule.js            0.6.0  tanks, 12-week timeline, schedule table, offers and idle summary all from the new engine (every catalog tank; Tank 05 + 06 shown as one while combined)
+  js/purchasing.js          0.7.1  planned brews now come from SchedulerEngineV2 (forecasts change: see Engine Compare)
+  js/scheduler-engine.js    0.4.1  adds useSchedule() only; still run once per draw for scheduleRows/timelineWeeks/clr
+  js/engine-compare.js      0.3.0  offers, idle table and a "planned brews per beer: old vs new" table (what Purchasing now counts)
+
+New on Production Schedule
+  - Extra-brew offers: one card per tank, next offer only. "Yes, add to Schedule" saves {id, tank, date, beer} in extraBrews.accepted (unique id, one brew per day).
+    "No, don't schedule" saves {id, tank, date} in extraBrews.declined. "show again" clears declined offers. extraBrews.dow is no longer used.
+  - Idle tank time summary for every catalog tank (next 12 weeks).
+  - Old Mon/Tue single-extra-per-week rule is gone; brew weekdays come from the ticked days in the brew-day settings.
+
+Needs a GitHub token (Settings) to accept or decline, as before.
+Rollback: restore js/versions.js, js/schedule.js, js/purchasing.js, js/scheduler-engine.js, js/scheduler-engine-v2.js and js/engine-compare.js from 0.23.3 (extraBrews entries saved by 0.24.0 are harmless to the old code except they use a different decline format).
+index.html, css, Code.gs, scripts/bf_import.py, bf_sync.yml: no change.
