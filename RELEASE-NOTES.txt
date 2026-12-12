@@ -1,5 +1,19 @@
 Operations Dashboard release notes (newest first)
 
+Operations Dashboard RELEASE 0.25.0 (built December 12, 2026)
+Module 2c: Tank Timeline replaces the 12-week grid on Production Schedule. Includes 0.24.1.
+
+Changed files (cumulative over 0.24.0)
+  index.html                 0.25.0  heading "Tank Timeline (12 weeks)"
+  js/versions.js             release 0.25.0, loads tank-timeline.js
+  js/tank-timeline.js        0.1.0   NEW
+  js/scheduler-engine-v2.js  0.3.0   busy periods carry beer, batch, planned, overdue, recorded tank (and the 0.24.1 offer note)
+  js/schedule.js             0.7.0   timeline drawn by tank-timeline.js
+  css/schedule.css           0.5.0   timeline styles
+  js/engine-compare.js       0.3.1   offer note (from 0.24.1)
+
+Saved data, Code.gs, scripts, workflows: no change.
+Rollback: restore these files from 0.24.0 and delete js/tank-timeline.js.
 
 ============
 Operations Dashboard RELEASE 0.24.0 (built December 11, 2026)
