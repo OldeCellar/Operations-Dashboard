@@ -1,5 +1,16 @@
 Operations Dashboard release notes (newest first)
 
+Operations Dashboard RELEASE 0.25.1 (built December 12, 2026)
+Offer cards show spare days per beer; the card jumped to from the timeline stays highlighted. No change to what is scheduled or offered.
+
+Changed files
+  js/versions.js    release 0.25.1
+  js/schedule.js    0.7.1
+  css/schedule.css  0.5.1
+
+Rollback: restore these three files from 0.25.0.
+
+===============
 Operations Dashboard RELEASE 0.25.0 (built December 12, 2026)
 Module 2c: Tank Timeline replaces the 12-week grid on Production Schedule. Includes 0.24.1.
 
