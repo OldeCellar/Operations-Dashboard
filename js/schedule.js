@@ -1,4 +1,4 @@
-(window.OCD_V=window.OCD_V||{})['schedule.js']='0.6.0';
+(window.OCD_V=window.OCD_V||{})['schedule.js']='0.7.0';
 /* Production Schedule tab. 0.6.0: the schedule, tanks, extra-brew offers and idle summary come from SchedulerEngineV2 (reads the Tank Catalog).
    The old SchedulerEngine is still run once per draw because its scheduleRows()/timelineWeeks()/clr() read its state; it is handed the new schedule through useSchedule(). Rollback = schedule.js 0.5.0. */
 window.ProductionSchedule=(()=>{
@@ -20,33 +20,10 @@ window.ProductionSchedule=(()=>{
         <div class="tm">Brewed ${D(t.brewDate)} → keg ${D(t.endDate)}${left!==null?' ('+(left>=0?left+' d left':Math.abs(left)+' d past')+')':''}</div></div>`;
     }).join('');
   }
-  function idleGap(t,sat){
-    const g=R.gaps.find(x=>x.name===t.name); if(!g) return null; const end=E().addDays(sat,7);
-    const run=g.gaps.find(x=>x.from<end&&x.to>sat); if(!run) return null;
-    const i=R.offers.findIndex(o=>o.tank===t.name&&o.date>=sat&&o.date<end);
-    return {run,open:i>=0,i};
-  }
   function timelineHtml(){
-    const W=12,COL=80,LABEL=90,weeks=E().timelineWeeks(tlOffset,W);
-    $('sch-tl-label').textContent=D(weeks[0].sat)+' – '+D(weeks[W-1].sat);
-    const grid=`display:grid;grid-template-columns:${LABEL}px repeat(${W},${COL}px);`;
-    let h=`<div style="min-width:${LABEL+COL*W}px"><div style="${grid}margin-bottom:6px"><div></div>`;
-    weeks.forEach(w=>{const now=w.sat<=R.today&&E().addDays(w.sat,7)>R.today;h+=`<div class="tlh${now?' now':''}">${D(w.sat)}${now?' ▼':''}</div>`;});
-    h+='</div>';
-    R.tanks.forEach(t=>{
-      h+=`<div style="${grid}margin-bottom:3px;align-items:center"><div class="tlt" title="${esc(OCD.tanks.laneName(t.lane))}${t.capL?' · '+t.capL+' L':''}">${esc(tlabel(t))}</div>`;
-      weeks.forEach(w=>{
-        if(w.skipped){h+=`<div class="tle skip" title="${esc(w.skipReason||'No brew')}"></div>`;return;}
-        const b=(w.brews||[]).find(x=>t.parts.includes(x.tank));
-        if(b&&b.beer) h+=`<div class="tlc" style="background:${E().clr(b.beer)}" title="${esc(b.beer.name)} #${b.seq||''} · keg ${D(b.kegDate)}">${esc(b.beer.name.split(' ').slice(0,2).join(' '))}</div>`;
-        else if(b) h+=`<div class="tlc" style="background:#6a6050" title="Batch ${esc(b.batch)}">#${esc(b.batch)}</div>`;
-        else { const g=idleGap(t,w.sat); h+=g?`<div class="tle idle${g.open?' open':''}" ${g.open?`data-slot="${g.i}"`:''} title="${g.open?'Idle — an extra brew is offered here (click)':'Idle tank time'} · ${D(g.run.from)} → ${D(g.run.to)} (${g.run.days} d)"></div>`:'<div class="tle"></div>'; }
-      });
-      h+='</div>';
-    });
-    const used=new Set(); weeks.forEach(w=>(w.brews||[]).forEach(b=>b.beer&&used.add(b.beer.type||b.beer.style)));
-    h+='<div class="legend">'+[...used].map(s=>`<span><i style="background:${E().STYLE_CLR[s]||'#6a6050'}"></i>${esc(s)}</span>`).join('')+'</div></div>';
-    return h;
+    const t=TankTimeline.draw(R,tlOffset,b=>E().clr(b));
+    $('sch-tl-label').textContent=t.label;
+    return t.html;
   }
   // ---- Extra-brew offers (engine v2): one card per tank, the next offer only. Accept / Not now saved via OCD.save ----
   const dayName=d=>d.toLocaleDateString('en-US',{weekday:'long'});
@@ -70,7 +47,7 @@ window.ProductionSchedule=(()=>{
     if(!offers.length) h+='<div class="slotnone">No extra brew fits the idle tank time right now.</div>';
     else h+='<div class="slotgrid">'+offers.map((o,i)=>`<div class="slot" id="sch-slot-${i}" data-i="${i}" data-id="${esc(o.id)}">
         <div class="sh"><b>${esc(tlabel({name:o.tank,parts:o.parts}))}</b> idle since ${D(o.idleSince)} <span class="idl">${o.idleDays} day${o.idleDays===1?'':'s'}</span></div>
-        <div class="sm">${o.rolled?'Offered since '+DW(o.firstDate)+', now '+DW(o.date)+'. ':''}${o.windowEnd?'Room until the next brew on '+DW(o.windowEnd)+'.':'No brew is scheduled after this one.'}</div>
+        <div class="sm">${o.note?esc(o.note)+' ':''}${o.windowEnd?'Room until the next brew on '+DW(o.windowEnd)+'.':'No brew is scheduled after this one.'}</div>
         <div class="lbl">Brew day <b>${dash(o.date)}</b></div>
         <div class="fits">${o.candidates.map(c=>`<label class="fitrow"><input type="radio" name="fit-${i}" value="${esc(c.beer.name)}" ${c.beer.name===o.pick?'checked':''}> <b>${esc(c.beer.name)}</b>
           <span class="dim">${c.beer.t} d in tank · kegs ${dash(c.kegDate)}${c.size?' · '+c.size+' L':''}${c.offLane?' · off-lane':''}${c.beer.name===o.pick?' · rotation pick':''}</span></label>`).join('')}</div>

@@ -1,4 +1,4 @@
-(window.OCD_V=window.OCD_V||{})['scheduler-engine-v2.js']='0.2.0';
+(window.OCD_V=window.OCD_V||{})['scheduler-engine-v2.js']='0.3.0';
 /* Scheduling engine v2 (Module 2b). Runs BESIDE the old engine (js/scheduler-engine.js); nothing uses it except the "Engine Compare" tab.
    What is new:
    - Tanks come from the Tank Catalog (OCD.tanks.effective()): lane, optional category, capacity, Tank 05 + 06 combined or not.
@@ -71,7 +71,7 @@ window.SchedulerEngineV2=(()=>{
   const tankByName=(tanks,n)=>tanks.find(t=>t.parts.includes(n))||null;
   const tankOk=(t,beer)=>!t.cat||t.cat===(beer.cat||'');            // category filter (blank = any)
   function clear(t,from,to){return !t.busy.some(p=>from<p.to&&to>p.from);}
-  const occupy=(t,from,keg,tag)=>{t.busy.push({from,to:addDays(keg,MINDAYS),tag});};
+  const occupy=(t,from,keg,tag,info)=>{t.busy.push(Object.assign({from,to:addDays(keg,MINDAYS),keg,shownTo:keg,tag},info||{}));};   // info (0.3.0) feeds the Tank Timeline
 
   // Pick a tank among candidates (already lane/category/clear filtered): prefer those the batch fits, earliest free first.
   function pickTank(cands,size,beer,brewDate,flags){
@@ -117,7 +117,7 @@ window.SchedulerEngineV2=(()=>{
       if(!t)return;
       const stuck=kd<TODAY&&isInTank(h);
       if(stuck)warn('stale',`Batch #${h.batch} ${h.name} is in ${t.name} but its keg date (${fmtISO(kd)}) has passed and Brewfather still says it is in the tank. ${t.name} is treated as busy until the keg date is corrected.`,{batch:h.batch,beer:h.name,tank:t.name,keg:fmtISO(kd)});
-      occupy(t,bd,stuck?FAR_FUTURE:kd,'#'+h.batch);
+      occupy(t,bd,stuck?FAR_FUTURE:kd,'#'+h.batch,{beer,batch:h.batch,src:h.tank||t.name,planned:bd>TODAY,overdue:stuck,keg:kd,shownTo:stuck?addDays(TODAY,1):kd});
     });
     const histSats=new Set(HIST.filter(h=>h.date).map(h=>parseDate(h.date)).filter(Boolean).map(dt=>fmtISO(saturdayOf(dt))));
 
@@ -129,7 +129,7 @@ window.SchedulerEngineV2=(()=>{
     function place(slot,beer,t,brewDate,extra){
       const kd=calcKegDate(brewDate,beer.t);
       seq[beer.name]=(seq[beer.name]||0)+1;
-      occupy(t,brewDate,kd,beer.name);
+      occupy(t,brewDate,kd,beer.name,{beer,planned:true});
       const b=Object.assign({beer,tank:t.name,brewDate,kegDate:kd,readyDate:addDays(brewDate,beer.total),batch:nextBatch++,seq:seq[beer.name],
         notes:'',manual:false,lane:t.lane,flags:[],parts:t.parts},extra||{});
       slot.brews.push(b);return b;
@@ -214,16 +214,29 @@ window.SchedulerEngineV2=(()=>{
       const dt=parseDate(xa.date);if(!dt||dt<TODAY)return;
       if(HIST.some(h=>h.date===xa.date&&(h.name||'').toLowerCase()===(xa.beer||'').toLowerCase()))return;
       const beer=beerByName(xa.beer),slot=slotMap[fmtISO(saturdayOf(dt))];if(!beer||!slot)return;
-      const t=tankByName(tanks,xa.tank);if(t)occupy(t,dt,calcKegDate(dt,beer.t),'extra');seq[beer.name]=(seq[beer.name]||0)+1;
+      const t=tankByName(tanks,xa.tank);if(t)occupy(t,dt,calcKegDate(dt,beer.t),'extra',{beer,planned:true});seq[beer.name]=(seq[beer.name]||0)+1;
       slot.brews.push({beer,tank:xa.tank,brewDate:dt,kegDate:calcKegDate(dt,beer.t),readyDate:addDays(dt,beer.total),batch:0,seq:seq[beer.name],
         notes:'Extra brew (accepted suggestion)',manual:false,extra:true,extraId:xa.id,lane:t?t.lane:beer.lane,flags:[],parts:t?t.parts:[xa.tank]});
     });
 
     // ---- extra-brew offers and idle-gap summary (0.2.0). Nothing here is placed or saved. ----
     if(!BREWDAYS.length)warn('data','No brew weekdays are ticked, so no extra brews can be offered.');
-    const usedDays=new Set();
-    slots.forEach(s=>s.brews.forEach(b=>usedDays.add(fmtISO(b.brewDate))));
-    HIST.forEach(h=>{if(h.date)usedDays.add(h.date);});
+    const usedDays=new Map();   // ISO day -> {tank, offered}: who holds the day (0.2.1, for the offer note)
+    slots.forEach(s=>s.brews.forEach(b=>usedDays.set(fmtISO(b.brewDate),{tank:b.tank||''})));
+    HIST.forEach(h=>{if(h.date&&!usedDays.has(h.date))usedDays.set(h.date,{tank:h.tank||''});});
+    const dayText=d=>d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+    // Why the offered day is later than the first ticked day the tank could take.
+    const offerNote=(first,date,free,skipped)=>{
+      if(!first||fmtISO(first)===fmtISO(date))return'';
+      if(first<TODAY)return'Offered since '+dayText(first)+', now '+dayText(date)+'.';
+      const why=skipped.map((s,i)=>{
+        const day=i===0&&fmtISO(s.date)===fmtISO(free)?'That day':dayText(s.date);
+        if(s.declined)return day+' was declined';
+        const tank=s.used.tank?' ('+s.used.tank+')':'';
+        return day+(s.used.offered?' is offered to another tank':' already has a brew')+tank;
+      });
+      return'Tank is free from '+dayText(free)+'. '+why.join('. ')+(why.length?', so the first free brew day is ':'The first free brew day is ')+dayText(date)+'.';
+    };
     const declinedKeys=new Set(EXTRA.declined.filter(x=>x&&typeof x==='object'&&x.tank&&x.date).map(x=>x.tank+'|'+x.date));
     const firstTicked=from=>{for(let i=0;i<14;i++){const dd=addDays(from,i);if(BREWDAYS.includes(dd.getDay()))return dd;}return null;};
     const freeInfo=t=>{
@@ -257,17 +270,18 @@ window.SchedulerEngineV2=(()=>{
     tanks.map(t=>Object.assign({t},freeInfo(t))).filter(x=>x.F<addDays(TODAY,730))
       .sort((a,b)=>a.since-b.since||a.t.name.localeCompare(b.t.name))              // idle longest first: it gets a shared day
       .forEach(info=>{
-        const t=info.t,D0=firstTicked(info.since);let D=firstTicked(info.F);
+        const t=info.t,D0=firstTicked(info.since),skipped=[];let D=firstTicked(info.F);
         for(let k=0;k<12&&D;k++){
           const iso=fmtISO(D);
           if(!usedDays.has(iso)&&!declinedKeys.has(t.name+'|'+iso)){
             const c=candidatesFor(t,D);
             if(!c.length)return;                                                   // nothing fits the idle time left: no offer
-            usedDays.add(iso);
+            usedDays.set(iso,{tank:t.name,offered:true});
             offers.push({id:'offer|'+t.name+'|'+iso,tank:t.name,parts:t.parts,lane:t.lane,capL:t.capL,date:D,firstDate:D0,rolled:!!D0&&fmtISO(D0)!==iso,
-              idleSince:info.since,idleDays:Math.round((D-info.since)/DAY),windowEnd:info.next,candidates:c,pick:c[0].beer.name});
+              idleSince:info.since,note:offerNote(D0,D,info.since,skipped),idleDays:Math.round((D-info.since)/DAY),windowEnd:info.next,candidates:c,pick:c[0].beer.name});
             return;
           }
+          skipped.push({date:D,used:usedDays.get(iso),declined:!usedDays.has(iso)});
           D=firstTicked(addDays(D,1));
         }
       });

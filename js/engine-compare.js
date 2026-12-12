@@ -1,4 +1,4 @@
-(window.OCD_V=window.OCD_V||{})['engine-compare.js']='0.3.0';
+(window.OCD_V=window.OCD_V||{})['engine-compare.js']='0.3.1';
 /* Engine Compare tab (Module 2b dry run). Builds the schedule with the OLD engine (what Production Schedule shows today) and the NEW engine
    (SchedulerEngineV2, reads the Tank Catalog) and shows them side by side. Read-only: it saves nothing and changes nothing on the other tabs.
    Remove this tab once the Production Schedule has been switched to the new engine. */
@@ -30,7 +30,7 @@ window.EngineCompare=(()=>{
     if(!n.offers.length)return '<p class="ec-note">No extra brews to offer right now (a tank is busy, no ticked weekday is free, or no beer fits the idle time left).</p>';
     return '<div class="tablewrap"><table><thead><tr><th>Tank</th><th>Brew day</th><th>Idle</th><th>Room until</th><th>Beers that fit (★ = rotation pick)</th></tr></thead><tbody>'+n.offers.map(o=>{
       const beers=o.candidates.map(c=>(c.beer.name===o.pick?'★ <b>'+esc(c.beer.name)+'</b>':esc(c.beer.name))+(c.offLane?' <span class="fl" style="display:inline">off-lane</span>':'')+' <span class="ok">· keg '+esc(dl(c.kegDate))+(c.size?' · '+c.size+' L':'')+'</span>').join('<br>');
-      return '<tr><td>'+esc(o.tank)+(o.parts.length>1?' + '+esc(o.parts[1].replace('Tank ','')):'')+'</td><td class="d">'+esc(dl(o.date))+(o.rolled?'<span class="fl" style="color:#8a5a00">offered since '+esc(dl(o.firstDate))+', now '+esc(dl(o.date))+'</span>':'')+'</td><td class="d">'+o.idleDays+' day'+(o.idleDays===1?'':'s')+'</td><td class="d">'+(o.windowEnd?esc(dl(o.windowEnd)):'open-ended')+'</td><td>'+beers+'</td></tr>';}).join('')+'</tbody></table></div>';
+      return '<tr><td>'+esc(o.tank)+(o.parts.length>1?' + '+esc(o.parts[1].replace('Tank ','')):'')+'</td><td class="d">'+esc(dl(o.date))+(o.note?'<span class="fl" style="color:#8a5a00">'+esc(o.note)+'</span>':'')+'</td><td class="d">'+o.idleDays+' day'+(o.idleDays===1?'':'s')+'</td><td class="d">'+(o.windowEnd?esc(dl(o.windowEnd)):'open-ended')+'</td><td>'+beers+'</td></tr>';}).join('')+'</tbody></table></div>';
   }
   function gapsHtml(n){
     const tot=n.gaps.reduce((s,g)=>s+g.idleDays,0);
