@@ -1,5 +1,21 @@
 Operations Dashboard release notes (newest first)
 
+Operations Dashboard RELEASE 0.26.1 (built December 13, 2026)
+Purchasing fixes. No change to brewery_data.json, Code.gs or the sync.
+
+Changed files
+  js/versions.js        release 0.26.1
+  js/purchasing.js      0.8.0  list of items not in the catalog (Add / Don't add), remove button, messages at bottom of window, "no longer in Brewfather" flags
+  js/demand-calc.js     0.4.1  shortfalls under 0.01 kg / 0.01 L / 1 g / 1 ml count as zero; detects items gone from Brewfather
+  css/purchasing.css    0.6.0
+  RELEASE-NOTES.txt
+
+Data: catalog.json (private repo) gains a "hidden" list when you first use "Don't add". 0.26.0 ignores and keeps it.
+Delete by hand in GitHub: nothing.
+Rollback: restore the four code files (versions.js, purchasing.js, demand-calc.js, purchasing.css) from 0.26.0.
+Deploy: upload the files, then hard refresh. The footer must show no red version.
+
+====================
 Operations Dashboard RELEASE 0.26.0 (built December 12, 2026)
 Tank Timeline shows batch and dates under the beer name (no hover). Old scheduling engine and Engine Compare tab removed.
 Brewfather's brew and keg dates now win for every batch that is not Brewing or Fermenting.
