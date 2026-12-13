@@ -23,7 +23,7 @@ Code.gs, workflows: no change.
 Rollback: restore the changed files above from 0.25.1, restore the two deleted files, delete js/brew-data.js.
 Dates already changed by the sync are not undone by a rollback.
 
-============
+===============
 Operations Dashboard RELEASE 0.25.1 (built December 12, 2026)
 Offer cards show spare days per beer; the card jumped to from the timeline stays highlighted. No change to what is scheduled or offered.
 
