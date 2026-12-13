@@ -1,4 +1,4 @@
-#pur{--v-purchasing-css:"0.6.0"}
+#pur{--v-purchasing-css:"0.7.0"}
 #pur .pur-msg{position:fixed;left:50%;transform:translateX(-50%);bottom:0;margin:0 0 calc(16px + env(safe-area-inset-bottom,0px));z-index:50;width:max-content;max-width:92vw;font:13px var(--mono);color:var(--green);background:var(--panel);border:2px solid var(--green);border-radius:6px;padding:10px 16px}
 #pur .pur-msg:empty{display:none} #pur .pur-msg.err{color:var(--red);border-color:var(--red);font-weight:700}
 #pur .pur-bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px} #pur .pur-sub{font:12px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:8px 14px;border:1px solid var(--border);background:var(--panel);border-radius:4px;cursor:pointer;color:var(--ink-2)}
@@ -28,3 +28,7 @@
 #pur tr.editrow td{background:#f6ead0} #pur .editrow input,#pur .editrow select{max-width:100%} #pur .ordform{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:6px 0}
 #pur .pur-miss{background:var(--panel);border:1px solid #d9b87a;border-radius:6px;margin-bottom:12px;overflow:hidden} #pur .pur-miss .mh{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#f3e0c0;padding:10px 14px}
 #pur .pur-miss .ml{max-height:320px;overflow:auto} #pur .pur-miss td.act{text-align:right;white-space:nowrap}
+#pur .po{background:var(--panel);border:1px solid var(--border);border-left:6px solid var(--border);border-radius:6px;margin:10px 0} #pur .po.ordered{border-left-color:var(--amber)} #pur .po.received{border-left-color:var(--green)} #pur .po.cancelled{opacity:.6}
+#pur .po-h{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 14px;cursor:pointer} #pur .po-h b{font:700 16px var(--serif)} #pur .po-tag{font:11px var(--mono);text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--border);border-radius:9px;padding:1px 8px}
+#pur .po-b{padding:0 14px 12px} #pur .po-qty,#pur .po-arr{width:90px;text-align:right} #pur .po-recv{margin-top:12px} #pur .po-add select{max-width:280px}
+#pur .supcount{width:70px;text-align:right} #pur .supunit{width:52px}
