@@ -196,6 +196,10 @@ def run(data, bf_batches, log=print):
             setf('tank', bf_tank); setf('dateTapped', tapped); setf('dateKicked', kicked)
             if status and entry.get('bfStatus') != status:
                 entry['bfStatus'] = status; changed = True
+            if b.get('status') not in ('Brewing', 'Fermenting'):   # out of the tank: Brewfather's dates win (blank ones are ignored)
+                setf('date', ts_to_iso(b.get('brewDate'))); setf('kegDate', ts_to_iso(b.get('bottlingDate')))
+                if entry.pop('keptDates', None) is not None:
+                    changed = True
             if matched and entry.get('beerId') is None:
                 entry['beerId'] = matched['id']; changed = True
             if changed:
@@ -237,7 +241,8 @@ def run(data, bf_batches, log=print):
         c = cache.get(str(no), {})                          # keep the cache's extra fields current (never drop existing keys)
         c.update({'status': 'Archived' if kicked else (b.get('status') or c.get('status') or 'Unknown'),
                   'recipeName': recipe, 'bfId': b.get('_id', c.get('bfId', ''))})
-        if keg_for_cache and not c.get('kegDate'): c['kegDate'] = keg_for_cache
+        out_of_tank = b.get('status') not in ('Brewing', 'Fermenting')
+        if keg_for_cache and (out_of_tank or not c.get('kegDate')): c['kegDate'] = keg_for_cache
         if b.get('measuredBottlingSize') is not None: c['keggedVol'] = float(b['measuredBottlingSize'])
         if tank_for_cache: c['tank'] = tank_for_cache
         if tapped: c['dateTapped'] = tapped
