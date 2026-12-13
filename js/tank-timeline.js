@@ -1,4 +1,4 @@
-(window.OCD_V=window.OCD_V||{})['tank-timeline.js']='0.1.0';
+(window.OCD_V=window.OCD_V||{})['tank-timeline.js']='0.2.0';
 /* Tank Timeline (Module 2c). Bars by actual day from SchedulerEngineV2 tanks[].busy. Solid = batch in the tank, outlined = planned brew, stripes = empty.
    While Tank 05 + 06 are combined, Tank 06 gets its own row only when a recorded Tank 06 batch falls in the visible dates. */
 window.TankTimeline=(()=>{
@@ -30,8 +30,8 @@ window.TankTimeline=(()=>{
         if(s)bars+=`<button class="tt-offer" data-slot="${i}" style="${s}" title="Extra brew offered from ${D(o.date)} (click)">+ offer ${D(o.date)}</button>`;});
       r.segs.forEach(p=>{
         const name=p.beer?p.beer.name:'',c=p.beer?clr(p.beer):'#6a6050';
-        const tip=`${name} ${p.planned?'(planned)':'#'+p.batch} · brew ${D(p.from)} → keg ${D(p.keg)}${p.overdue?' · OVERDUE, correct the keg date':''}`;
-        bars+=`<div class="tt-bar${p.planned?' plan':''}${p.overdue?' over':''}" style="${span(p.from,p.shownTo)};--c:${c}" title="${esc(tip)}">${esc(name)}</div>`;
+        const info=`${p.planned?'planned':'#'+p.batch} · ${D(p.from)} – ${D(p.keg)}${p.overdue?' · OVERDUE':''}`;
+        bars+=`<div class="tt-bar${p.planned?' plan':''}${p.overdue?' over':''}" style="${span(p.from,p.shownTo)};--c:${c}"><b>${esc(name)}</b><small>${esc(info)}</small></div>`;
       });
       h+=`<div class="tt-row"><div class="tt-label"><b>${esc(r.name)}</b><small>${esc(OCD.tanks.laneName(r.lane)||'No lane')}${r.capL?' · '+r.capL+' L':''}</small></div><div class="tt-track empty">${bars}${today}</div></div>`;
     });

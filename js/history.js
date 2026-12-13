@@ -1,10 +1,10 @@
-(window.OCD_V=window.OCD_V||{})['history.js']='0.2.2';
+(window.OCD_V=window.OCD_V||{})['history.js']='0.3.0';
 /* 0.2.0: Brewfather refresh on load. In each new browser session (token saved, data older than STALE_MIN) the page starts the bf_sync.yml Action, waits, then reloads the data; a "Refresh from Brewfather" button does the same on demand.
    Brew History tab: the Scheduler's history table (status from the Brewfather cache, days on tap, per-beer averages) with log / edit / delete / status edits saved via OCD.save. */
 window.BrewHistory=(()=>{
   const STALE_MIN=15, SYNC_FLAG='ocd_bfsync_session', WORKFLOW='bf_sync.yml';   // skip the auto-refresh when the published data is younger than STALE_MIN minutes
   let started=false,wired=false,modal=null,sort={col:'batch',dir:-1},rows=[],syncing=false,syncMsg='';
-  const $=id=>document.getElementById(id), E=()=>window.SchedulerEngine;
+  const $=id=>document.getElementById(id), E=()=>window.BrewData;
   const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const COLOR={'var(--blue2)':'#2c5aa0','var(--amber)':'#a05a0c','var(--gold2)':'#a05a0c','var(--hops)':'#2f7d4f','var(--muted)':'#8a7458','var(--green)':'#2f7d4f','var(green)':'#2f7d4f','#c47000':'#c47000'};
   const STATUSES=['BF Planning','Brewing','Fermenting','Conditioning','Completed','Serving','Archived','Kegerator'];
@@ -67,6 +67,7 @@ window.BrewHistory=(()=>{
       <div class="row2"><label>Brew date<input id="hb-date" type="date"></label><label>Keg date<input id="hb-keg" type="date"></label></div>
       <label>Tank<select id="hb-tank"><option>Tank 01</option><option>Tank 02</option><option>Tank 03</option></select></label>
       <label>Notes<input id="hb-notes" type="text"></label>
+      <p class="ocd-msg">Once a batch is out of the tank, Brewfather’s brew and keg dates replace these at the next sync. Change them in Brewfather.</p>
       <p class="ocd-msg" id="hb-msg"></p>
       <div class="ocd-actions"><span style="flex:1"></span><button class="ocd-btn ghost" id="hb-cancel">Cancel</button><button class="ocd-btn" id="hb-save">${ex?'Update brew':'Log brew'}</button></div></div>`;
     document.body.appendChild(modal);

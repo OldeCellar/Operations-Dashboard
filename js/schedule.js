@@ -1,9 +1,9 @@
-(window.OCD_V=window.OCD_V||{})['schedule.js']='0.7.1';
-/* Production Schedule tab. 0.6.0: the schedule, tanks, extra-brew offers and idle summary come from SchedulerEngineV2 (reads the Tank Catalog).
-   The old SchedulerEngine is still run once per draw because its scheduleRows()/timelineWeeks()/clr() read its state; it is handed the new schedule through useSchedule(). Rollback = schedule.js 0.5.0. */
+(window.OCD_V=window.OCD_V||{})['schedule.js']='0.8.0';
+/* Production Schedule tab. The schedule, tanks, extra-brew offers and idle summary come from SchedulerEngineV2 (reads the Tank Catalog);
+   table rows, colors and date helpers come from BrewData (brew-data.js). */
 window.ProductionSchedule=(()=>{
   let started=false,wired=false,R=null,tlOffset=0;
-  const $=id=>document.getElementById(id), E=()=>window.SchedulerEngine;
+  const $=id=>document.getElementById(id), E=()=>window.BrewData;
   const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const D=d=>d?d.toLocaleDateString('en-US',{month:'short',day:'numeric'}):'—';
   const DW=d=>d?d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}):'—';
@@ -144,9 +144,9 @@ window.ProductionSchedule=(()=>{
     const st=$('sch-status'), eng=E();
     const d=OCD.get();
     if(!d||!eng){st.className='sch-status err';st.textContent='Could not load schedule data'+(OCD.status.error?': '+OCD.status.error:'.');return;}
-    try{ eng.build(d); R=V().build(d,OCD.tanks.effective()); eng.useSchedule(R); }catch(e){ console.error(e); st.className='sch-status err'; st.textContent='Schedule engine error: '+e.message; return; }
+    try{ R=V().build(d,OCD.tanks.effective()); eng.load(d,R.schedule); }catch(e){ console.error(e); st.className='sch-status err'; st.textContent='Schedule engine error: '+e.message; return; }
     st.className='sch-status';
-    st.textContent='Data saved '+(d.savedAt?new Date(d.savedAt).toLocaleString():'unknown')+(d.bfSyncTime?' · Brewfather synced '+new Date(d.bfSyncTime).toLocaleString():'')+' · schedule from the new engine (Tank Catalog)';
+    st.textContent='Data saved '+(d.savedAt?new Date(d.savedAt).toLocaleString():'unknown')+(d.bfSyncTime?' · Brewfather synced '+new Date(d.bfSyncTime).toLocaleString():'')+'';
     $('sch-tanks').innerHTML=tanksHtml(); $('sch-timeline').innerHTML=timelineHtml();
     $('sch-accepted').innerHTML=acceptedHtml(); $('sch-slots').innerHTML=slotsHtml(); fillViewFrom(); $('sch-table').innerHTML=scheduleTable(); $('sch-times').innerHTML='BF sync: <b>'+(d.bfSyncTime?new Date(d.bfSyncTime).toLocaleString():'not synced')+'</b> · Schedule built: <b>'+new Date().toLocaleString()+'</b>'; $('sch-gaps').innerHTML=gapsHtml();
     if(window.ScheduleAlerts) ScheduleAlerts.render();
