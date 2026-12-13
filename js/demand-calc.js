@@ -1,6 +1,6 @@
 (function(root, factory){
   if(typeof module === 'object' && module.exports) module.exports = factory();
-  else { root.DemandCalc = factory(); (root.OCD_V = root.OCD_V || {})['demand-calc.js'] = '0.4.0'; }
+  else { root.DemandCalc = factory(); (root.OCD_V = root.OCD_V || {})['demand-calc.js'] = '0.4.1'; }
 })(typeof self !== 'undefined' ? self : this, function(){
   /* Ingredient demand from planned brews, ported from the Scheduler's "Demand by Period" (matching rules), plus order quantities:
        need = recipe amounts of every planned brew inside the look-ahead window
@@ -84,6 +84,17 @@
     return { rows: [...rows.values()], uncached };
   }
 
+  // Differences too small to buy (unit rounding, e.g. a 2.27 kg minimum against 2.268 kg = 5 lb) count as zero.
+  const TOL = { kg:0.01, g:1, l:0.01, ml:1 };
+  const tolOf = unit => TOL[norm(unit)] || 0.001;
+
+  // Items Brewfather no longer returns: the sync stamps lastBFSync on everything it gets, so an older stamp than the rest of its type means gone.
+  // _gone is set by the in-page inventory refresh and wins over the stamp.
+  function goneIds(inventory){
+    const newest = {}; inventory.forEach(i => { const t = Date.parse(i.lastBFSync); if(t && !(newest[i.type] >= t)) newest[i.type] = t; });
+    return new Set(inventory.filter(i => i._gone != null ? i._gone : (Date.parse(i.lastBFSync) || Infinity) < newest[i.type] - 3600000).map(i => i.bf_id));
+  }
+
   // join demand with catalog items (min stock, offers) and compute what to order
   function shortfalls(demandRows, inventory, catalogItems, groupOf){
     const gid = id => (groupOf && groupOf.get(id)) || id;
@@ -93,9 +104,10 @@
       const it = byBf.get(r.bfId), min = it && it.minStock != null ? Number(it.minStock) : null;
       const onHand = r.onHand != null ? r.onHand : 0, need = r.total || 0;
       const target = min != null ? min : 0;
-      const projected = onHand - need;
+      const tol = tolOf(r.unit);
+      let projected = onHand - need; if(projected < 0 && projected > -tol) projected = 0;
       const noRestock = !!(it && it.restock === false);
-      const order = noRestock ? 0 : Math.max(0, target - projected);
+      const short = target - projected, order = noRestock || short < tol ? 0 : short;
       return Object.assign({}, r, { catalogItem: it || null, minStock: min, projected, order, noRestock });
     };
     demandRows.forEach(r => { out.push(mk(r)); if(r.bfId) seen.add(r.bfId); });
@@ -143,5 +155,5 @@
     Object.values(out).forEach(o => o.list.sort((a, b) => b.amount - a.amount));
     return out;
   }
-  return { normForm, formLabel, stripYear, groupInventory, computeDemand, shortfalls, packQuantity, matchInventory, convert, norm, fromVendorUnit, toVendorUnit, recipeUsage };
+  return { normForm, formLabel, stripYear, groupInventory, computeDemand, shortfalls, packQuantity, matchInventory, goneIds, convert, norm, fromVendorUnit, toVendorUnit, recipeUsage };
 });

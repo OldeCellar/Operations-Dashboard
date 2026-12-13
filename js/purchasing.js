@@ -1,8 +1,8 @@
-(window.OCD_V=window.OCD_V||{})['purchasing.js']='0.7.1';
+(window.OCD_V=window.OCD_V||{})['purchasing.js']='0.8.0';
 /* Purchasing tab (private bookkeeping repo): Catalog = items (tied to Brewfather inventory) with their vendor offers (vendor, SKU, link, pack size),
    plus a match review that links the offers imported from your workbook to Brewfather items. Later: Purchases, Order List, Costs. */
 window.Purchasing=(()=>{
-  let started=false,wired=false,C=null,S=null,sub='catalog',rtab='auto',card=0,expanded=new Set(),filt={q:'',type:''},addFor=null,editOff=null,addItemOpen=false,newOfferFor=null,oth={q:'',cat:''};
+  let started=false,wired=false,C=null,S=null,sub='catalog',rtab='auto',card=0,expanded=new Set(),filt={q:'',type:''},addFor=null,editOff=null,addItemOpen=false,newOfferFor=null,showHidden=false,msgTimer=null,oth={q:'',cat:''};
   const PKEY='ocd_books_pending';
   let pend={}; try{pend=JSON.parse(localStorage.getItem(PKEY)||'{}')}catch(e){}
   const $=id=>document.getElementById(id);
@@ -18,7 +18,8 @@ window.Purchasing=(()=>{
   const nPend=()=>Object.keys(pend).length;
   function metric(pack,unit){ const u=S&&S.units&&S.units[unit]; if(!pack||!u) return null; return {qty:pack*u.factor,unit:u.to}; }
   const fmtQty=m=>m?(m.qty>=100?m.qty.toFixed(0):m.qty>=10?m.qty.toFixed(1):m.qty.toFixed(2))+' '+m.unit:'—';
-  function msg(t,err){const m=$('pur-msg'); if(m){m.textContent=t||'';m.className='pur-msg'+(err?' err':'');}}
+  // Shown at the bottom of the window so it is seen wherever you have scrolled. Results fade after 8 s; errors and "…" progress stay.
+  function msg(t,err){const m=$('pur-msg'); if(!m) return; clearTimeout(msgTimer); m.textContent=t||''; m.className='pur-msg'+(err?' err':''); if(t&&!err&&!t.endsWith('…')) msgTimer=setTimeout(()=>{m.textContent='';},8000);}
 
   async function load(){
     msg('Loading catalog from the private repo…');
@@ -50,13 +51,14 @@ window.Purchasing=(()=>{
     const u=localStorage.getItem('ontap_bf_userid'), k=localStorage.getItem('ontap_bf_apikey');
     if(!u||!k){ msg('Save your Brewfather User ID and API key first (Operations & Cellar, then Settings).',true); return; }
     msg('Reading your inventory from Brewfather…');
-    try{ const auth='Basic '+btoa(u+':'+k), list=rawInv(), byId=new Map(list.map(i=>[i.bf_id,i])); let upd=0, fresh=0, total=0;
+    try{ const auth='Basic '+btoa(u+':'+k), list=rawInv(), byId=new Map(list.map(i=>[i.bf_id,i])); let upd=0, fresh=0, total=0; const seen=new Set();
       for(const ep of ['fermentables','hops','yeasts','miscs']){ let start=null;
         for(let pg=0;pg<40;pg++){ const url='https://api.brewfather.app/v2/inventory/'+ep+'?limit=50'+(start?'&start_after='+encodeURIComponent(start):'');
           const r=await fetch(url,{headers:{Authorization:auth}}); if(!r.ok) throw new Error('Brewfather returned HTTP '+r.status);
           const a=await r.json(); if(!Array.isArray(a)||!a.length) break;
-          a.forEach(x=>{ total++; const i=byId.get(x._id); if(i){ i.onHand=x.inventory; i.name=x.name||i.name; if(x.unit) i.unit=x.unit; if(x.supplier!==undefined) i.bf_supplier=x.supplier; upd++; } else fresh++; });
+          a.forEach(x=>{ total++; seen.add(x._id); const i=byId.get(x._id); if(i){ i.onHand=x.inventory; i.name=x.name||i.name; if(x.unit) i.unit=x.unit; if(x.supplier!==undefined) i.bf_supplier=x.supplier; upd++; } else fresh++; });
           if(a.length<50) break; start=a[a.length-1]._id; } }
+      list.forEach(i=>{ i._gone=!seen.has(i.bf_id); });
       invVer++; msg('Inventory refreshed from Brewfather: '+upd+' items updated'+(fresh?', '+fresh+' new items will appear after the next nightly sync':'')+'.'); render();
     }catch(e){ msg(e.message,true); }
   }
@@ -85,6 +87,32 @@ window.Purchasing=(()=>{
     <td><input class="a-pack" type="number" step="any" placeholder="size" style="width:64px"> <select class="a-unit">${unitOpts()}</select></td><td></td>
     <td><input class="a-price" type="number" step="0.01" placeholder="price" style="width:78px"></td><td></td><td></td><td><button class="ocd-btn" data-addoff="${esc(iid)}" data-select="${select?1:0}">Add offer</button></td></tr>`;
 
+  // ---- Brewfather items not in the catalog, and items Brewfather no longer has ----
+  const hiddenSet=()=>new Set((C.hidden||[]).map(gid));
+  function notInCatalog(){ const have=new Set(C.items.filter(i=>i.bfId).map(i=>gid(i.bfId))); return inv().filter(v=>!have.has(v.bf_id)).sort((a,b)=>a.type.localeCompare(b.type)||a.name.localeCompare(b.name)); }
+  const isGone=(v,gone)=>!!v&&v.members.every(m=>gone.has(m.bf_id));
+  const goneTag=' <span class="pur-warn">no longer in Brewfather</span>';
+  function missingHtml(){
+    const hid=hiddenSet(), all=notInCatalog(), open=all.filter(v=>!hid.has(v.bf_id)), off=all.filter(v=>hid.has(v.bf_id)), gone=DemandCalc.goneIds(rawInv());
+    const table=(list,btns)=>`<table><thead><tr><th>Item</th><th>Type</th><th class="n">On hand (BF)</th><th></th></tr></thead><tbody>${list.map(v=>`<tr><td class="nm">${esc(v.label||v.name)}${isGone(v,gone)?goneTag:''}</td><td>${esc(v.type)}</td><td class="n">${fq(Number(v.onHand)||0)} ${esc(v.unit||'')}</td><td class="act">${btns(esc(v.bf_id))}</td></tr>`).join('')}</tbody></table>`;
+    let h='';
+    if(open.length) h+=`<div class="pur-miss"><div class="mh"><b>${open.length} Brewfather item${open.length===1?' is':'s are'} not in the catalog</b><button class="ocd-btn" id="add-missing">Add ${open.length===1?'it':'all '+open.length}</button></div><div class="ml">${table(open,id=>`<button class="ocd-btn" data-addone="${id}">Add</button> <button class="ocd-btn ghost" data-hide="${id}">Don't add</button>`)}</div></div>`;
+    if(off.length) h+=`<div class="pur-tools"><button class="lnk" id="hid-toggle">${showHidden?'Hide':'Show'} ${off.length} item${off.length===1?'':'s'} marked "Don't add"</button></div>`+(showHidden?`<div class="pur-miss"><div class="ml">${table(off,id=>`<button class="ocd-btn ghost" data-unhide="${id}">Allow again</button>`)}</div></div>`:'');
+    return h;
+  }
+  function goneHtml(){
+    const gone=DemandCalc.goneIds(rawInv()), by=bfById(), ign=new Set(C.items.flatMap(i=>i.bfIgnore||[]));
+    const hit=C.items.filter(i=>i.bfId&&by.get(i.bfId)&&by.get(i.bfId).members.some(m=>gone.has(m.bf_id)&&!ign.has(m.bf_id)));
+    return hit.length?`<div class="pur-pend">Stock is still counted from entries that Brewfather no longer has: <b>${hit.map(i=>esc(nameOf(i))).join(', ')}</b>. Open the item and untick the old entry, or remove the item.</div>`:'';
+  }
+  function addToCatalog(list){
+    if(!list.length) return;
+    const add=list.map(v=>({name:v.name,type:v.type,bfId:v.bf_id,unit:v.unit||v.purchaseUnit||null})), ids=new Set(list.flatMap(v=>v.members.map(m=>m.bf_id)));
+    mutate(o=>{ const have=new Set(o.items.filter(i=>i.bfId).map(i=>gid(i.bfId))); let n=Math.max(0,...o.items.map(i=>parseInt(String(i.id).slice(1))||0))+1;
+      add.forEach(a=>{ if(have.has(a.bfId)) return; o.items.push(Object.assign({id:'I'+String(n++).padStart(4,'0'),minStock:null},a)); have.add(a.bfId); });
+      if(o.hidden) o.hidden=o.hidden.filter(x=>!ids.has(x)); },'Add Brewfather inventory items to the catalog (dashboard)','Added to the catalog: '+list.map(v=>v.label||v.name).join(', ')+'.');
+  }
+
   // ---------------- Catalog ----------------
   function catalogHtml(){
     const by=bfById(), q=filt.q.toLowerCase();
@@ -97,27 +125,27 @@ window.Purchasing=(()=>{
       <span class="pur-dim">${items.length} items · ${C.offers.filter(o=>o.itemId).length} vendor offers linked · ${unmatched().length} offers not matched yet</span></div>`;
     if(addItemOpen) h+=`<div class="pur-add"><label>Brewfather item <select id="ai-bf"><option value="">Not in Brewfather (supply item)</option>${inv().filter(i=>!have.has(i.bf_id)).sort((a,b)=>a.name.localeCompare(b.name)).map(i=>`<option value="${esc(i.bf_id)}">${esc(i.name)} (${esc(i.type)})</option>`).join('')}</select></label>
       <label>Name (for a supply item) <input id="ai-name" type="text" placeholder="e.g. Silicone gaskets"></label><label>Unit <input id="ai-unit" type="text" placeholder="each, kg, ml" style="width:90px"></label><button class="ocd-btn" id="ai-add">Add to catalog</button></div>`;
-    const have2=new Set(C.items.filter(i=>i.bfId).map(i=>gid(i.bfId))), missing=inv().filter(v=>!have2.has(v.bf_id)), mTypes=missing.reduce((a,v)=>{a[v.type]=(a[v.type]||0)+1;return a;},{});
-    h+=missing.length?`<div class="pur-pend"><b>${missing.length}</b> Brewfather inventory items are not in the catalog yet (${Object.entries(mTypes).map(([t,n])=>n+' '+t.toLowerCase()+(n===1?'':'s')).join(', ')}). <button class="ocd-btn" id="add-missing">Add them all</button></div>`:'';
+    h+=missingHtml()+goneHtml();
     const renamed=C.items.filter(i=>i.bfId&&bfById().get(i.bfId)&&bfById().get(i.bfId).name!==i.name);
     const syncAt=(OCD.get()||{}).bfSyncTime;
     h+=`<div class="pur-tools"><span class="pur-dim">Recipes: ${RC?Object.keys(RC.byName).length+' cached ('+new Date(RC.fetchedAt).toLocaleDateString()+')':'not loaded'}</span> <button class="ocd-btn ghost" data-reloadrec="1">${RC?'Reload':'Load'} recipes from Brewfather</button>
       <span class="pur-dim">Inventory counts as of ${syncAt?new Date(syncAt).toLocaleString():'the last nightly sync'}</span> <button class="ocd-btn ghost" id="inv-refresh">Refresh inventory from Brewfather</button></div>`+
       (renamed.length?`<div class="pur-pend">${renamed.length} item${renamed.length===1?' was':'s were'} renamed in Brewfather (the catalog already shows the new names). <button class="ocd-btn" id="names-update">Save the new names</button></div>`:'');
     if(!C.items.length) return h+`<div class="pur-empty">No catalog items yet. Open <b>Match review</b> to link your imported vendor offers to Brewfather items.</div>`;
-    h+='<div class="pur-wrap"><table><thead><tr><th></th><th>Item</th><th>Type</th><th>BF supplier</th><th class="n">On hand (BF)</th><th>Min stock (BF unit)</th><th>Max per brew</th><th class="n">Recipes</th><th class="n">Offers</th><th>Default offer</th></tr></thead><tbody>';
+    h+='<div class="pur-wrap"><table><thead><tr><th></th><th>Item</th><th>Type</th><th>BF supplier</th><th class="n">On hand (BF)</th><th>Min stock (BF unit)</th><th>Max per brew</th><th class="n">Recipes</th><th class="n">Offers</th><th>Default offer</th><th></th></tr></thead><tbody>';
+    const gone=DemandCalc.goneIds(rawInv());
     items.forEach(it=>{
       const offs=C.offers.filter(o=>o.itemId===it.id), b=it.bfId?by.get(it.bfId):null, open=expanded.has(it.id), pref=prefOffer(it,offs), unit=itemUnit(it,by), us=usage()[gid(it.bfId)];
-      h+=`<tr class="it ${open?'open':''} ${it.restock===false?'norest':''}" data-it="${esc(it.id)}"><td class="tg">${open?'▾':'▸'}</td><td class="nm">${esc(nameOf(it))}${it.restock===false?' <span class="pur-warn">don\'t restock</span>':''}</td><td>${esc(it.type)}</td><td>${b?esc(b.bf_supplier||'—'):'—'}</td>
+      h+=`<tr class="it ${open?'open':''} ${it.restock===false?'norest':''}" data-it="${esc(it.id)}"><td class="tg">${open?'▾':'▸'}</td><td class="nm">${esc(nameOf(it))}${it.restock===false?' <span class="pur-warn">don\'t restock</span>':''}${isGone(b,gone)?goneTag:''}</td><td>${esc(it.type)}</td><td>${b?esc(b.bf_supplier||'—'):'—'}</td>
         <td class="n">${b&&b.onHand!=null?esc(String(Math.round(b.onHand*100)/100))+' '+esc(b.unit||b.purchaseUnit||''):'—'}</td>
         ${minCell(it,offs,unit)}${maxCell(it,offs,unit,us)}<td class="n">${us?us.count:(RC?0:'—')}</td>
-        <td class="n">${offs.length}</td><td>${pref?esc(pref.vendor||'?')+(pref.sku?' · '+esc(pref.sku):''):'—'}</td></tr>`;
+        <td class="n">${offs.length}</td><td>${pref?esc(pref.vendor||'?')+(pref.sku?' · '+esc(pref.sku):''):'—'}</td><td><button class="lnk" data-delitem="${esc(it.id)}">remove</button></td></tr>`;
       if(!open) return;
       const usL=(us&&us.list)||[];
       const mem=it.bfId&&b?(b.members||[]):[], ign=new Set(it.bfIgnore||[]);
-      const memHtml=mem.length?`<div class="uses"><b>Brewfather inventory counted for this item:</b> `+mem.map(m=>`<label class="chk"><input type="checkbox" data-bfign="${esc(it.id)}|${esc(m.bf_id)}" ${ign.has(m.bf_id)?'':'checked'}> ${esc(m.name)}${m.bf_supplier?' · '+esc(m.bf_supplier):''} · ${fq(Number(m.onHand)||0)} ${esc(m.unit||'')}${(Number(m.onHand)||0)<0?' <span class="pur-dim">(negative counts as 0)</span>':''}</label>`).join(' ')+`</div>`:'';
-      h+=`<tr class="offs"><td></td><td colspan="9">${memHtml}<div class="uses"><label class="chk"><input type="checkbox" data-norest="${esc(it.id)}" ${it.restock===false?'checked':''}> Don't restock (leave off the Order List)</label>
-        ${it.bfId?'':`<button class="lnk" data-rename="${esc(it.id)}">rename</button> `}<button class="lnk" data-delitem="${esc(it.id)}">remove item from catalog</button></div>`+
+      const memHtml=mem.length?`<div class="uses"><b>Brewfather inventory counted for this item:</b> `+mem.map(m=>`<label class="chk"><input type="checkbox" data-bfign="${esc(it.id)}|${esc(m.bf_id)}" ${ign.has(m.bf_id)?'':'checked'}> ${esc(m.name)}${m.bf_supplier?' · '+esc(m.bf_supplier):''} · ${fq(Number(m.onHand)||0)} ${esc(m.unit||'')}${(Number(m.onHand)||0)<0?' <span class="pur-dim">(negative counts as 0)</span>':''}${gone.has(m.bf_id)?goneTag:''}</label>`).join(' ')+`</div>`:'';
+      h+=`<tr class="offs"><td></td><td colspan="10">${memHtml}<div class="uses"><label class="chk"><input type="checkbox" data-norest="${esc(it.id)}" ${it.restock===false?'checked':''}> Don't restock (leave off the Order List)</label>
+        ${it.bfId?'':`<button class="lnk" data-rename="${esc(it.id)}">rename</button>`}</div>`+
         (usL.length?`<div class="uses"><b>Used in ${usL.length} recipe${usL.length===1?'':'s'}:</b> ${usL.map(x=>{const bn=latestBatchOf(x.recipe);return `${esc(x.recipe)}${bn?' (batch #'+esc(String(bn))+')':''} ${fq(x.amount)} ${esc(unit)}`;}).join(' · ')} ${it.bfId&&us?`<button class="lnk" data-usemax="${esc(it.id)}">set minimum = largest brew (${fq(us.max)} ${esc(unit)})</button>`:''}</div>`:'')+
         `<table class="in"><thead><tr><th></th><th>Vendor</th><th>SKU</th><th>Link</th><th>Pack (vendor units)</th><th>Metric</th><th class="n">Last price</th><th class="n">per metric unit</th><th>Last bought</th><th></th></tr></thead><tbody>`+
         offs.map(o=>{
@@ -335,8 +363,11 @@ window.Purchasing=(()=>{
       if((b=t.closest('[data-fixok]'))){ const oid=b.dataset.fixok; mutate(o=>{const off=o.offers.find(x=>x.id===oid); if(off) off.checkedOk=true;},'Confirm a catalog match (dashboard)','Marked as correct.'); return; }
       if(t.closest('[data-reloadrec]')){ reloadRecipes(); return; }
       if(t.closest('#inv-refresh')){ refreshInventory(); return; }
-      if(t.closest('#add-missing')){ const have=new Set(C.items.filter(i=>i.bfId).map(i=>gid(i.bfId))), add=inv().filter(v=>!have.has(v.bf_id)).map(v=>({name:v.name,type:v.type,bfId:v.bf_id,unit:v.unit||v.purchaseUnit||null}));
-        mutate(o=>{ const h2=new Set(o.items.filter(i=>i.bfId).map(i=>gid(i.bfId))); let n=Math.max(0,...o.items.map(i=>parseInt(String(i.id).slice(1))||0))+1; add.forEach(a=>{ if(h2.has(a.bfId)) return; o.items.push(Object.assign({id:'I'+String(n++).padStart(4,'0'),minStock:null},a)); h2.add(a.bfId); }); },'Add Brewfather inventory items to the catalog (dashboard)','Added '+add.length+' items.'); return; }
+      if(t.closest('#add-missing')){ const hid=hiddenSet(); addToCatalog(notInCatalog().filter(v=>!hid.has(v.bf_id))); return; }
+      if((b=t.closest('[data-addone]'))){ addToCatalog(notInCatalog().filter(v=>v.bf_id===b.dataset.addone)); return; }
+      if((b=t.closest('[data-hide],[data-unhide]'))){ const hide=!!b.dataset.hide, v=bfById().get(b.dataset.hide||b.dataset.unhide); if(!v) return; const ids=v.members.map(m=>m.bf_id), nm=v.label||v.name;
+        mutate(o=>{ const s=new Set(o.hidden||[]); ids.forEach(x=>hide?s.add(x):s.delete(x)); o.hidden=[...s]; },(hide?'Do not add ':'Allow adding ')+'Brewfather item (dashboard)',hide?nm+' will no longer be listed.':nm+' is listed again.'); return; }
+      if(t.closest('#hid-toggle')){ showHidden=!showHidden; render(); return; }
       if(t.closest('#names-update')){ mutate(o=>{ const m=bfById(); o.items.forEach(i=>{ const b=i.bfId&&m.get(i.bfId); if(b&&b.name!==i.name) i.name=b.name; }); },'Update catalog item names from Brewfather (dashboard)','Names updated.'); return; }
       if((b=t.closest('[data-rename]'))){ const iid=b.dataset.rename, it=C.items.find(i=>i.id===iid), nn=prompt('New name for this item:',it.name); if(nn&&nn.trim()&&nn.trim()!==it.name) mutate(o=>{const x=o.items.find(i=>i.id===iid); if(x) x.name=nn.trim();},'Rename catalog item (dashboard)','Renamed.'); return; }
       const ticked=()=>[...root.querySelectorAll('.o-chk:checked')].map(c=>c.dataset.oid);
@@ -354,8 +385,8 @@ window.Purchasing=(()=>{
         editOff=null; expanded.add(belongs);
         mutate(o=>{ const off=o.offers.find(x=>x.id===oid); if(!off) throw new Error('That offer no longer exists.'); Object.assign(off,rec);
           if(belongs&&belongs!==off.itemId){ const old=o.items.find(i=>i.id===off.itemId); if(old&&old.preferredOfferId===oid) old.preferredOfferId=null; off.itemId=belongs; } },'Edit vendor offer (dashboard)','Offer saved.'); return; }
-      if((b=t.closest('[data-delitem]'))){ const iid=b.dataset.delitem; if(confirm('Remove this item from the catalog? Its vendor offers stay saved and go back to the Match review lists.'))
-        mutate(o=>{ o.items=o.items.filter(i=>i.id!==iid); o.offers.forEach(x=>{ if(x.itemId===iid){ x.itemId=null; delete x.matchStatus; } }); },'Remove catalog item (dashboard)','Item removed.'); return; }
+      if((b=t.closest('[data-delitem]'))){ const iid=b.dataset.delitem, it=C.items.find(i=>i.id===iid); if(!it) return; const nm=nameOf(it); if(confirm('Remove '+nm+' from the catalog? Its minimum stock is lost. Its vendor offers stay saved and go back to the Match review lists.'))
+        mutate(o=>{ o.items=o.items.filter(i=>i.id!==iid); o.offers.forEach(x=>{ if(x.itemId===iid){ x.itemId=null; delete x.matchStatus; } }); },'Remove catalog item (dashboard)',nm+' removed from the catalog.'); return; }
       if((b=t.closest('[data-mkitem]'))){ const bid=b.dataset.mkitem, b0=bfById().get(bid); if(!b0) return; expanded.add('mk:'+bid);
         mutate(o=>{ if(o.items.some(i=>i.bfId===bid)) return; const n=Math.max(0,...o.items.map(i=>parseInt(String(i.id).slice(1))||0))+1; o.items.push({id:'I'+String(n).padStart(4,'0'),name:b0.name,type:b0.type,bfId:bid,unit:b0.unit||b0.purchaseUnit||null,minStock:null}); },'Add catalog item (dashboard)','Added to the catalog. Now add a vendor offer.'); return; }
       if((b=t.closest('[data-star]'))){ const oid=b.dataset.star, iid=b.dataset.item; mutate(o=>{const it=o.items.find(i=>i.id===iid); if(it) it.preferredOfferId=(it.preferredOfferId===oid?null:oid);},'Set preferred offer (dashboard)'); return; }
