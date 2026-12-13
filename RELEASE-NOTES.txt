@@ -15,7 +15,6 @@ Delete by hand in GitHub: nothing.
 Rollback: restore the four code files (versions.js, purchasing.js, demand-calc.js, purchasing.css) from 0.26.0.
 Deploy: upload the files, then hard refresh. The footer must show no red version.
 
-====================
 Operations Dashboard RELEASE 0.26.0 (built December 12, 2026)
 Tank Timeline shows batch and dates under the beer name (no hover). Old scheduling engine and Engine Compare tab removed.
 Brewfather's brew and keg dates now win for every batch that is not Brewing or Fermenting.
