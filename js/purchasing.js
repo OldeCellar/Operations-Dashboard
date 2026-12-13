@@ -1,5 +1,5 @@
-(window.OCD_V=window.OCD_V||{})['purchasing.js']='0.8.0';
-/* Purchasing tab (private bookkeeping repo): Catalog = items (tied to Brewfather inventory) with their vendor offers (vendor, SKU, link, pack size),
+(window.OCD_V=window.OCD_V||{})['purchasing.js']='0.9.0';
+/* Orders live in js/orders.js. Purchasing tab (private bookkeeping repo): Catalog = items (tied to Brewfather inventory) with their vendor offers (vendor, SKU, link, pack size),
    plus a match review that links the offers imported from your workbook to Brewfather items. Later: Purchases, Order List, Costs. */
 window.Purchasing=(()=>{
   let started=false,wired=false,C=null,S=null,sub='catalog',rtab='auto',card=0,expanded=new Set(),filt={q:'',type:''},addFor=null,editOff=null,addItemOpen=false,newOfferFor=null,showHidden=false,msgTimer=null,oth={q:'',cat:''};
@@ -25,7 +25,7 @@ window.Purchasing=(()=>{
     msg('Loading catalog from the private repo…');
     try{
       const [c,s]=await Promise.all([OCD.books.read('catalog.json'),OCD.books.read('settings.json')]);
-      C=c.data; S=s.data; C.items=C.items||[]; C.offers=C.offers||[]; msg(''); render();
+      C=c.data; S=s.data; C.items=C.items||[]; C.offers=C.offers||[]; await POrders.load(); msg(''); render();
     }catch(e){ C=null; $('pur-body').innerHTML=''; msg(e.message,true); }
   }
   const unmatched=()=>C.offers.filter(o=>!o.itemId&&o.matchStatus!=='skipped'&&o.matchStatus!=='historyOnly');
@@ -38,9 +38,9 @@ window.Purchasing=(()=>{
       `<div class="pur-bar"><button class="pur-sub ${sub==='catalog'?'on':''}" data-sub="catalog">Catalog</button>
         <button class="pur-sub ${sub==='review'?'on':''}" data-sub="review">Match review${unm?` <span class="pur-count">${unm}</span>`:''}</button>
         <button class="pur-sub ${sub==='demand'?'on':''}" data-sub="demand">Demand</button><button class="pur-sub ${sub==='order'?'on':''}" data-sub="order">Order List</button>
-        <button class="pur-sub off" disabled title="coming next">Purchases</button><button class="pur-sub off" disabled title="coming next">Costs</button></div>`+
+        <button class="pur-sub ${sub==='history'?'on':''}" data-sub="history">Order History</button><button class="pur-sub off" disabled title="coming next">Purchases</button><button class="pur-sub off" disabled title="coming next">Costs</button></div>`+
       (nPend()?`<div class="pur-pend"><b>${nPend()}</b> match decision${nPend()===1?'':'s'} waiting. <button class="ocd-btn" id="pur-save">Save to GitHub</button> <button class="ocd-btn ghost" id="pur-discard">Discard</button></div>`:'')+
-      (sub==='catalog'?catalogHtml():sub==='review'?reviewHtml():sub==='demand'?demandHtml():orderHtml());
+      (sub==='catalog'?catalogHtml():sub==='review'?reviewHtml():sub==='demand'?demandHtml():sub==='history'?POrders.html():orderHtml());
   }
 
 
@@ -56,7 +56,7 @@ window.Purchasing=(()=>{
         for(let pg=0;pg<40;pg++){ const url='https://api.brewfather.app/v2/inventory/'+ep+'?limit=50'+(start?'&start_after='+encodeURIComponent(start):'');
           const r=await fetch(url,{headers:{Authorization:auth}}); if(!r.ok) throw new Error('Brewfather returned HTTP '+r.status);
           const a=await r.json(); if(!Array.isArray(a)||!a.length) break;
-          a.forEach(x=>{ total++; seen.add(x._id); const i=byId.get(x._id); if(i){ i.onHand=x.inventory; i.name=x.name||i.name; if(x.unit) i.unit=x.unit; if(x.supplier!==undefined) i.bf_supplier=x.supplier; upd++; } else fresh++; });
+          a.forEach(x=>{ total++; seen.add(x._id); const i=byId.get(x._id); if(i){ i._fresh=Date.now(); i.onHand=x.inventory; i.name=x.name||i.name; if(x.unit) i.unit=x.unit; if(x.supplier!==undefined) i.bf_supplier=x.supplier; upd++; } else fresh++; });
           if(a.length<50) break; start=a[a.length-1]._id; } }
       list.forEach(i=>{ i._gone=!seen.has(i.bf_id); });
       invVer++; msg('Inventory refreshed from Brewfather: '+upd+' items updated'+(fresh?', '+fresh+' new items will appear after the next nightly sync':'')+'.'); render();
@@ -132,12 +132,12 @@ window.Purchasing=(()=>{
       <span class="pur-dim">Inventory counts as of ${syncAt?new Date(syncAt).toLocaleString():'the last nightly sync'}</span> <button class="ocd-btn ghost" id="inv-refresh">Refresh inventory from Brewfather</button></div>`+
       (renamed.length?`<div class="pur-pend">${renamed.length} item${renamed.length===1?' was':'s were'} renamed in Brewfather (the catalog already shows the new names). <button class="ocd-btn" id="names-update">Save the new names</button></div>`:'');
     if(!C.items.length) return h+`<div class="pur-empty">No catalog items yet. Open <b>Match review</b> to link your imported vendor offers to Brewfather items.</div>`;
-    h+='<div class="pur-wrap"><table><thead><tr><th></th><th>Item</th><th>Type</th><th>BF supplier</th><th class="n">On hand (BF)</th><th>Min stock (BF unit)</th><th>Max per brew</th><th class="n">Recipes</th><th class="n">Offers</th><th>Default offer</th><th></th></tr></thead><tbody>';
+    h+='<div class="pur-wrap"><table><thead><tr><th></th><th>Item</th><th>Type</th><th>BF supplier</th><th class="n">On hand</th><th>Min stock</th><th>Max per brew</th><th class="n">Recipes</th><th class="n">Offers</th><th>Default offer</th><th></th></tr></thead><tbody>';
     const gone=DemandCalc.goneIds(rawInv());
     items.forEach(it=>{
       const offs=C.offers.filter(o=>o.itemId===it.id), b=it.bfId?by.get(it.bfId):null, open=expanded.has(it.id), pref=prefOffer(it,offs), unit=itemUnit(it,by), us=usage()[gid(it.bfId)];
       h+=`<tr class="it ${open?'open':''} ${it.restock===false?'norest':''}" data-it="${esc(it.id)}"><td class="tg">${open?'▾':'▸'}</td><td class="nm">${esc(nameOf(it))}${it.restock===false?' <span class="pur-warn">don\'t restock</span>':''}${isGone(b,gone)?goneTag:''}</td><td>${esc(it.type)}</td><td>${b?esc(b.bf_supplier||'—'):'—'}</td>
-        <td class="n">${b&&b.onHand!=null?esc(String(Math.round(b.onHand*100)/100))+' '+esc(b.unit||b.purchaseUnit||''):'—'}</td>
+        <td class="n">${!it.bfId?`<div class="msbox"><input class="supcount" data-supcount="${esc(it.id)}" type="number" step="any" min="0" value="${it.onHand==null?'':esc(String(it.onHand))}" placeholder="count"><input class="supunit" data-supunit="${esc(it.id)}" type="text" value="${esc(it.unit||'')}" placeholder="each"></div>`:b&&b.onHand!=null?esc(String(Math.round(b.onHand*100)/100))+' '+esc(b.unit||b.purchaseUnit||''):'—'}</td>
         ${minCell(it,offs,unit)}${maxCell(it,offs,unit,us)}<td class="n">${us?us.count:(RC?0:'—')}</td>
         <td class="n">${offs.length}</td><td>${pref?esc(pref.vendor||'?')+(pref.sku?' · '+esc(pref.sku):''):'—'}</td><td><button class="lnk" data-delitem="${esc(it.id)}">remove</button></td></tr>`;
       if(!open) return;
@@ -256,7 +256,7 @@ window.Purchasing=(()=>{
     const d=OCD.get(); if(!d||!window.SchedulerEngineV2||!window.DemandCalc) return null;
     const brews=plannedBrews(dem.weeks), invL=inv();
     const dm=DemandCalc.computeDemand(brews,b=>RC&&RC.byName[(b.name||'').toLowerCase()],invL);
-    const rows=DemandCalc.shortfalls(dm.rows,invL,C?C.items:[],grp().groupOf);
+    const rows=DemandCalc.shortfalls(dm.rows,invL,C?C.items:[],grp().groupOf,POrders.onWay());
     return {brews,uncached:dm.uncached,rows};
   }
   const qn=n=>n==null?'—':(Math.abs(n)>=100?n.toFixed(0):Math.abs(n)>=10?n.toFixed(1):n.toFixed(2));
@@ -268,18 +268,18 @@ window.Purchasing=(()=>{
   function demandHtml(){
     if(!RC) return demandHeader()+'<div class="pur-empty">Load your recipes from Brewfather first. They are kept in this browser only.</div>';
     const a=computeAll(); if(!a) return demandHeader()+'<div class="pur-empty">Schedule data is not ready yet.</div>'; demCache=a;
-    let rows=a.rows.filter(r=>(!dem.type||r.type===dem.type)&&(!dem.onlyOrder||r.order>0||!r.matched)).sort((x,y)=>(y.order>0)-(x.order>0)||x.type.localeCompare(y.type)||x.name.localeCompare(y.name));
-    const hdr=demandHeader(`<label>Type <select id="dm-type"><option value="">All</option>${['Fermentable','Hop','Yeast','Misc'].map(t=>`<option ${dem.type===t?'selected':''}>${t}</option>`).join('')}</select></label>
+    let rows=a.rows.filter(r=>(!dem.type||r.type===dem.type)&&(!dem.onlyOrder||r.order>0||!r.matched||r.noCount)).sort((x,y)=>(y.order>0)-(x.order>0)||x.type.localeCompare(y.type)||x.name.localeCompare(y.name));
+    const hdr=demandHeader(`<label>Type <select id="dm-type"><option value="">All</option>${['Fermentable','Hop','Yeast','Misc','Supply'].map(t=>`<option ${dem.type===t?'selected':''}>${t}</option>`).join('')}</select></label>
       <label><input type="checkbox" id="dm-only" ${dem.onlyOrder?'checked':''}> only items to order</label>`);
-    let h=hdr+`<div class="pur-note">${a.brews.length} planned brews in the next ${dem.weeks} weeks${a.uncached?` · <b>${a.uncached} have no cached recipe</b> (the beer name must match a Brewfather recipe name)`:''}. To order = minimum stock − (on hand − needed). Items without a minimum stock only order what the brews need beyond what you have.</div>`;
-    h+='<div class="pur-wrap"><table><thead><tr><th></th><th>Ingredient</th><th>Type</th><th class="n">Needed</th><th class="n">On hand</th><th class="n">Min stock</th><th class="n">After brews</th><th class="n">To order</th></tr></thead><tbody>';
+    let h=hdr+`<div class="pur-note">${a.brews.length} planned brews in the next ${dem.weeks} weeks${a.uncached?` · <b>${a.uncached} have no cached recipe</b> (the beer name must match a Brewfather recipe name)`:''}. To order = minimum stock − (on hand + on the way − needed). Items without a minimum stock only order what the brews need beyond what you have.</div>`;
+    h+='<div class="pur-wrap"><table><thead><tr><th></th><th>Ingredient</th><th>Type</th><th class="n">Needed</th><th class="n">On hand</th><th class="n">On the way</th><th class="n">Min stock</th><th class="n">After brews</th><th class="n">To order</th></tr></thead><tbody>';
     rows.forEach(r=>{ const k=esc(r.key), open=expanded.has('d:'+r.key);
       h+=`<tr class="it dm ${open?'open':''}" data-dm="${k}"><td class="tg">${r.refs.length?(open?'▾':'▸'):''}</td><td class="nm">${esc(r.name)}${!r.matched?' <span class="pur-warn">not in inventory</span>':''}${r.unitMismatch?' <span class="pur-warn">check units</span>':''}${r.noRestock?' <span class="pur-warn">don\'t restock</span>':''}</td><td>${esc(r.type)}</td>
-        <td class="n">${qn(r.total)} ${esc(r.unit)}</td><td class="n">${r.onHand==null?'—':qn(r.onHand)}</td><td class="n">${r.minStock==null?'—':qn(r.minStock)}</td>
+        <td class="n">${qn(r.total)} ${esc(r.unit)}</td><td class="n">${r.onHand==null?(r.noCount?'<span class="pur-warn">no count</span>':'—'):qn(r.onHand)}</td><td class="n">${r.onWay?qn(r.onWay):'—'}</td><td class="n">${r.minStock==null?'—':qn(r.minStock)}</td>
         <td class="n ${r.projected<0?'neg':''}">${r.onHand==null?'—':qn(r.projected)}</td><td class="n ${r.order>0?'ord':''}">${r.order>0?qn(r.order)+' '+esc(r.unit):'—'}</td></tr>`;
-      if(open) h+=`<tr class="offs"><td></td><td colspan="7"><table class="in"><thead><tr><th>Batch</th><th>Beer</th><th>Brew date</th><th class="n">Amount</th></tr></thead><tbody>`+r.refs.map(f=>`<tr><td>#${esc(f.batch)}</td><td>${esc(f.beer)}</td><td>${esc(f.date||'—')}</td><td class="n">${qn(f.rawAmount)} ${esc(f.rawUnit)}</td></tr>`).join('')+'</tbody></table></td></tr>';
+      if(open) h+=`<tr class="offs"><td></td><td colspan="8"><table class="in"><thead><tr><th>Batch</th><th>Beer</th><th>Brew date</th><th class="n">Amount</th></tr></thead><tbody>`+r.refs.map(f=>`<tr><td>#${esc(f.batch)}</td><td>${esc(f.beer)}</td><td>${esc(f.date||'—')}</td><td class="n">${qn(f.rawAmount)} ${esc(f.rawUnit)}</td></tr>`).join('')+'</tbody></table></td></tr>';
     });
-    return h+(rows.length?'':'<tr><td colspan="8" class="pur-empty">Nothing to order for this window.</td></tr>')+'</tbody></table></div>';
+    return h+(rows.length?'':'<tr><td colspan="9" class="pur-empty">Nothing to order for this window.</td></tr>')+'</tbody></table></div>';
   }
   function offerFor(item){ if(!item) return null; const offs=C.offers.filter(o=>o.itemId===item.id); if(!offs.length) return null;
     return offs.find(o=>o.id===(sel[item.id]||item.preferredOfferId))||offs.slice().sort((a,b)=>(b.lastDate||'').localeCompare(a.lastDate||''))[0]; }
@@ -297,20 +297,35 @@ window.Purchasing=(()=>{
     });
     const byV=new Map(); lines.forEach(l=>{ const v=l.off.vendor||'(no vendor)'; if(!byV.has(v)) byV.set(v,[]); byV.get(v).push(l); });
     let h=demandHeader()+`<div class="pur-note">Suggested orders for the next ${a.brews.length?dem.weeks:dem.weeks} weeks, grouped by vendor. Packs are rounded up from what is needed. Change the quantity or the vendor offer, untick lines you don't want, then open each vendor page to add the items to your cart.</div>`;
+    const drafts=POrders.draftKeys(), uncounted=a.rows.filter(r=>r.noCount).length, way=a.rows.filter(r=>r.onWay>0).length;
+    if(POrders.error()) h+=`<div class="pur-pend"><b>Orders could not be loaded</b>, so nothing is counted as on the way. Check Order History before ordering. ${esc(POrders.error())}</div>`;
+    if(way) h+=`<div class="pur-note">${way} item${way===1?' is':'s are'} on the way and counted below (see Order History).</div>`;
+    if(uncounted) h+=`<div class="pur-pend">${uncounted} supply item${uncounted===1?' has':'s have'} a minimum but no on-hand count, so ${uncounted===1?'it is':'they are'} not listed. Enter counts in the Catalog.</div>`;
     if(!lines.length&&!noVendor.length) return h+'<div class="pur-empty">Nothing needs ordering for this window.</div>';
     [...byV.entries()].sort((x,y)=>x[0].localeCompare(y[0])).forEach(([v,ls])=>{
       const sub=ls.filter(l=>l.inc).reduce((s,l)=>s+(l.off.lastPrice!=null?l.packs*l.off.lastPrice:0),0);
-      h+=`<div class="ord-v"><div class="ord-vh"><b>${esc(v)}</b><span class="pur-dim">${ls.filter(l=>l.inc).length} lines · est. $${sub.toFixed(2)}</span><button class="lnk" data-copyv="${esc(v)}">copy order text</button></div>
+      h+=`<div class="ord-v"><div class="ord-vh"><b>${esc(v)}</b><span class="pur-dim">${ls.filter(l=>l.inc).length} lines · est. $${sub.toFixed(2)}</span><button class="lnk" data-copyv="${esc(v)}">copy order text</button><button class="ocd-btn" data-saveorder="${esc(v)}">Save as order</button></div>
         <div class="pur-wrap"><table><thead><tr><th></th><th>Item</th><th class="n">Need to buy</th><th>Offer</th><th class="n">Packs</th><th>SKU</th><th>Link</th><th class="n">Est. cost</th></tr></thead><tbody>`+
         ls.map(l=>{ const offs=C.offers.filter(o=>o.itemId===l.it.id);
-          return `<tr data-ok="${esc(l.r.key)}"><td><input type="checkbox" class="o-inc" ${l.inc?'checked':''}></td><td class="nm">${esc(l.r.name)}</td><td class="n">${qn(l.r.order)} ${esc(l.r.unit)}</td>
+          return `<tr data-ok="${esc(l.r.key)}"><td><input type="checkbox" class="o-inc" ${l.inc?'checked':''}></td><td class="nm">${esc(l.r.name)}${drafts.has(l.it.bfId?gid(l.it.bfId):'sup:'+l.it.id)?' <span class="pur-warn">in a draft</span>':''}</td><td class="n">${qn(l.r.order)} ${esc(l.r.unit)}</td>
           <td><select class="o-off" data-item="${esc(l.it.id)}">${offs.map(o=>`<option value="${esc(o.id)}" ${o.id===l.off.id?'selected':''}>${esc((o.vendor||'?')+' · '+(o.packSize!=null?o.packSize+' '+(o.unit||''):'')+' · '+money(o.lastPrice))}</option>`).join('')}<option value="__new">＋ add a new offer…</option></select></td>
           <td class="n"><input class="o-qty" type="number" min="0" step="1" value="${l.packs}" style="width:64px"></td><td class="mono">${esc(l.off.sku||'—')}</td>
           <td>${l.off.link?`<a href="${esc(l.off.link)}" target="_blank" rel="noopener">open ↗</a>`:'—'}</td><td class="n">${l.off.lastPrice!=null?'$'+(l.packs*l.off.lastPrice).toFixed(2):'—'}</td></tr>${newOfferFor===l.it.id?ordForm(l.it.id):''}`; }).join('')+'</tbody></table></div></div>';
     });
-    if(noVendor.length) h+=`<div class="ord-v"><div class="ord-vh"><b>No usable vendor offer yet</b><span class="pur-dim">${noVendor.length} items need ordering. Add an offer for each, or open the Catalog.</span></div><div class="pur-wrap"><table><thead><tr><th>Item</th><th class="n">Need to buy</th><th></th><th></th><th></th><th></th><th></th><th></th></tr></thead><tbody>`+
+    if(noVendor.length) h+=`<div class="ord-v"><div class="ord-vh"><b>No usable vendor offer yet</b><span class="pur-dim">${noVendor.length} items need ordering. Add an offer for each, or open the Catalog.</span><button class="ocd-btn ghost" data-saveorder="__none">Save these as a draft</button></div><div class="pur-wrap"><table><thead><tr><th>Item</th><th class="n">Need to buy</th><th></th><th></th><th></th><th></th><th></th><th></th></tr></thead><tbody>`+
       noVendor.map(r=>`<tr><td class="nm">${esc(r.name)}</td><td class="n">${qn(r.order)} ${esc(r.unit)}</td><td colspan="6">${r.catalogItem?`<button class="lnk" data-neworder="${esc(r.catalogItem.id)}">add an offer…</button>`:`<button class="lnk" data-mkitem="${esc(r.bfId||'')}">add to catalog</button>`}</td></tr>${r.catalogItem&&newOfferFor===r.catalogItem.id?ordForm(r.catalogItem.id):''}`).join('')+'</tbody></table></div></div>';
     return h;
+  }
+
+  function saveOrder(vendor){
+    const a=computeAll(); if(!a) return; const lines=[];
+    a.rows.filter(r=>r.order>0&&r.matched).forEach(r=>{ const it=r.catalogItem, off=offerFor(it), pq=off?DemandCalc.packQuantity(off,r.unit,S.units,r.order):null;
+      if(!it) return; const base={itemId:it.id,name:r.name,unit:r.unit};
+      if(vendor==='__none'){ if(!off||!pq) lines.push(Object.assign(base,{qty:Math.round(r.order*10000)/10000,packs:null})); return; }
+      if(!off||!pq||(off.vendor||'(no vendor)')!==vendor) return; const ov=qtyOv[r.key]; if(ov&&ov.inc===false) return; const packs=ov&&ov.packs!=null?ov.packs:pq.packs; if(!(packs>0)) return;
+      lines.push(Object.assign(base,{qty:Math.round(packs*pq.perPack*10000)/10000,packs,packSize:off.packSize,packUnit:off.unit,sku:off.sku||null,price:off.lastPrice!=null?off.lastPrice:null,offerId:off.id})); });
+    if(!lines.length){ msg('No ticked lines to save.',true); return; }
+    POrders.createDraft(vendor==='__none'||vendor==='(no vendor)'?'':vendor,lines);
   }
 
   // ---------------- saving ----------------
@@ -339,6 +354,8 @@ window.Purchasing=(()=>{
     if(wired) return; wired=true; const root=$('pur');
     root.addEventListener('click',e=>{
       const t=e.target; let b;
+      if(sub==='history'&&!t.closest('[data-sub]')&&POrders.click(e)) return;
+      if((b=t.closest('[data-saveorder]'))){ saveOrder(b.dataset.saveorder); return; }
       if((b=t.closest('[data-sub]'))){ sub=b.dataset.sub; render(); return; }
       if((b=t.closest('[data-rtab]'))){ rtab=b.dataset.rtab; card=0; render(); return; }
       if(t.closest('#pur-save')){ saveDecisions(); return; }
@@ -347,10 +364,10 @@ window.Purchasing=(()=>{
       if(t.closest('#dm-reload')){ reloadRecipes(); return; }
       if((b=t.closest('tr.dm'))){ const k='d:'+b.dataset.dm; expanded.has(k)?expanded.delete(k):expanded.add(k); render(); return; }
       if((b=t.closest('[data-copyv]'))){ const v=b.dataset.copyv, a=demCache||computeAll(); let txt='Order for '+v+'\n';
-        root.querySelectorAll('.ord-v').forEach(box=>{ if(box.querySelector('.ord-vh b').textContent!==v) return; box.querySelectorAll('tbody tr').forEach(tr=>{ const inc=tr.querySelector('.o-inc'); if(inc&&!inc.checked) return; const c=tr.children; txt+='- '+c[1].textContent+' x '+tr.querySelector('.o-qty').value+' ('+c[5].textContent+') '+((tr.querySelector('a')||{}).href||'')+'\n'; }); });
+        root.querySelectorAll('.ord-v').forEach(box=>{ if(box.querySelector('.ord-vh b').textContent!==v) return; box.querySelectorAll('tbody tr').forEach(tr=>{ const inc=tr.querySelector('.o-inc'); if(inc&&!inc.checked) return; const c=tr.children; txt+='- '+c[1].firstChild.textContent+' x '+tr.querySelector('.o-qty').value+' ('+c[5].textContent+') '+((tr.querySelector('a')||{}).href||'')+'\n'; }); });
         navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>msg('Order text copied.')); return; }
       if((b=t.closest('[data-usemax]'))){ const iid=b.dataset.usemax, it=C.items.find(i=>i.id===iid), us=usage()[gid(it.bfId)]; if(us) mutate(o=>{const x=o.items.find(i=>i.id===iid); if(x){ x.minStock=Math.ceil(us.max*100)/100; delete x.minStockEntry; }},'Set minimum stock to the largest brew (dashboard)','Minimum stock set.'); return; }
-      if(t.closest('.minstock,.a-vendor,.a-sku,.a-link,.a-pack,.a-unit,.a-price,.e-vendor,.e-sku,.e-link,.e-pack,.e-unit,.e-price,.e-belongs,#ai-bf,#ai-name,#ai-unit,.o-off,.o-qty,.o-inc,[data-norest],[data-bfign],.o-chk,#oth-q,#oth-cat,#oth-all,a')) return;
+      if(t.closest('.minstock,.a-vendor,.a-sku,.a-link,.a-pack,.a-unit,.a-price,.e-vendor,.e-sku,.e-link,.e-pack,.e-unit,.e-price,.e-belongs,#ai-bf,#ai-name,#ai-unit,.o-off,.o-qty,.o-inc,[data-norest],[data-bfign],[data-supcount],[data-supunit],.o-chk,#oth-q,#oth-cat,#oth-all,a')) return;
       if(t.closest('#ai-toggle')){ addItemOpen=!addItemOpen; render(); return; }
       if(t.closest('#ai-add')){ const bf=$('ai-bf').value, nm=$('ai-name').value.trim(), un=$('ai-unit').value.trim();
         if(!bf&&!nm){ msg('Choose a Brewfather item, or type a name for a supply item.',true); return; }
@@ -409,6 +426,9 @@ window.Purchasing=(()=>{
     root.addEventListener('input',e=>{ if(e.target.id==='oth-q'){ oth.q=e.target.value; const pos=e.target.selectionStart; render(); const q=$('oth-q'); if(q){q.focus();q.setSelectionRange(pos,pos);} return; }
       if(e.target.id==='pur-q'){ filt.q=e.target.value; const pos=e.target.selectionStart; render(); const q=$('pur-q'); if(q){q.focus();q.setSelectionRange(pos,pos);} } });
     root.addEventListener('change',e=>{
+      if(sub==='history'&&POrders.change(e)) return;
+      const sc=e.target.closest('[data-supcount],[data-supunit]'); if(sc){ const count=sc.hasAttribute('data-supcount'), iid=count?sc.dataset.supcount:sc.dataset.supunit, v=sc.value.trim();
+        mutate(o=>{const it=o.items.find(i=>i.id===iid); if(!it) return; if(count){ if(v===''||isNaN(parseFloat(v))) delete it.onHand; else it.onHand=parseFloat(v); } else it.unit=v||null; },'Set supply item '+(count?'count':'unit')+' (dashboard)','Saved.'); return; }
       if(e.target.id==='dm-weeks'){ dem.weeks=parseInt(e.target.value); render(); return; }
       if(e.target.id==='dm-type'){ dem.type=e.target.value; render(); return; }
       if(e.target.id==='dm-only'){ dem.onlyOrder=e.target.checked; render(); return; }
@@ -423,6 +443,8 @@ window.Purchasing=(()=>{
         mutate(o=>{const it=o.items.find(i=>i.id===iid); if(!it) return; it.minStock=(v===null||isNaN(v))?null:v; delete it.minStockEntry;},'Set minimum stock (dashboard)','Minimum stock saved.'); }
     });
   }
+  POrders.init({esc,msg,render,gid,rawInv,bfById,nameOf,cat:()=>C,bump:()=>{invVer++;},unitOf:it=>itemUnit(it,bfById()),go:s=>{sub=s;render();},
+    saveCatalog:async(fn,m)=>{ C=await OCD.books.save('catalog.json',o=>{o.items=o.items||[];o.offers=o.offers||[];fn(o);},m); }});
   return{ mount(){ if(started) return; started=true; wire(); OCD.ready.then(()=>{ if(!OCD.gh.has()){ msg('Add your GitHub token in Settings to open the purchasing data.',true); return; } load(); }); },
           reload(){ if(started) { if(OCD.gh.has()) load(); } } };
 })();

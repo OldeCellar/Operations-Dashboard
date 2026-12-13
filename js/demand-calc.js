@@ -1,6 +1,6 @@
 (function(root, factory){
   if(typeof module === 'object' && module.exports) module.exports = factory();
-  else { root.DemandCalc = factory(); (root.OCD_V = root.OCD_V || {})['demand-calc.js'] = '0.4.1'; }
+  else { root.DemandCalc = factory(); (root.OCD_V = root.OCD_V || {})['demand-calc.js'] = '0.5.0'; }
 })(typeof self !== 'undefined' ? self : this, function(){
   /* Ingredient demand from planned brews, ported from the Scheduler's "Demand by Period" (matching rules), plus order quantities:
        need = recipe amounts of every planned brew inside the look-ahead window
@@ -96,19 +96,19 @@
   }
 
   // join demand with catalog items (min stock, offers) and compute what to order
-  function shortfalls(demandRows, inventory, catalogItems, groupOf){
+  function shortfalls(demandRows, inventory, catalogItems, groupOf, onWay){
     const gid = id => (groupOf && groupOf.get(id)) || id;
     const byBf = new Map((catalogItems || []).filter(i => i.bfId).map(i => [gid(i.bfId), i]));
     const seen = new Set(), out = [];
     const mk = (r, inv) => {
       const it = byBf.get(r.bfId), min = it && it.minStock != null ? Number(it.minStock) : null;
       const onHand = r.onHand != null ? r.onHand : 0, need = r.total || 0;
-      const target = min != null ? min : 0;
-      const tol = tolOf(r.unit);
-      let projected = onHand - need; if(projected < 0 && projected > -tol) projected = 0;
+      const target = r.supplyItem ? Number(r.supplyItem.minStock) : min != null ? min : 0;
+      const tol = tolOf(r.unit), way = (onWay && onWay.get(r.bfId || r.key)) || 0;
+      let projected = onHand + way - need; if(projected < 0 && projected > -tol) projected = 0;
       const noRestock = !!(it && it.restock === false);
-      const short = target - projected, order = noRestock || short < tol ? 0 : short;
-      return Object.assign({}, r, { catalogItem: it || null, minStock: min, projected, order, noRestock });
+      const short = target - projected, order = noRestock || r.noCount || short < tol ? 0 : short;
+      return Object.assign({}, r, { catalogItem: it || r.supplyItem || null, onWay: way, minStock: r.supplyItem ? Number(r.supplyItem.minStock) : min, projected, order, noRestock });
     };
     demandRows.forEach(r => { out.push(mk(r)); if(r.bfId) seen.add(r.bfId); });
     // items with a minimum but no demand in the window
@@ -116,6 +116,12 @@
       if(!it.bfId || seen.has(gid(it.bfId)) || it.minStock == null || it.restock === false) return;
       const inv = inventory.find(i => i.bf_id === gid(it.bfId)); if(!inv) return;
       out.push(mk({ key: inv.bf_id, bfId: inv.bf_id, name: inv.label || inv.name, type: inv.type, unit: inv.unit || defaultUnit(inv.type), matched: true, onHand: Number(inv.onHand) || 0, total: 0, refs: [], unitMismatch: false }));
+    });
+    // supply items are not in Brewfather: their count is kept on the catalog item
+    (catalogItems || []).forEach(it => {
+      if(it.bfId || !(Number(it.minStock) > 0) || it.restock === false) return;
+      const counted = it.onHand != null;
+      out.push(mk({ key: 'sup:' + it.id, bfId: null, name: it.name, type: 'Supply', unit: it.unit || 'each', matched: true, onHand: counted ? Number(it.onHand) : null, noCount: !counted, supplyItem: it, total: 0, refs: [], unitMismatch: false }));
     });
     return out;
   }

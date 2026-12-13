@@ -1,4 +1,4 @@
-(window.OCD_V=window.OCD_V||{})['data.js']='0.6.0';
+(window.OCD_V=window.OCD_V||{})['data.js']='0.7.0';
 /* Shared data loader. ONE setting decides where brewery_data.json lives.
    Stage 2 (now): this repo's own copy, kept fresh by the nightly bf_sync.yml Action and by the Scheduler/dashboard saves. */
 window.OCD=window.OCD||{};
@@ -45,10 +45,12 @@ OCD.books={
     else{const rr=await fetch(OCD.books.url(file)+ref,{headers:OCD.gh.headers(true)});if(!rr.ok)throw new Error('GitHub read failed: HTTP '+rr.status);text=await rr.text();}
     return {data:JSON.parse(text),sha:j.sha};
   },
-  async save(file,mutator,message){     // conflict-safe: re-reads the latest file, applies your change, commits
+  async save(file,mutator,message,init){     // conflict-safe: re-reads the latest file, applies your change, commits
     const c=OCD.books.cfg(); let lastErr='';
     for(let attempt=1;attempt<=3;attempt++){
-      const remote=await OCD.books.read(file), obj=remote.data;
+      let remote;                          // init: starting content when the file does not exist yet
+      try{ remote=await OCD.books.read(file); }catch(e){ if(!init||!/was not found/.test(e.message)) throw e; remote={data:JSON.parse(JSON.stringify(init))}; }
+      const obj=remote.data;
       mutator(obj);
       const bytes=new TextEncoder().encode(JSON.stringify(obj,null,1)); let bin='';
       for(let i=0;i<bytes.length;i+=0x8000) bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));
