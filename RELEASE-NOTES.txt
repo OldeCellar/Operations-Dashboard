@@ -1,5 +1,19 @@
 Operations Dashboard release notes (newest first)
 
+Operations Dashboard RELEASE 0.27.1 (built December 14, 2026)
+Order List and Demand fixes.
+
+Changed files
+  js/versions.js        release 0.27.1
+  js/purchasing.js      0.9.1  supply items without a count are listed on the Order List with unit and count boxes;
+                               Ingredient heading sorts (Demand and Order List); Packs no longer go blank after unticking and re-ticking a line
+  css/purchasing.css    0.7.1
+  RELEASE-NOTES.txt
+
+No data format changes. Delete by hand in GitHub: nothing.
+Rollback: restore those files from 0.27.0.
+Deploy: upload, wait for "pages build and deployment" to turn green, then hard refresh.
+
 Operations Dashboard RELEASE 0.27.0 (built December 13, 2026)
 Purchasing: orders, Order History, receiving into Brewfather, supply item counts.
 
