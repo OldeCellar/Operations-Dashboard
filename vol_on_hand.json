@@ -1,16 +1,7 @@
 {
-  "generatedAt": "2026-12-15T05:16:31.877Z",
-  "inventoryDate": "2026-12-15",
+  "generatedAt": "2026-12-16T01:17:41.605Z",
+  "inventoryDate": "2026-12-16",
   "beers": [
-    {
-      "name": "Dark Side of the Moon",
-      "volume": 70.09,
-      "source": "brewfather",
-      "batches": [
-        573
-      ],
-      "offered": false
-    },
     {
       "name": "Hard Seltzer",
       "volume": 0,
@@ -50,8 +41,8 @@
     "Strata"
   ],
   "counts": {
-    "completedBatches": 3,
-    "requestRows": 2160,
+    "completedBatches": 2,
+    "requestRows": 2161,
     "events": 7
   }
 }
