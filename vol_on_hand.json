@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T16:39:07.105Z",
+  "generatedAt": "2026-12-17T21:17:24.472Z",
   "inventoryDate": "2026-12-17",
   "beers": [
     {
@@ -27,7 +27,7 @@
     },
     {
       "name": "Strata",
-      "volume": 138.51,
+      "volume": 125.01,
       "source": "brewfather",
       "batches": [
         575
@@ -42,7 +42,7 @@
   ],
   "counts": {
     "completedBatches": 2,
-    "requestRows": 2177,
+    "requestRows": 2193,
     "events": 7
   }
 }
