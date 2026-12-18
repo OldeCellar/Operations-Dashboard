@@ -1,6 +1,6 @@
 {
   "appVersion": "v33.28-20261002",
-  "savedAt": "2026-12-18T14:08:35.596Z",
+  "savedAt": "2026-12-18T14:08:52.468Z",
   "beers": [
     {
       "id": 1,
@@ -2289,7 +2289,7 @@
       "tank": "Tank 03",
       "dateTapped": "",
       "dateKicked": "",
-      "notes": "",
+      "notes": "use Corny kegs",
       "bfStatus": "Fermenting",
       "keptDates": {}
     },
