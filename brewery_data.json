@@ -1,6 +1,6 @@
 {
   "appVersion": "v33.28-20261002",
-  "savedAt": "2026-12-18T14:04:49.696Z",
+  "savedAt": "2026-12-18T14:08:35.596Z",
   "beers": [
     {
       "id": 1,
@@ -2299,7 +2299,7 @@
       "beerId": 8,
       "seq": 4,
       "date": "2026-12-12",
-      "kegDate": "2026-12-25",
+      "kegDate": "2026-12-30",
       "tank": "Tank 04",
       "dateTapped": "",
       "dateKicked": "",
