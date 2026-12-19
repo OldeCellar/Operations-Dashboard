@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T02:16:03.086Z",
+  "generatedAt": "2026-12-19T18:29:58.766Z",
   "inventoryDate": "2026-12-19",
   "beers": [
     {
@@ -15,6 +15,15 @@
       "source": "manual",
       "batches": [],
       "offered": true
+    },
+    {
+      "name": "Pliny the Elder",
+      "volume": 110,
+      "source": "brewfather",
+      "batches": [
+        577
+      ],
+      "offered": false
     },
     {
       "name": "Poor Richards Spruce Ale",
@@ -41,7 +50,7 @@
     "Strata"
   ],
   "counts": {
-    "completedBatches": 2,
+    "completedBatches": 3,
     "requestRows": 2195,
     "events": 7
   }
