@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-18T13:57:48.587Z",
-  "inventoryDate": "2026-12-18",
+  "generatedAt": "2026-12-19T02:16:03.086Z",
+  "inventoryDate": "2026-12-19",
   "beers": [
     {
       "name": "Hard Seltzer",
@@ -27,7 +27,7 @@
     },
     {
       "name": "Strata",
-      "volume": 111.51,
+      "volume": 65.61,
       "source": "brewfather",
       "batches": [
         575
