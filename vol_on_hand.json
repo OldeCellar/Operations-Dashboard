@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T01:31:31.749Z",
+  "generatedAt": "2026-12-22T22:04:44.361Z",
   "inventoryDate": "2026-12-22",
   "beers": [
     {
@@ -27,7 +27,7 @@
     },
     {
       "name": "Poor Richards Spruce Ale",
-      "volume": 144,
+      "volume": 141.3,
       "source": "brewfather",
       "batches": [
         574
@@ -51,7 +51,7 @@
   ],
   "counts": {
     "completedBatches": 3,
-    "requestRows": 2195,
+    "requestRows": 2202,
     "events": 8
   }
 }
