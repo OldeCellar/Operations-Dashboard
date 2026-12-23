@@ -1,6 +1,6 @@
 {
   "appVersion": "v33.28-20261002",
-  "savedAt": "2026-12-23T12:34:53.260Z",
+  "savedAt": "2026-12-23T12:48:34.679Z",
   "beers": [
     {
       "id": 1,
@@ -9984,7 +9984,7 @@
     {
       "id": "unit-sixpack",
       "name": "Six-pack",
-      "volL": 3,
+      "volL": 2.7,
       "active": true,
       "builtin": true
     }
