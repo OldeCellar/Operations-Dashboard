@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-24T17:47:48.273Z",
-  "inventoryDate": "2026-12-24",
+  "generatedAt": "2026-12-25T03:11:11.498Z",
+  "inventoryDate": "2026-12-25",
   "beers": [
     {
       "name": "Hard Seltzer",
@@ -27,7 +27,7 @@
     },
     {
       "name": "Poor Richards Spruce Ale",
-      "volume": 89.7,
+      "volume": 81.3,
       "source": "brewfather",
       "batches": [
         574
@@ -36,7 +36,7 @@
     },
     {
       "name": "Strata",
-      "volume": 33.81,
+      "volume": 31.11,
       "source": "brewfather",
       "batches": [
         575
