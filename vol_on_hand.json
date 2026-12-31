@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-30T21:27:38.262Z",
-  "inventoryDate": "2026-12-30",
+  "generatedAt": "2026-12-31T02:48:17.044Z",
+  "inventoryDate": "2026-12-31",
   "beers": [
     {
       "name": "Hard Seltzer",
@@ -18,7 +18,7 @@
     },
     {
       "name": "Pliny the Elder",
-      "volume": 110,
+      "volume": 77,
       "source": "brewfather",
       "batches": [
         577
@@ -27,7 +27,7 @@
     },
     {
       "name": "Poor Richards Spruce Ale",
-      "volume": 64.5,
+      "volume": 41.1,
       "source": "brewfather",
       "batches": [
         574
@@ -36,7 +36,7 @@
     },
     {
       "name": "Strata",
-      "volume": 11.91,
+      "volume": 9.21,
       "source": "brewfather",
       "batches": [
         575
@@ -51,7 +51,7 @@
   ],
   "counts": {
     "completedBatches": 3,
-    "requestRows": 2277,
+    "requestRows": 2288,
     "events": 8
   }
 }
