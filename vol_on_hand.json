@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-31T02:48:17.044Z",
-  "inventoryDate": "2026-12-31",
+  "generatedAt": "2027-01-01T00:45:25.281Z",
+  "inventoryDate": "2027-01-01",
   "beers": [
     {
       "name": "Hard Seltzer",
@@ -18,7 +18,7 @@
     },
     {
       "name": "Pliny the Elder",
-      "volume": 77,
+      "volume": 71.6,
       "source": "brewfather",
       "batches": [
         577
@@ -36,7 +36,7 @@
     },
     {
       "name": "Strata",
-      "volume": 9.21,
+      "volume": 6.51,
       "source": "brewfather",
       "batches": [
         575
