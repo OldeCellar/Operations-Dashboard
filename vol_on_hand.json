@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T06:35:44.421Z",
+  "generatedAt": "2027-01-02T14:36:45.400Z",
   "inventoryDate": "2027-01-02",
   "beers": [
     {
@@ -33,24 +33,14 @@
         574
       ],
       "offered": false
-    },
-    {
-      "name": "Strata",
-      "volume": 6.51,
-      "source": "brewfather",
-      "batches": [
-        575
-      ],
-      "offered": true
     }
   ],
   "offered": [
     "Hard Seltzer",
-    "NA Seltzer",
-    "Strata"
+    "NA Seltzer"
   ],
   "counts": {
-    "completedBatches": 3,
+    "completedBatches": 2,
     "requestRows": 2288,
     "events": 8
   }
