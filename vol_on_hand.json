@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2027-01-01T23:47:38.312Z",
-  "inventoryDate": "2027-01-01",
+  "generatedAt": "2027-01-02T06:35:44.421Z",
+  "inventoryDate": "2027-01-02",
   "beers": [
     {
       "name": "Hard Seltzer",
@@ -18,7 +18,7 @@
     },
     {
       "name": "Pliny the Elder",
-      "volume": 71.6,
+      "volume": 68.9,
       "source": "brewfather",
       "batches": [
         577
@@ -27,7 +27,7 @@
     },
     {
       "name": "Poor Richards Spruce Ale",
-      "volume": 41.1,
+      "volume": 38.4,
       "source": "brewfather",
       "batches": [
         574
