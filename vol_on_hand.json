@@ -1,7 +1,16 @@
 {
-  "generatedAt": "2027-01-02T14:36:45.400Z",
+  "generatedAt": "2027-01-02T20:06:40.275Z",
   "inventoryDate": "2027-01-02",
   "beers": [
+    {
+      "name": "Dark Side of the Moon",
+      "volume": 148,
+      "source": "brewfather",
+      "batches": [
+        581
+      ],
+      "offered": false
+    },
     {
       "name": "Hard Seltzer",
       "volume": 0,
@@ -33,6 +42,15 @@
         574
       ],
       "offered": false
+    },
+    {
+      "name": "Rising Sun",
+      "volume": 154,
+      "source": "brewfather",
+      "batches": [
+        578
+      ],
+      "offered": false
     }
   ],
   "offered": [
@@ -40,7 +58,7 @@
     "NA Seltzer"
   ],
   "counts": {
-    "completedBatches": 2,
+    "completedBatches": 5,
     "requestRows": 2288,
     "events": 8
   }
